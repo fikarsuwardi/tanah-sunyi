@@ -16,5 +16,9 @@
   halaman dibuka dari situs live ke laporan pribadi pemilik (laporan-game.pages.dev). Jangan simpan
   IP, jangan minta GPS. Kalau yang dicatat bertambah, perbarui kalimat pemberitahuan di
   `renderSettings` (`src/ui/components/SavePanel.ts`).
+- Tautan donasi (permintaan pemilik 30 Nov 2026): Menu punya bagian "Dukung pembuat game" dengan
+  tautan biasa ke halaman Trakteer pemilik (`TRAKTEER_URL` di `src/ui/components/SavePanel.ts`),
+  dibuka di tab baru. Tanpa kode pembayaran, SDK, atau pelacakan, dan jangan menambah fitur donasi
+  atau pembayaran lain kecuali pemilik meminta.
 - Deploy menerbitkan ke publik: tanya pemilik dulu. Commit hanya bila diminta, repo git lokal tanpa
   remote.

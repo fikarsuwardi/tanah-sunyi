@@ -44,6 +44,7 @@ ul { margin: 0.3em 0; padding-left: 1.2em; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-sm { min-height: 36px; padding: 0.35em 0.8em; font-size: 0.9em; }
 .btn-wide { width: 100%; margin: 0.35em 0; }
+a.btn { display: inline-flex; align-items: center; justify-content: center; color: inherit; text-decoration: none; }
 .btn-accent { background: linear-gradient(180deg, #b8642c, #8f4718); border-color: #d07a3c; color: #fff4e6; }
 .btn-accent:hover { background: linear-gradient(180deg, #c8703a, #9e5322); border-color: #e48b49; }
 .btn-ghost { background: transparent; }

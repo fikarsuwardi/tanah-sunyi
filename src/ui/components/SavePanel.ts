@@ -1,4 +1,4 @@
-/** Menu: simpan manual, muat, ekspor, impor, reset, dan pengaturan. */
+/** Menu: simpan manual, muat, ekspor, impor, reset, pengaturan, dan tautan dukungan. */
 import type { Settings } from '../../game/systems/save';
 import { esc } from '../dom';
 
@@ -9,6 +9,9 @@ export interface SaveInfo {
   manual: { day: number; phase: string; savedAt: string } | null;
   baseName: string;
 }
+
+/** Halaman Trakteer pemilik (permintaan pemilik 30 Nov 2026). Tautan biasa, dibuka di tab baru. */
+export const TRAKTEER_URL = 'https://trakteer.id/zulfikar_suwardi';
 
 function when(iso: string): string {
   try {
@@ -43,6 +46,9 @@ export function renderSavePanel(info: SaveInfo, st: Settings): string {
       <button class="btn" data-ui="import">Impor save</button>
     </div>
     ${renderSettings(st)}
+    <h4>Dukung pembuat game</h4>
+    <p class="muted small">Game ini gratis. Kalau kamu suka, kamu bisa mentraktir pembuatnya lewat Trakteer.</p>
+    <a class="btn btn-wide" href="${TRAKTEER_URL}" target="_blank" rel="noopener">Traktir di Trakteer</a>
     <h4>Lainnya</h4>
     <div class="btn-row">
       ${info.inGame ? '<button class="btn btn-ghost" data-ui="title">Kembali ke judul</button>' : ''}
