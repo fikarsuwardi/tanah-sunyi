@@ -6,8 +6,9 @@ Game survival naratif turn-based untuk browser. Tahun 2031, kapal penelitian Nus
 Arun Wijaya terdampar di Pulau Seruni, pulau vulkanik yang tidak ada di peta. Bertahan 30 hari,
 temukan penyintas lain, ungkap Fasilitas Candra, dan putuskan siapa yang pulang.
 
-Berjalan sepenuhnya di browser (desktop dan HP), tanpa server, tanpa akun, bisa dimainkan offline
-setelah kunjungan pertama.
+Berjalan sepenuhnya di browser (desktop dan HP), tanpa server game, tanpa akun, bisa dimainkan
+offline setelah kunjungan pertama. Sejak 1.1.0 situs live mengirim satu catatan kunjungan ke laporan
+pribadi pemilik (lihat bagian Catatan kunjungan).
 
 ## Menjalankan
 
@@ -32,6 +33,17 @@ setelah `npm run build`, dari folder netral, tanpa `--force`:
 ```bash
 cd /tmp && "$HOME/Documents/Cipta Asa Digital/reseller/worker/node_modules/.bin/wrangler" pages deploy "$HOME/Documents/Cipta Asa Digital/tanah-sunyi/dist" --project-name tanah-sunyi --branch main --commit-dirty=true
 ```
+
+## Catatan kunjungan
+
+Permintaan pemilik 30 Nov 2026: pemilik ingin melihat berapa pemain per hari, dari negara dan kota
+mana, dan dengan perangkat apa, untuk semua game sekaligus. Setiap halaman dibuka, `src/kunjungan.ts`
+mengirim satu catatan ke `https://laporan-game.pages.dev/api/visit` (proyek `../laporan-game`,
+halaman laporannya berkata sandi): id acak perangkat (`ts:perangkat`), versi, user agent, model HP
+(Client Hints, hanya Chromium), bahasa, zona waktu, ukuran layar. Laporan menambahkan perkiraan kota
+dan negara dari Cloudflare; alamat IP tidak disimpan. Hanya dari situs live, tidak saat offline,
+tidak dengan `?debug=1`, dan game tidak pernah menunggunya. Pemain diberi tahu satu baris di Menu,
+Pengaturan.
 
 ## Stack
 

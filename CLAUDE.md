@@ -12,5 +12,9 @@
   ukuran desktop dan HP tanpa error console.
 - Di HP, ketukan yang menutup satu lapisan bisa ikut menekan tombol baru di bawah jari: modal sudah
   mengabaikan klik 350 ms setelah tombol baru muncul (`GUARD_MS` di `src/ui/App.ts`).
+- Catatan kunjungan (permintaan pemilik 30 Nov 2026): `src/kunjungan.ts` mengirim satu catatan per
+  halaman dibuka dari situs live ke laporan pribadi pemilik (laporan-game.pages.dev). Jangan simpan
+  IP, jangan minta GPS. Kalau yang dicatat bertambah, perbarui kalimat pemberitahuan di
+  `renderSettings` (`src/ui/components/SavePanel.ts`).
 - Deploy menerbitkan ke publik: tanya pemilik dulu. Commit hanya bila diminta, repo git lokal tanpa
   remote.

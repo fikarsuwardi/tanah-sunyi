@@ -24,7 +24,8 @@ export function renderSettings(st: Settings): string {
     <label class="slider">Volume <input type="range" min="0" max="1" step="0.05" value="${st.volume}" data-set="volume"></label>
     <label class="toggle"><input type="checkbox" data-set="bigText" ${st.bigText ? 'checked' : ''}> Teks besar</label>
     <label class="toggle"><input type="checkbox" data-set="reduceMotion" ${st.reduceMotion ? 'checked' : ''}> Kurangi animasi</label>
-    <label class="toggle"><input type="checkbox" data-set="confirmRisky" ${st.confirmRisky ? 'checked' : ''}> Konfirmasi aksi berisiko</label>`;
+    <label class="toggle"><input type="checkbox" data-set="confirmRisky" ${st.confirmRisky ? 'checked' : ''}> Konfirmasi aksi berisiko</label>
+    <p class="muted small">Setiap kunjungan dihitung untuk statistik kami: jenis perangkat dan perkiraan kota. Alamat IP tidak disimpan.</p>`;
 }
 
 export function renderSavePanel(info: SaveInfo, st: Settings): string {
