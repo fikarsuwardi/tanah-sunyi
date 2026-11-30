@@ -120,7 +120,7 @@ event cerita, predator, dan event acak. UI dan peta digambar ulang dari state ba
   reset, New Game+.
 - Pengaturan suara, volume, teks besar, kurangi animasi, konfirmasi aksi berisiko.
 - Sejak 1.1.1 (permintaan pemilik 30 Nov 2026): bagian "Dukung pembuat game" di Menu, tautan
-  "Traktir di Trakteer" ke https://trakteer.id/zulfikar_suwardi (tab baru).
+  "Traktir di Trakteer" ke https://trakteer.id/fikarsuwardi (tab baru).
 - Bisa dimainkan offline (service worker) dan di HP (portrait dan landscape).
 
 ## Test

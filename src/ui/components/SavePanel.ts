@@ -11,7 +11,7 @@ export interface SaveInfo {
 }
 
 /** Halaman Trakteer pemilik (permintaan pemilik 30 Nov 2026). Tautan biasa, dibuka di tab baru. */
-export const TRAKTEER_URL = 'https://trakteer.id/zulfikar_suwardi';
+export const TRAKTEER_URL = 'https://trakteer.id/fikarsuwardi';
 
 function when(iso: string): string {
   try {
