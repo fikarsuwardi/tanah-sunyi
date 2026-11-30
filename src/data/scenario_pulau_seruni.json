@@ -1,0 +1,96 @@
+{
+ "id": "pulau_seruni",
+ "title": "Pantai Terdampar: Pulau Seruni",
+ "tagline": "Tidak ada yang selamat sendirian. Tidak semua yang pulang adalah manusia yang sama.",
+ "premise": [
+  "Tahun 2031. Badai magnetik anomali memutus seluruh komunikasi di Kepulauan Karuna selama 72 jam.",
+  "Kapal penelitian Nusantara-7 karam. Arun Wijaya, teknisi jaringan komunikasi, terdampar di Pulau Seruni: pulau vulkanik yang tidak tercatat di peta pelayaran modern.",
+  "Bertahanlah. Temukan yang lain. Ungkap Fasilitas Candra. Keluar sebelum anomali berikutnya datang di akhir hari ke-30."
+ ],
+ "startLocation": "pantai_karam",
+ "startDay": 1,
+ "startWeather": "berawan",
+ "startStats": {
+  "energi": 72,
+  "kenyang": 60,
+  "hidrasi": 55,
+  "suhu": 46,
+  "kesehatan": 82,
+  "moral": 55,
+  "kebersihan": 50
+ },
+ "startInventory": {
+  "air_matang": 1
+ },
+ "deadlineDay": 30,
+ "carryLimit": 28,
+ "storageLimit": 25,
+ "storageLimitRack": 90,
+ "anomalyWarnFrom": 24,
+ "truthNeeded": 3,
+ "acts": [
+  {
+   "act": 1,
+   "title": "Babak I: Terdampar",
+   "days": [
+    1,
+    7
+   ],
+   "intro": "Bertahan tujuh hari. Temukan air yang stabil dan atap di atas kepala."
+  },
+  {
+   "act": 2,
+   "title": "Babak II: Jaring",
+   "days": [
+    8,
+    21
+   ],
+   "intro": "Pulau ini punya penghuni dan sejarah. Bangun basis, temukan yang lain, dan cari tahu apa itu Candra."
+  },
+  {
+   "act": 3,
+   "title": "Babak III: Pilihan",
+   "days": [
+    22,
+    30
+   ],
+   "intro": "Langit berubah ungu di utara. Badai anomali datang. Lari, selamatkan orang, atau hentikan sistemnya."
+  }
+ ],
+ "forcedWeather": [
+  {
+   "day": 3,
+   "phase": "sore",
+   "weather": "hujan_deras"
+  },
+  {
+   "day": 15,
+   "phase": "sore",
+   "weather": "badai"
+  },
+  {
+   "day": 15,
+   "phase": "malam",
+   "weather": "badai"
+  },
+  {
+   "day": 23,
+   "phase": "pagi",
+   "weather": "kabut_anomali"
+  },
+  {
+   "day": 28,
+   "phase": "malam",
+   "weather": "badai"
+  }
+ ],
+ "help": [
+  "Setiap hari punya empat fase: Pagi, Siang, Sore, Malam. Setiap fase kamu punya tiga aksi. Saat aksi habis, waktu berjalan. Energi yang rendah mengurangi jumlah aksi.",
+  "Jaga tujuh status: Energi, Kenyang, Hidrasi, Suhu, Kesehatan, Moral, Kebersihan. Haus lebih berbahaya daripada lapar. Peringatan di bawah status bar selalu muncul sebelum bahaya menjadi fatal.",
+  "Hari pertama: buka kotak darurat, jelajahi pantai, kumpulkan kelapa dan kayu. Bangun api unggun, lalu shelter dan penampung hujan di basis. Kail dan tombak membuka sumber makanan.",
+  "Ketuk lokasi di peta untuk melihat dan berjalan ke sana. Jelajah membuka jalur dan rahasia baru. Beberapa lokasi terkunci sampai kamu punya alat, pengetahuan, atau orang yang tepat.",
+  "Kejadian datang dengan pilihan. Label Aman, Berisiko, dan Berbahaya menunjukkan peluang, petunjuk di bawahnya menunjukkan konsekuensi. Kejadian darurat tidak memakan aksi utama.",
+  "Orang yang kamu temui punya Kepercayaan, Keraguan, dan Kedekatan. Mereka mengajarimu hal-hal penting dan ikut menentukan siapa yang pulang. Pilihanmu meninggalkan Jejak: Manusiawi, Pragmatis, atau Pemberontak.",
+  "Badai anomali datang di akhir hari ke-30. Keluar dengan perahu, panggil penyelamat dengan suar, atau hentikan Candra. Permainan tersimpan otomatis setiap pergantian hari, dan bisa disimpan manual di basis."
+ ]
+}

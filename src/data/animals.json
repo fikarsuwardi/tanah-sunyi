@@ -1,0 +1,145 @@
+[
+  {
+    "id": "babi_hutan", "name": "Babi hutan", "phases": ["pagi", "siang", "sore"],
+    "desc": "Jantan dewasa, berat seperti dua orang, taring melengkung. Menyerang bila merasa terpojok.",
+    "intro": [
+      "Semak di depanmu meledak. Seekor babi hutan jantan mendengus, taring kuningnya berkilat, kaki depannya menggaruk tanah.",
+      "Bau apak menusuk hidung sebelum kamu melihatnya: babi hutan besar, telinganya rata ke belakang, siap menyeruduk."
+    ],
+    "tactics": [
+      { "id": "hindar", "text": "Mundur perlahan, jangan memalingkan mata", "hint": "Tidak butuh apa-apa. Gagal berarti luka.", "base": 0.62,
+        "success": { "text": "Kamu mundur selangkah demi selangkah. Babi itu mendengus sekali lagi, lalu kembali mengorek tanah." },
+        "fail": { "text": "Babi itu menyeruduk. Taringnya merobek betismu sebelum ia lari ke semak.", "effects": { "damage": { "amount": 14, "cause": "predator" }, "addCondition": ["luka"] } } },
+      { "id": "sembunyi", "text": "Panjat pohon terdekat", "hint": "Menguras tenaga. Dahan bisa patah.", "base": 0.72,
+        "success": { "text": "Kamu menarik badan ke dahan rendah. Babi itu menabrak batang pohon dua kali, lalu bosan dan pergi.", "effects": { "stats": { "energi": -8 } } },
+        "fail": { "text": "Dahannya patah. Kamu jatuh keras dan babi itu menginjak tanganmu sebelum kabur.", "effects": { "damage": { "amount": 10, "cause": "predator" }, "addCondition": ["luka"] } } },
+      { "id": "obor", "text": "Ayunkan obor menyala", "hint": "Butuh obor. Api menakutkan bagi hampir semua hewan.", "base": 0.88,
+        "requires": { "items": { "obor": 1 } }, "requireHint": "Kamu tidak membawa obor.",
+        "success": { "text": "Api di ujung obor membuat babi itu memekik dan berlari menerobos semak." },
+        "fail": { "text": "Obormu padam diterpa angin di saat yang salah. Babi itu menyeruduk pinggulmu.", "effects": { "damage": { "amount": 12, "cause": "predator" } } } },
+      { "id": "tombak", "text": "Hadapi dengan tombak", "hint": "Butuh tombak. Berhasil berarti daging, gagal berarti luka parah.", "base": 0.5,
+        "requires": { "items": { "tombak": 1 } }, "requireHint": "Kamu tidak membawa tombak.",
+        "bonus": { "companions": { "rendra": 0.2 } },
+        "success": { "text": "Tombakmu menancap di bahu babi itu. Pertarungan singkat dan brutal. Malam ini ada daging.", "effects": { "items": { "daging_mentah": 3 }, "stats": { "energi": -10, "moral": 3 } } },
+        "fail": { "text": "Tombakmu meleset. Babi itu menyeruduk perutmu dan kamu terguling ke lumpur.", "effects": { "damage": { "amount": 18, "cause": "predator" }, "addCondition": ["luka"] } } },
+      { "id": "umpan", "text": "Lempar makanan ke samping", "hint": "Kehilangan satu makanan, hampir pasti aman.", "base": 0.95,
+        "cost": { "_makanan": 1 },
+        "success": { "text": "Kamu melempar bekalmu ke semak. Babi itu memburunya, dan kamu pergi tanpa menoleh." },
+        "fail": { "text": "Babi itu mengabaikan umpanmu dan menyeruduk lututmu.", "effects": { "damage": { "amount": 8, "cause": "predator" } } } },
+      { "id": "terima", "text": "Lindungi kepala, terima benturannya", "hint": "Pasti cedera ringan, tapi semua barang aman.", "base": 1,
+        "success": { "text": "Kamu meringkuk melindungi kepala. Babi itu menabrakmu sekali, keras, lalu pergi. Memar, tapi utuh.", "effects": { "damage": { "amount": 8, "cause": "predator" } } } }
+    ]
+  },
+  {
+    "id": "ular", "name": "Ular", "phases": ["pagi", "siang", "sore", "malam"],
+    "desc": "Ular tanah bercorak cokelat, berbisa sedang. Hanya menyerang bila terinjak atau terancam.",
+    "intro": [
+      "Sesuatu mendesis di dekat kakimu. Seekor ular bercorak daun kering mengangkat kepala, lehernya melebar.",
+      "Ranting yang hendak kamu ambil ternyata bergerak. Ular itu melingkar, siap mematuk."
+    ],
+    "tactics": [
+      { "id": "hindar", "text": "Mundur pelan, jauhkan kaki", "hint": "Biasanya berhasil. Gagal berarti tergigit.", "base": 0.75,
+        "success": { "text": "Kamu menarik kaki perlahan. Ular itu menurunkan kepala dan menyelinap ke celah batu." },
+        "fail": { "text": "Ular itu mematuk lebih cepat dari matamu. Pergelangan kakimu terbakar oleh bisa.", "effects": { "damage": { "amount": 8, "cause": "predator" }, "addCondition": ["keracunan"] } } },
+      { "id": "sembunyi", "text": "Membeku, jangan bergerak", "hint": "Ular hanya mematuk yang bergerak.", "base": 0.7,
+        "success": { "text": "Kamu menahan napas lama sekali. Ular itu kehilangan minat dan merayap pergi." },
+        "fail": { "text": "Kakimu kesemutan dan bergeser sedikit. Cukup bagi ular itu untuk mematuk.", "effects": { "damage": { "amount": 8, "cause": "predator" }, "addCondition": ["keracunan"] } } },
+      { "id": "obor", "text": "Usir dengan obor", "hint": "Butuh obor.", "base": 0.85,
+        "requires": { "items": { "obor": 1 } }, "requireHint": "Kamu tidak membawa obor.",
+        "success": { "text": "Panas obor membuat ular itu mundur dan menghilang ke semak." },
+        "fail": { "text": "Ular itu menyerang api, lalu tanganmu.", "effects": { "damage": { "amount": 7, "cause": "predator" }, "addCondition": ["keracunan"] } } },
+      { "id": "tombak", "text": "Tusuk kepalanya dengan tombak", "hint": "Butuh tombak. Berhasil berarti daging.", "base": 0.62,
+        "requires": { "items": { "tombak": 1 } }, "requireHint": "Kamu tidak membawa tombak.",
+        "bonus": { "companions": { "sari": 0.1 } },
+        "success": { "text": "Satu tusukan tepat. Dagingnya sedikit, tapi lebih dari tidak ada.", "effects": { "items": { "daging_mentah": 1 } } },
+        "fail": { "text": "Tombakmu menancap di tanah. Ular itu menggigit tanganmu sebelum kabur.", "effects": { "damage": { "amount": 9, "cause": "predator" }, "addCondition": ["keracunan"] } } },
+      { "id": "terima", "text": "Tendang dan lari, terima gigitannya bila terjadi", "hint": "Hampir pasti tergigit, tapi cepat selesai.", "base": 1,
+        "success": { "text": "Kamu menendang tanah dan berlari. Taring itu sempat menggores betismu.", "effects": { "damage": { "amount": 5, "cause": "predator" }, "addCondition": ["keracunan"] } } }
+    ]
+  },
+  {
+    "id": "buaya", "name": "Buaya muara", "phases": ["pagi", "siang", "sore", "malam"],
+    "desc": "Buaya muara sepanjang perahu. Diam berjam-jam, lalu bergerak secepat petir di tepi air.",
+    "intro": [
+      "Batang kayu di tepi air membuka mata. Buaya muara, sepanjang perahu, meluncur tanpa suara ke arahmu.",
+      "Air keruh di depanmu beriak tanpa angin. Moncong bergerigi muncul, lalu dua mata kuning."
+    ],
+    "tactics": [
+      { "id": "hindar", "text": "Menjauh dari air, ke tanah tinggi", "hint": "Buaya lambat di darat. Gagal berarti gigitan berat.", "base": 0.6,
+        "bonus": { "knowledge": { "ilmu_jalur": 0.1 } },
+        "success": { "text": "Kamu berlari menjauhi tepi air. Buaya itu berhenti di lumpur dan menenggelamkan diri lagi." },
+        "fail": { "text": "Lumpur menjebak kakimu. Rahang buaya menyambar betismu sebelum kamu menendangnya lepas.", "effects": { "damage": { "amount": 22, "cause": "predator" }, "addCondition": ["luka"], "stats": { "kebersihan": -10 } } } },
+      { "id": "sembunyi", "text": "Diam di balik akar bakau", "hint": "Buaya berburu dengan getaran air.", "base": 0.45,
+        "success": { "text": "Kamu menempel di balik akar, tidak bergerak. Buaya itu lewat sejengkal darimu." },
+        "fail": { "text": "Akarnya licin dan kamu tergelincir ke air. Buaya itu menyambar.", "effects": { "damage": { "amount": 20, "cause": "predator" }, "addCondition": ["luka"], "stats": { "kebersihan": -10 } } } },
+      { "id": "obor", "text": "Ayunkan obor ke moncongnya", "hint": "Butuh obor. Buaya tidak terlalu takut api.", "base": 0.55,
+        "requires": { "items": { "obor": 1 } }, "requireHint": "Kamu tidak membawa obor.",
+        "success": { "text": "Api di depan matanya membuat buaya itu ragu cukup lama bagimu untuk mundur." },
+        "fail": { "text": "Buaya itu menerjang menembus api.", "effects": { "damage": { "amount": 18, "cause": "predator" }, "addCondition": ["luka"] } } },
+      { "id": "tombak", "text": "Tusuk matanya dengan tombak", "hint": "Butuh tombak. Sangat berbahaya.", "base": 0.32,
+        "requires": { "items": { "tombak": 1 } }, "requireHint": "Kamu tidak membawa tombak.",
+        "bonus": { "companions": { "rendra": 0.15 } },
+        "success": { "text": "Ujung tombakmu menemukan mata buaya. Ia berguling dan menghilang ke air hitam.", "effects": { "stats": { "moral": 4, "energi": -10 } } },
+        "fail": { "text": "Tombakmu patah di sisik buaya. Rahangnya menghantam pahamu.", "effects": { "damage": { "amount": 26, "cause": "predator" }, "addCondition": ["luka"] } } },
+      { "id": "umpan", "text": "Lempar makanan ke air", "hint": "Kehilangan satu makanan.", "base": 0.88,
+        "cost": { "_makanan": 1 },
+        "success": { "text": "Bekalmu menghantam air. Buaya itu berbalik menyambarnya, dan kamu pergi." },
+        "fail": { "text": "Buaya itu tidak tertarik. Ekornya menghantam kakimu.", "effects": { "damage": { "amount": 12, "cause": "predator" } } } }
+    ]
+  },
+  {
+    "id": "jaguar", "name": "Jaguar", "phases": ["sore", "malam"],
+    "desc": "Kucing besar bertotol yang entah bagaimana sampai di pulau ini. Mungkin hewan uji Candra yang lepas. Pemburu malam yang sabar.",
+    "intro": [
+      "Hutan mendadak sunyi. Di dahan di atasmu, sepasang mata hijau. Jaguar, totolnya seperti bayangan daun.",
+      "Geraman rendah, sangat dekat. Seekor jaguar keluar dari semak, perlahan, menilai seberapa lemah kamu."
+    ],
+    "tactics": [
+      { "id": "hindar", "text": "Mundur perlahan, jangan lari", "hint": "Berlari memancing kejaran.", "base": 0.38,
+        "success": { "text": "Kamu mundur tanpa memunggunginya. Jaguar itu menguap, seolah kamu tidak layak dikejar." },
+        "fail": { "text": "Ia melompat. Cakarnya merobek bahumu sebelum ia mundur ke gelap.", "effects": { "damage": { "amount": 22, "cause": "predator" }, "addCondition": ["luka"] } } },
+      { "id": "sembunyi", "text": "Tampak besar, berteriak, buat suara", "hint": "Kucing besar kadang mundur dari mangsa yang melawan.", "base": 0.5,
+        "success": { "text": "Kamu mengangkat tangan dan berteriak sekeras-kerasnya. Jaguar itu mundur, ekornya mengibas kesal." },
+        "fail": { "text": "Teriakanmu tidak cukup. Ia menerjang dan kamu terlempar ke tanah.", "effects": { "damage": { "amount": 20, "cause": "predator" }, "addCondition": ["luka"] } } },
+      { "id": "obor", "text": "Acungkan api", "hint": "Butuh obor. Pilihan terbaik melawan kucing besar.", "base": 0.86,
+        "requires": { "items": { "obor": 1 } }, "requireHint": "Kamu tidak membawa obor.",
+        "success": { "text": "Api membuat matanya menyipit. Jaguar itu berbalik dan menghilang tanpa suara." },
+        "fail": { "text": "Ia menunggu apimu goyah, lalu menyambar lenganmu.", "effects": { "damage": { "amount": 16, "cause": "predator" } } } },
+      { "id": "tombak", "text": "Tahan tombak, sambut terjangannya", "hint": "Butuh tombak. Sangat berbahaya.", "base": 0.4,
+        "requires": { "items": { "tombak": 1 } }, "requireHint": "Kamu tidak membawa tombak.",
+        "bonus": { "companions": { "rendra": 0.2 } },
+        "success": { "text": "Ia menerjang tepat ke ujung tombakmu. Jaguar itu terluka dan lari. Ia tidak akan kembali dalam waktu dekat.", "effects": { "stats": { "moral": 5, "energi": -12 } } },
+        "fail": { "text": "Tombakmu terlepas. Cakar dan gigi, lalu gelap sebentar.", "effects": { "damage": { "amount": 28, "cause": "predator" }, "addCondition": ["luka"] } } },
+      { "id": "umpan", "text": "Lempar makanan, mundur", "hint": "Kehilangan satu makanan. Kucing lapar mudah dialihkan.", "base": 0.8,
+        "cost": { "_makanan": 1 },
+        "success": { "text": "Ia mencium bekal yang kamu lempar dan memilih makanan yang tidak melawan." },
+        "fail": { "text": "Ia mengabaikan umpanmu. Kamu baru sempat berlari setelah cakarnya menyentuh punggungmu.", "effects": { "damage": { "amount": 14, "cause": "predator" } } } }
+    ]
+  },
+  {
+    "id": "burung_pantai", "name": "Burung pantai agresif", "phases": ["pagi", "siang", "sore"],
+    "desc": "Kawanan burung camar hitam yang menjaga sarang. Menyerang kepala dan merampas makanan.",
+    "intro": [
+      "Langit di atasmu penuh sayap. Kawanan camar hitam menukik sambil menjerit. Kamu terlalu dekat dengan sarang mereka.",
+      "Sebuah paruh menghantam kepalamu dari belakang. Puluhan burung pantai berputar di atas, membidik tasmu."
+    ],
+    "tactics": [
+      { "id": "hindar", "text": "Menunduk dan menjauh dari sarang", "hint": "Biasanya berhasil.", "base": 0.8,
+        "success": { "text": "Kamu menutup kepala dan berjalan cepat menjauh. Jeritan mereka mereda di belakangmu." },
+        "fail": { "text": "Paruh-paruh tajam mematuk kepala dan tanganmu sampai berdarah.", "effects": { "damage": { "amount": 6, "cause": "predator" }, "addCondition": ["luka"] } } },
+      { "id": "sembunyi", "text": "Berlindung di bawah batu", "hint": "Aman, tapi buang waktu.", "base": 0.7,
+        "success": { "text": "Kamu menunggu di bawah batu menjorok sampai kawanan itu bosan.", "effects": { "stats": { "energi": -4 } } },
+        "fail": { "text": "Mereka menunggu lebih sabar darimu, dan menyerang begitu kamu keluar.", "effects": { "damage": { "amount": 5, "cause": "predator" } } } },
+      { "id": "obor", "text": "Ayunkan obor ke udara", "hint": "Butuh obor.", "base": 0.9,
+        "requires": { "items": { "obor": 1 } }, "requireHint": "Kamu tidak membawa obor.",
+        "success": { "text": "Asap dan api membubarkan kawanan itu." },
+        "fail": { "text": "Asap justru membuat mereka makin marah.", "effects": { "damage": { "amount": 5, "cause": "predator" } } } },
+      { "id": "umpan", "text": "Lempar makanan ke pasir", "hint": "Kehilangan satu makanan.", "base": 0.9,
+        "cost": { "_makanan": 1 },
+        "success": { "text": "Kawanan itu berebut makanan yang kamu lempar, melupakanmu sama sekali." },
+        "fail": { "text": "Mereka merebut makanan itu dan tetap mengejarmu.", "effects": { "damage": { "amount": 4, "cause": "predator" } } } },
+      { "id": "terima", "text": "Terobos saja", "hint": "Pasti beberapa patukan, cepat selesai.", "base": 1,
+        "success": { "text": "Kamu berlari menembus kawanan itu. Beberapa patukan, sedikit darah, tapi selesai.", "effects": { "damage": { "amount": 5, "cause": "predator" } } } }
+    ]
+  }
+]

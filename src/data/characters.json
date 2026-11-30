@@ -1,0 +1,99 @@
+[
+ {
+  "id": "arun",
+  "name": "Arun Wijaya",
+  "role": "Teknisi jaringan komunikasi",
+  "color": "#e0a458",
+  "desc": "Tiga puluh empat tahun, mantan teknisi jaringan Nusantara-7. Paham radio, elektronik, perbaikan alat, dan navigasi dasar. Ia ingin pulang kepada adiknya, Nadia. Ada satu malam yang tidak pernah ia ceritakan: saat ia memilih menyelamatkan peralatan lebih dulu, dan rekannya tidak sempat dievakuasi.",
+  "skills": [
+   "Merakit radio dan suar darurat",
+   "Memperbaiki menara dan peralatan",
+   "Membaca arah dasar"
+  ]
+ },
+ {
+  "id": "sari",
+  "name": "Sari Rahmadani",
+  "role": "Biolog laut",
+  "color": "#6fc2a8",
+  "desc": "Peneliti ekologi laut yang ikut Nusantara-7 untuk mensurvei terumbu karang Karuna. Tenang, teliti, dan keras kepala soal kebenaran. Ia tahu tanaman mana yang menyembuhkan dan mana yang membunuh.",
+  "values": "Menghargai kejujuran, kepedulian pada orang dan alam, dan janji yang ditepati.",
+  "skills": [
+   "Mengenali tanaman obat dan racun",
+   "Membaca perilaku ikan dan hewan",
+   "Menganalisis sampel air"
+  ],
+  "allyBenefit": "Di basis: beri dan herbal aman dimakan, luka dirawat tiap malam bila ada herbal di simpanan. Setiap hari ia membawa beri dan herbal.",
+  "daily": {
+   "items": {
+    "beri": 2,
+    "herbal": 1
+   },
+   "text": "Sari kembali dari hutan membawa beri yang aman dan daun herbal."
+  }
+ },
+ {
+  "id": "pakmat",
+  "name": "Pak Mat Salleh",
+  "role": "Nelayan tua",
+  "color": "#d9b26f",
+  "desc": "Nelayan tujuh puluh tahun yang tinggal sendirian di desa terlantar. Ia tahu arus, cuaca, jalur aman, dan cerita yang orang lain ingin dilupakan. Anak laki-lakinya hilang di laut bertahun-tahun lalu.",
+  "values": "Menghormati keberanian melawan yang salah, kesabaran, dan orang yang mau mendengar.",
+  "skills": [
+   "Membaca cuaca esok hari",
+   "Menyimpul jaring dan mengasap ikan",
+   "Memperbaiki perahu",
+   "Jalur aman di pulau dan selat"
+  ],
+  "allyBenefit": "Prakiraan cuaca esok hari, perjalanan lebih aman, perbaikan perahu lebih cepat. Setiap hari ia membawa pulang ikan.",
+  "daily": {
+   "items": {
+    "ikan": 2
+   },
+   "text": "Pak Mat pulang dari teluk dengan dua ekor ikan."
+  }
+ },
+ {
+  "id": "rendra",
+  "name": "Kapten Rendra",
+  "role": "Kapten Nusantara-7",
+  "color": "#c46d5e",
+  "desc": "Kapten kapal yang disiplin dan karismatik. Ia selamat dengan kaki terluka dan bersembunyi di menara Tebing Angin. Ia menyembunyikan sesuatu tentang kargo kapalnya.",
+  "values": "Menghargai ketegasan, efisiensi, dan keputusan sulit yang diambil tanpa ragu.",
+  "skills": [
+   "Berburu dan bertahan di alam liar",
+   "Memimpin dan mengatur jatah",
+   "Mengetahui isi kargo dan kode Candra"
+  ],
+  "allyBenefit": "Di basis: berburu dan melawan predator lebih kuat, malam di basis lebih aman. Setiap hari ia membawa kayu bakar.",
+  "daily": {
+   "items": {
+    "kayu": 2,
+    "daging_mentah": 1
+   },
+   "text": "Kapten Rendra menumpuk kayu bakar dan membawa hasil buruan kecil."
+  }
+ },
+ {
+  "id": "sinyal",
+  "name": "Sinyal",
+  "role": "Suara di radio",
+  "color": "#9b6fd1",
+  "desc": "Suara yang muncul di antara desis radio. Ia tahu namamu, tahu pulau ini, dan tahu terlalu banyak. Kadang menolong, kadang meminta sesuatu.",
+  "skills": [
+   "Memberi petunjuk dan koordinat",
+   "Membuka pintu Candra",
+   "Menguatkan sinyal darurat"
+  ]
+ },
+ {
+  "id": "nadia",
+  "name": "Nadia Wijaya",
+  "role": "Adik Arun",
+  "color": "#e7a1b0",
+  "desc": "Adik perempuan Arun, analis data di Makassar. Hadir lewat foto, kenangan, dan arsip. Ada hal tentang pekerjaannya yang tidak pernah ia ceritakan pada kakaknya.",
+  "skills": [
+   "Kenangan yang menguatkan moral"
+  ]
+ }
+]

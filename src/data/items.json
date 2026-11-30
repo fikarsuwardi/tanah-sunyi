@@ -1,0 +1,575 @@
+[
+ {
+  "id": "beri",
+  "name": "Beri hutan",
+  "category": "makanan",
+  "weight": 0.2,
+  "spoil": 0.3,
+  "desc": "Buah kecil merah gelap. Sebagian aman, sebagian membuat perut melilit. Mata yang terlatih bisa membedakannya.",
+  "use": {
+   "verb": "makan",
+   "stats": {
+    "kenyang": 8,
+    "hidrasi": 2
+   },
+   "poison": 0.2,
+   "safeWith": "ilmu_herbal"
+  }
+ },
+ {
+  "id": "kelapa",
+  "name": "Kelapa",
+  "category": "makanan",
+  "weight": 1,
+  "desc": "Air dan daging buah dalam satu cangkang. Sumber air paling jujur di pantai ini.",
+  "use": {
+   "verb": "makan",
+   "stats": {
+    "kenyang": 10,
+    "hidrasi": 16
+   }
+  }
+ },
+ {
+  "id": "ikan",
+  "name": "Ikan mentah",
+  "category": "makanan",
+  "weight": 0.6,
+  "spoil": 0.5,
+  "desc": "Masih licin dan dingin. Dimakan mentah bisa membawa cacing dan bakteri. Lebih baik dibakar.",
+  "use": {
+   "verb": "makan",
+   "stats": {
+    "kenyang": 10
+   },
+   "poison": 0.3
+  }
+ },
+ {
+  "id": "ikan_bakar",
+  "name": "Ikan bakar",
+  "category": "makanan",
+  "weight": 0.5,
+  "spoil": 0.35,
+  "desc": "Kulitnya hangus, dagingnya putih dan lembut. Bau asapnya mengingatkan pada rumah.",
+  "use": {
+   "verb": "makan",
+   "stats": {
+    "kenyang": 22,
+    "moral": 2
+   }
+  }
+ },
+ {
+  "id": "daging_mentah",
+  "name": "Daging mentah",
+  "category": "makanan",
+  "weight": 0.8,
+  "spoil": 0.5,
+  "desc": "Hasil buruan atau jebakan. Cepat busuk di udara lembap, berbahaya bila dimakan mentah.",
+  "use": {
+   "verb": "makan",
+   "stats": {
+    "kenyang": 12
+   },
+   "poison": 0.45
+  }
+ },
+ {
+  "id": "daging_matang",
+  "name": "Daging matang",
+  "category": "makanan",
+  "weight": 0.7,
+  "spoil": 0.35,
+  "desc": "Daging panggang yang mengenyangkan dan memberi tenaga. Bertahan sehari dua hari.",
+  "use": {
+   "verb": "makan",
+   "stats": {
+    "kenyang": 30,
+    "energi": 4,
+    "moral": 3
+   }
+  }
+ },
+ {
+  "id": "daging_asap",
+  "name": "Daging asap",
+  "category": "makanan",
+  "weight": 0.5,
+  "desc": "Kering, keras, dan asin oleh asap. Tidak membusuk. Bekal perjalanan terbaik.",
+  "use": {
+   "verb": "makan",
+   "stats": {
+    "kenyang": 25,
+    "energi": 3
+   }
+  }
+ },
+ {
+  "id": "ransum",
+  "name": "Ransum darurat",
+  "category": "makanan",
+  "weight": 0.4,
+  "desc": "Biskuit padat berlogo Nusantara-7. Rasanya seperti kardus manis, tapi isinya kalori murni.",
+  "use": {
+   "verb": "makan",
+   "stats": {
+    "kenyang": 35,
+    "energi": 6
+   }
+  }
+ },
+ {
+  "id": "air_kotor",
+  "name": "Air kotor",
+  "category": "air",
+  "weight": 1,
+  "desc": "Air sungai, rawa, atau genangan. Menghilangkan haus, tapi bisa membawa penyakit. Rebus dulu bila sempat.",
+  "use": {
+   "verb": "minum",
+   "stats": {
+    "hidrasi": 20
+   },
+   "poison": 0.35
+  }
+ },
+ {
+  "id": "air_matang",
+  "name": "Air matang",
+  "category": "air",
+  "weight": 1,
+  "desc": "Air yang sudah direbus di atas api. Hangat, aman, dan berharga.",
+  "use": {
+   "verb": "minum",
+   "stats": {
+    "hidrasi": 28
+   }
+  }
+ },
+ {
+  "id": "air_hujan",
+  "name": "Air hujan",
+  "category": "air",
+  "weight": 1,
+  "desc": "Air hujan yang tertampung bersih. Langit memberi, asal kamu siap menadah.",
+  "use": {
+   "verb": "minum",
+   "stats": {
+    "hidrasi": 26
+   }
+  }
+ },
+ {
+  "id": "kayu",
+  "name": "Kayu",
+  "category": "bahan_alam",
+  "weight": 1,
+  "desc": "Ranting, dahan, dan kayu apung. Bahan bakar api dan rangka hampir semua bangunan."
+ },
+ {
+  "id": "batu",
+  "name": "Batu",
+  "category": "bahan_alam",
+  "weight": 1,
+  "desc": "Batu vulkanik dan batu sungai. Untuk tungku api, kapak, dan mata tombak."
+ },
+ {
+  "id": "serat",
+  "name": "Serat tanaman",
+  "category": "bahan_alam",
+  "weight": 0.3,
+  "desc": "Serat pandan dan rotan muda. Dipilin menjadi tali atau dianyam menjadi atap."
+ },
+ {
+  "id": "belerang",
+  "name": "Belerang",
+  "category": "bahan_alam",
+  "weight": 0.4,
+  "desc": "Kristal kuning dari bibir kawah. Mudah terbakar, membuat api menyala bahkan di udara basah."
+ },
+ {
+  "id": "kain",
+  "name": "Kain",
+  "category": "material",
+  "weight": 0.3,
+  "desc": "Potongan terpal, seragam, dan layar. Untuk atap, obor, masker, dan menambal pakaian."
+ },
+ {
+  "id": "tali",
+  "name": "Tali",
+  "category": "material",
+  "weight": 0.3,
+  "desc": "Tali pilinan serat atau sisa tambang kapal. Pengikat semua hal."
+ },
+ {
+  "id": "plastik",
+  "name": "Plastik",
+  "category": "material",
+  "weight": 0.3,
+  "desc": "Lembaran plastik, botol, dan jeriken pecah. Kedap air, cocok untuk penampung dan ember."
+ },
+ {
+  "id": "logam",
+  "name": "Log (logam bekas)",
+  "category": "material",
+  "weight": 0.8,
+  "desc": "Potongan pelat dan kawat dari bangkai kapal atau menara tua. Persediaannya terbatas, jadi pakai dengan hemat."
+ },
+ {
+  "id": "kabel",
+  "name": "Kabel",
+  "category": "material",
+  "weight": 0.3,
+  "desc": "Kabel tembaga terbungkus karet. Bagi Arun, ini sama berharganya dengan makanan."
+ },
+ {
+  "id": "komponen",
+  "name": "Komponen elektronik",
+  "category": "material",
+  "weight": 0.2,
+  "desc": "Transistor, kapasitor, papan sirkuit. Langka. Kunci untuk radio dan sinyal."
+ },
+ {
+  "id": "baterai",
+  "name": "Baterai",
+  "category": "material",
+  "weight": 0.4,
+  "desc": "Sel baterai yang masih menyimpan sedikit listrik. Tidak bisa dibuat di pulau ini."
+ },
+ {
+  "id": "bahan_bakar",
+  "name": "Bahan bakar",
+  "category": "material",
+  "weight": 1,
+  "desc": "Jeriken solar yang setengah terisi. Menyalakan api di cuaca apa pun dan menghidupkan generator suar."
+ },
+ {
+  "id": "kapak_batu",
+  "name": "Kapak batu",
+  "category": "alat",
+  "weight": 1.2,
+  "durability": 14,
+  "desc": "Mata batu terikat pada gagang kayu. Menggandakan hasil kayu."
+ },
+ {
+  "id": "pisau",
+  "name": "Pisau",
+  "category": "alat",
+  "weight": 0.3,
+  "durability": 20,
+  "desc": "Pisau dari pelat kapal yang diasah. Membantu mengumpulkan serat, berburu darurat, dan menyembelih hasil buruan."
+ },
+ {
+  "id": "tombak",
+  "name": "Tombak",
+  "category": "alat",
+  "weight": 1,
+  "durability": 10,
+  "desc": "Kayu lurus bermata batu. Untuk berburu, menombak ikan, dan berdiri tegak di depan predator."
+ },
+ {
+  "id": "kail",
+  "name": "Kail",
+  "category": "alat",
+  "weight": 0.1,
+  "durability": 12,
+  "desc": "Kail logam dengan senar serat. Memancing jadi mungkin."
+ },
+ {
+  "id": "jaring",
+  "name": "Jaring",
+  "category": "alat",
+  "weight": 1,
+  "durability": 16,
+  "desc": "Jaring simpul nelayan. Hasil tangkapan jauh lebih banyak daripada kail."
+ },
+ {
+  "id": "perangkap",
+  "name": "Perangkap",
+  "category": "alat",
+  "weight": 1,
+  "desc": "Jerat kayu dan tali. Dipasang di hutan, rawa, atau pantai, lalu diperiksa kemudian."
+ },
+ {
+  "id": "ember",
+  "name": "Ember",
+  "category": "alat",
+  "weight": 0.5,
+  "durability": 30,
+  "desc": "Ember plastik bertali. Mengambil air lebih banyak dan merebus air dalam jumlah besar."
+ },
+ {
+  "id": "obor",
+  "name": "Obor",
+  "category": "alat",
+  "weight": 0.5,
+  "durability": 4,
+  "desc": "Kain berminyak di ujung kayu. Mengusir predator, menerangi gua, dan menyalakan api."
+ },
+ {
+  "id": "masker",
+  "name": "Masker kain",
+  "category": "alat",
+  "weight": 0.1,
+  "durability": 4,
+  "desc": "Kain berlapis yang dibasahi. Mengurangi bahaya gas vulkanik di Kawah Abadi."
+ },
+ {
+  "id": "radio_rusak",
+  "name": "Radio rusak",
+  "category": "quest",
+  "weight": 0.8,
+  "keep": true,
+  "desc": "Radio genggam dari kotak darurat. Layarnya retak, tapi kadang masih berdesis menangkap sesuatu."
+ },
+ {
+  "id": "obat",
+  "name": "Obat",
+  "category": "obat",
+  "weight": 0.2,
+  "desc": "Antibiotik dan antiseptik dari kotak P3K. Menyembuhkan infeksi, luka, dan keracunan.",
+  "use": {
+   "verb": "obati",
+   "stats": {
+    "kesehatan": 15
+   },
+   "cures": [
+    "infeksi",
+    "luka",
+    "keracunan"
+   ]
+  }
+ },
+ {
+  "id": "herbal",
+  "name": "Herbal",
+  "category": "obat",
+  "weight": 0.1,
+  "spoil": 0.2,
+  "desc": "Daun sirih hutan dan akar kunyit liar. Dengan pengetahuan yang benar, bisa menutup luka.",
+  "use": {
+   "verb": "obati",
+   "stats": {
+    "kesehatan": 3
+   },
+   "cures": [
+    "luka"
+   ],
+   "safeWith": "ilmu_herbal"
+  }
+ },
+ {
+  "id": "ramuan_herbal",
+  "name": "Ramuan herbal",
+  "category": "obat",
+  "weight": 0.3,
+  "desc": "Rebusan herbal resep Sari. Menenangkan perut beracun dan sering mengalahkan infeksi.",
+  "use": {
+   "verb": "obati",
+   "stats": {
+    "kesehatan": 8
+   },
+   "cures": [
+    "keracunan",
+    "infeksi"
+   ],
+   "cureChance": 0.65
+  }
+ },
+ {
+  "id": "peta_rusak",
+  "name": "Peta rusak",
+  "category": "dokumen",
+  "weight": 0.1,
+  "keep": true,
+  "desc": "Peta laut tulisan tangan, separuh hangus. Menandai celah karang di Selat Karam.",
+  "use": {
+   "verb": "baca",
+   "oncePerDay": true,
+   "effects": {
+    "discover": [
+     "selat_karam"
+    ],
+    "flags": [
+     "peta_dibaca"
+    ],
+    "log": "Garis-garis pensil di peta menunjuk celah karang di timur laut: Selat Karam."
+   }
+  }
+ },
+ {
+  "id": "dokumen_candra",
+  "name": "Dokumen Candra",
+  "category": "dokumen",
+  "weight": 0.1,
+  "keep": true,
+  "desc": "Lembar laporan berstempel CANDRA. Bukti tertulis tentang apa yang terjadi di pulau ini.",
+  "use": {
+   "verb": "baca",
+   "effects": {
+    "log": "Laporan berstempel CANDRA: uji resonansi geomagnetik, efek samping pada penduduk, rekomendasi untuk menutup proyek. Semua rekomendasi itu dicoret."
+   }
+  }
+ },
+ {
+  "id": "rekaman_penyintas",
+  "name": "Rekaman penyintas",
+  "category": "dokumen",
+  "weight": 0.3,
+  "keep": true,
+  "desc": "Pita kaset dalam perekam tua bertenaga engkol. Suara seseorang yang pernah terdampar di sini.",
+  "use": {
+   "verb": "baca",
+   "effects": {
+    "next": "e_putar_rekaman"
+   }
+  }
+ },
+ {
+  "id": "log_kapal",
+  "name": "Log kapal",
+  "category": "dokumen",
+  "weight": 0.3,
+  "keep": true,
+  "desc": "Buku log Nusantara-7. Ada halaman manifes kargo yang tidak cocok dengan misi penelitian.",
+  "use": {
+   "verb": "baca",
+   "effects": {
+    "next": "e_baca_log"
+   }
+  }
+ },
+ {
+  "id": "arsip_nadia",
+  "name": "Arsip Nadia",
+  "category": "dokumen",
+  "weight": 0.1,
+  "keep": true,
+  "desc": "Map bertuliskan N. WIJAYA, ANALIS DATA. Tulisan tangan adikmu ada di halaman terakhir.",
+  "use": {
+   "verb": "baca",
+   "effects": {
+    "next": "e_baca_arsip"
+   }
+  }
+ },
+ {
+  "id": "kunci_akses",
+  "name": "Kartu akses Candra",
+  "category": "quest",
+  "weight": 0.1,
+  "keep": true,
+  "desc": "Kartu magnetik dengan logo bulan sabit. Membuka ruang kendali dan pintu inti Candra."
+ },
+ {
+  "id": "sampel_air",
+  "name": "Sampel air",
+  "category": "quest",
+  "weight": 0.3,
+  "keep": true,
+  "desc": "Botol berisi air rawa yang berpendar samar dalam gelap. Sari ingin menelitinya."
+ },
+ {
+  "id": "kotak_kargo",
+  "name": "Kotak kargo tersegel",
+  "category": "quest",
+  "weight": 3,
+  "keep": true,
+  "desc": "Kotak baja dari palka Nusantara-7 dengan segel militer. Kapten Rendra menginginkannya.",
+  "use": {
+   "verb": "buka",
+   "effects": {
+    "next": "e_buka_kargo"
+   }
+  }
+ },
+ {
+  "id": "inti_resonator",
+  "name": "Inti resonator",
+  "category": "quest",
+  "weight": 2,
+  "keep": true,
+  "desc": "Silinder kristal di dalam kotak kargo. Bergetar halus setiap kali radio berdesis."
+ },
+ {
+  "id": "kompas",
+  "name": "Kompas",
+  "category": "langka",
+  "weight": 0.2,
+  "keep": true,
+  "desc": "Kompas kuningan dari anjungan kapal. Menjaga arah di dalam kabut."
+ },
+ {
+  "id": "foto_nadia",
+  "name": "Foto Nadia",
+  "category": "langka",
+  "weight": 0,
+  "keep": true,
+  "desc": "Foto laminasi kamu dan Nadia di pelabuhan Makassar. Di baliknya tertulis: pulang ya, Kak.",
+  "use": {
+   "verb": "kenang",
+   "oncePerDay": true,
+   "stats": {
+    "moral": 10
+   }
+  }
+ },
+ {
+  "id": "radio_darurat",
+  "name": "Radio darurat",
+  "category": "langka",
+  "weight": 0.9,
+  "keep": true,
+  "desc": "Radio rakitanmu sendiri. Menangkap Sinyal dengan jernih dan bisa menjadi otak suar darurat."
+ },
+ {
+  "id": "data_inti",
+  "name": "Data inti Candra",
+  "category": "langka",
+  "weight": 0.2,
+  "keep": true,
+  "desc": "Kepingan memori berisi seluruh catatan eksperimen Candra sejak 1987. Bukti yang bisa mengguncang banyak orang."
+ },
+ {
+  "id": "api_unggun",
+  "name": "Api unggun",
+  "category": "bangunan",
+  "weight": 0,
+  "desc": "Tungku batu di basis. Untuk memasak, merebus air, menghangatkan badan, dan menjauhkan predator."
+ },
+ {
+  "id": "shelter",
+  "name": "Shelter",
+  "category": "bangunan",
+  "weight": 0,
+  "desc": "Pondok rangka kayu beratap anyaman dan terpal. Melindungi dari hujan, angin, dan malam."
+ },
+ {
+  "id": "penampung_hujan",
+  "name": "Penampung hujan",
+  "category": "bangunan",
+  "weight": 0,
+  "desc": "Terpal plastik yang mengalirkan hujan ke wadah. Sumber air stabil selama langit masih menangis."
+ },
+ {
+  "id": "rak_penyimpanan",
+  "name": "Rak penyimpanan",
+  "category": "bangunan",
+  "weight": 0,
+  "desc": "Rak kayu beratap. Menyimpan lebih banyak barang dan melindunginya dari hujan dan hewan."
+ },
+ {
+  "id": "perahu_kecil",
+  "name": "Perahu kecil",
+  "category": "bangunan",
+  "weight": 0,
+  "desc": "Perahu cadik milik mendiang anak Pak Mat. Lambungnya retak, tapi bentuknya masih jujur."
+ },
+ {
+  "id": "sinyal_darurat",
+  "name": "Suar sinyal darurat",
+  "category": "bangunan",
+  "weight": 0,
+  "desc": "Pemancar darurat di puncak menara Tebing Angin. Bisa memanggil penyelamat bila langit mengizinkan."
+ }
+]

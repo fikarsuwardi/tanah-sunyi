@@ -1,0 +1,227 @@
+[
+ {
+  "id": "jelajah",
+  "name": "Jelajah lokasi",
+  "icon": "🧭",
+  "cost": 1,
+  "energy": 7,
+  "group": "utama",
+  "desc": "Telusuri sekitar untuk menemukan jalur, rahasia, dan lokasi baru."
+ },
+ {
+  "id": "pergi",
+  "name": "Pergi",
+  "icon": "🥾",
+  "cost": 1,
+  "energy": 6,
+  "group": "utama",
+  "desc": "Berjalan ke lokasi yang terhubung. Jalur jauh memakan lebih banyak aksi."
+ },
+ {
+  "id": "kumpulkan",
+  "name": "Kumpulkan resource",
+  "icon": "🪵",
+  "cost": 1,
+  "energy": 6,
+  "group": "utama",
+  "desc": "Ambil bahan dari lokasi ini. Alat yang tepat menambah hasil."
+ },
+ {
+  "id": "minum",
+  "name": "Minum",
+  "icon": "💧",
+  "cost": 1,
+  "energy": 0,
+  "group": "utama",
+  "desc": "Minum dari persediaan air. Air kotor berisiko."
+ },
+ {
+  "id": "makan",
+  "name": "Makan",
+  "icon": "🍖",
+  "cost": 1,
+  "energy": 0,
+  "group": "utama",
+  "desc": "Makan dari persediaan. Makanan mentah berisiko."
+ },
+ {
+  "id": "istirahat",
+  "name": "Istirahat",
+  "icon": "🌿",
+  "cost": 1,
+  "energy": -12,
+  "group": "utama",
+  "desc": "Duduk dan atur napas. Memulihkan sedikit tenaga."
+ },
+ {
+  "id": "mandi",
+  "name": "Membersihkan diri",
+  "icon": "🫧",
+  "cost": 1,
+  "energy": 2,
+  "group": "utama",
+  "desc": "Mandi dan cuci pakaian di air. Air tawar membersihkan lebih baik daripada air laut."
+ },
+ {
+  "id": "tidur",
+  "name": "Tidur",
+  "icon": "🌙",
+  "cost": 3,
+  "energy": 0,
+  "group": "utama",
+  "desc": "Tidur sampai pagi. Shelter dan api membuat tidur jauh lebih memulihkan."
+ },
+ {
+  "id": "api",
+  "name": "Membuat api",
+  "icon": "🔥",
+  "cost": 1,
+  "energy": 5,
+  "group": "utama",
+  "desc": "Nyalakan atau tambah kayu di api unggun basis. Hujan membuatnya sulit."
+ },
+ {
+  "id": "masak",
+  "name": "Memasak",
+  "icon": "🍳",
+  "cost": 1,
+  "energy": 2,
+  "group": "utama",
+  "desc": "Masak makanan dan rebus air di api yang menyala."
+ },
+ {
+  "id": "mancing",
+  "name": "Memancing",
+  "icon": "🎣",
+  "cost": 1,
+  "energy": 6,
+  "group": "utama",
+  "desc": "Tangkap ikan dengan kail, jaring, atau tombak."
+ },
+ {
+  "id": "berburu",
+  "name": "Berburu",
+  "icon": "🏹",
+  "cost": 1,
+  "energy": 12,
+  "group": "utama",
+  "desc": "Buru hewan dengan tombak. Hasil besar, risiko besar."
+ },
+ {
+  "id": "jebakan",
+  "name": "Pasang atau periksa jebakan",
+  "icon": "🪤",
+  "cost": 1,
+  "energy": 4,
+  "group": "utama",
+  "desc": "Pasang perangkap, lalu periksa kemudian. Bekerja saat kamu tidak ada."
+ },
+ {
+  "id": "bangun",
+  "name": "Membangun",
+  "icon": "🛖",
+  "cost": 1,
+  "energy": 8,
+  "group": "utama",
+  "desc": "Dirikan bangunan di basis: shelter, api unggun, penampung, rak."
+ },
+ {
+  "id": "crafting",
+  "name": "Crafting",
+  "icon": "🛠",
+  "cost": 1,
+  "energy": 4,
+  "group": "utama",
+  "desc": "Buat alat dan bahan dari persediaan."
+ },
+ {
+  "id": "perbaiki",
+  "name": "Memperbaiki",
+  "icon": "🔧",
+  "cost": 1,
+  "energy": 4,
+  "group": "utama",
+  "desc": "Perbaiki alat, pakaian, shelter, menara, atau perahu."
+ },
+ {
+  "id": "simpan",
+  "name": "Menyimpan barang",
+  "icon": "📦",
+  "cost": 1,
+  "energy": 1,
+  "group": "utama",
+  "desc": "Pindahkan barang antara tas dan simpanan basis."
+ },
+ {
+  "id": "bicara",
+  "name": "Berbicara",
+  "icon": "💬",
+  "cost": 1,
+  "energy": 0,
+  "group": "utama",
+  "desc": "Habiskan waktu dengan seseorang. Dengarkan, tanyakan, dan janjikan."
+ },
+ {
+  "id": "radio",
+  "name": "Periksa radio",
+  "icon": "📻",
+  "cost": 1,
+  "energy": 1,
+  "group": "utama",
+  "desc": "Dengarkan desis radio. Kadang ada yang menjawab."
+ },
+ {
+  "id": "pelarian",
+  "name": "Menyusuri jalur pelarian",
+  "icon": "⛵",
+  "cost": 1,
+  "energy": 6,
+  "group": "utama",
+  "desc": "Periksa jalan keluar dari pulau: perahu, suar, atau inti Candra."
+ },
+ {
+  "id": "d_predator",
+  "name": "Melawan atau mengusir predator",
+  "icon": "⚔",
+  "cost": 0,
+  "energy": 0,
+  "group": "darurat",
+  "desc": "Muncul saat predator mendekat."
+ },
+ {
+  "id": "d_tolong",
+  "name": "Menolong yang terluka",
+  "icon": "🩹",
+  "cost": 0,
+  "energy": 0,
+  "group": "darurat",
+  "desc": "Muncul saat seseorang butuh pertolongan segera."
+ },
+ {
+  "id": "d_selamatkan",
+  "name": "Menyelamatkan barang",
+  "icon": "🌧",
+  "cost": 0,
+  "energy": 0,
+  "group": "darurat",
+  "desc": "Muncul saat hujan atau badai mengancam persediaan."
+ },
+ {
+  "id": "d_suara",
+  "name": "Memeriksa suara aneh",
+  "icon": "👂",
+  "cost": 0,
+  "energy": 0,
+  "group": "darurat",
+  "desc": "Muncul saat sesuatu terdengar di kegelapan."
+ },
+ {
+  "id": "d_moral",
+  "name": "Menghadapi pilihan moral",
+  "icon": "⚖",
+  "cost": 0,
+  "energy": 0,
+  "group": "darurat",
+  "desc": "Muncul saat keputusan tidak bisa ditunda."
+ }
+]

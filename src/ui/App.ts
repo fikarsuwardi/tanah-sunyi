@@ -1,0 +1,493 @@
+/**
+ * Aplikasi UI: kerangka layar, tab, modal, dan satu penangan klik untuk semua tombol. UI tidak
+ * pernah mengubah state permainan sendiri; semua lewat store.dispatch.
+ */
+import type { GameState } from '../game/types';
+import { store, type ChangeInfo } from '../game/store';
+import type { Command } from '../game/systems/actions';
+import { bridge } from '../game/bridge';
+import { KEY_AUTO, KEY_MANUAL, savedAt } from '../game/systems/save';
+import { LOCATIONS } from '../game/systems/data';
+import { atBase } from '../game/systems/inventory';
+import { sound } from '../audio/sound';
+import { renderHeader, renderStatus, renderAllWarnings } from './components/StatusBar';
+import { renderActions } from './components/ActionPanel';
+import { renderInventory } from './components/InventoryPanel';
+import { renderCraftingTab } from './components/CraftingPanel';
+import { renderBase } from './components/BasePanel';
+import { renderRelations } from './components/CharacterPanel';
+import { renderQuests } from './components/QuestPanel';
+import { renderLog } from './components/LogPanel';
+import { renderEvent } from './components/EventModal';
+import { renderDialogue } from './components/DialogueModal';
+import { renderSavePanel } from './components/SavePanel';
+import { renderGameOver } from './components/GameOverScreen';
+import { renderVictory } from './components/VictoryScreen';
+import { renderMapCard } from './components/MapPanel';
+import { renderHelp, renderTitle } from './components/TitleScreen';
+import { esc } from './dom';
+
+type Tab = 'aksi' | 'tas' | 'buat' | 'basis' | 'orang' | 'tujuan' | 'log';
+const TABS: [Tab, string, string][] = [
+  ['aksi', 'Aksi', '🧭'],
+  ['tas', 'Tas', '🎒'],
+  ['buat', 'Buat', '🛠'],
+  ['basis', 'Basis', '⛺'],
+  ['orang', 'Orang', '👥'],
+  ['tujuan', 'Tujuan', '📜'],
+  ['log', 'Log', '📓'],
+];
+
+/** Klik yang terlalu cepat setelah tombol baru muncul diabaikan (ketukan yang menembus lapisan). */
+const GUARD_MS = 350;
+
+export class App {
+  private root: HTMLElement;
+  private tab: Tab = 'aksi';
+  private sub: string | null = null;
+  private invCat = 'semua';
+  private craftCat = 'alat';
+  private overlay: 'menu' | 'help' | 'warnings' | null = null;
+  private confirmText: string | null = null;
+  private confirmFn: (() => void) | null = null;
+  private selected: string | null = null;
+  private lineShown = 1;
+  private modalKey = '';
+  private guardUntil = 0;
+  private lastResult: { text?: string; summary?: string[] } | null = null;
+  private toastTimer = 0;
+  private fileInput!: HTMLInputElement;
+
+  constructor(root: HTMLElement) {
+    this.root = root;
+    this.root.innerHTML = `
+      <div id="screen" class="screen-layer"></div>
+      <div id="game" class="game">
+        <header id="hud" class="hud"></header>
+        <section id="status" class="status" aria-label="Status Arun"></section>
+        <main class="main">
+          <div class="left">
+            <div id="map-wrap" class="map-wrap"><div id="map" class="map" aria-label="Peta Pulau Seruni"></div><div id="map-card"></div></div>
+            <div id="log-desk" class="log-desk" aria-label="Catatan kejadian"></div>
+          </div>
+          <div class="right">
+            <nav id="tabs" class="tabs" aria-label="Panel"></nav>
+            <div id="panel" class="panel"></div>
+          </div>
+        </main>
+      </div>
+      <div id="modal" class="modal" hidden></div>
+      <div id="confirm" class="modal confirm" hidden></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <input type="file" id="file" accept="application/json,.json" hidden>`;
+    this.fileInput = this.root.querySelector('#file') as HTMLInputElement;
+    this.fileInput.addEventListener('change', () => this.importFile());
+    this.root.addEventListener('click', (e) => this.onClick(e));
+    this.root.addEventListener('input', (e) => this.onInput(e));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') this.closeOverlays();
+    });
+    bridge.onSelect((id) => {
+      this.selected = id;
+      this.render();
+    });
+    store.subscribe((s, info) => this.onChange(s, info));
+    this.applySettings();
+    this.render();
+  }
+
+  get mapEl(): HTMLElement {
+    return this.root.querySelector('#map') as HTMLElement;
+  }
+
+  private onChange(s: GameState | null, info: ChangeInfo): void {
+    if (info.result) {
+      if (!info.result.ok && info.result.text) this.toast(info.result.text, 'bad');
+      else if (info.result.ok && (info.result.text || info.result.summary?.length)) this.lastResult = { text: info.result.text, summary: info.result.summary };
+    }
+    for (const fx of info.fx) {
+      sound.play(fx);
+      if (fx === 'predator' || fx === 'alarm' || fx === 'radio' || fx === 'mati') bridge.flash(fx);
+    }
+    if (s && this.selected && this.selected === s.location) this.selected = null;
+    this.applySettings();
+    sound.setScene(s && !s.dead && !s.ending ? s : null);
+    this.render();
+  }
+
+  private applySettings(): void {
+    const st = store.meta.settings;
+    document.body.classList.toggle('big-text', st.bigText);
+    document.body.classList.toggle('reduce-motion', st.reduceMotion);
+    bridge.reduceMotion = st.reduceMotion;
+    sound.configure(st.sound, st.volume);
+  }
+
+  /* ------------------------------------------------------------ render */
+
+  render(): void {
+    const s = store.state;
+    const screen = this.root.querySelector('#screen') as HTMLElement;
+    const game = this.root.querySelector('#game') as HTMLElement;
+    const inGame = !!s && !s.dead && !s.ending;
+    bridge.update(s, !inGame);
+    if (!s) {
+      const auto = savedAt(KEY_AUTO);
+      screen.innerHTML = renderTitle(store.meta, auto, !!savedAt(KEY_MANUAL));
+    } else if (s.dead) {
+      screen.innerHTML = renderGameOver(s, !!savedAt(KEY_MANUAL));
+    } else if (s.ending) {
+      screen.innerHTML = renderVictory(s, store.meta);
+    } else screen.innerHTML = '';
+    screen.hidden = inGame;
+    game.hidden = false;
+    document.body.classList.toggle('on-title', !inGame);
+    if (inGame) this.renderGame(s!);
+    this.renderModal();
+  }
+
+  private keepScroll(el: HTMLElement, html: string): void {
+    const top = el.scrollTop;
+    el.innerHTML = html;
+    el.scrollTop = top;
+  }
+
+  private renderGame(s: GameState): void {
+    (this.root.querySelector('#hud') as HTMLElement).innerHTML = renderHeader(s);
+    (this.root.querySelector('#status') as HTMLElement).innerHTML = renderStatus(s);
+    (this.root.querySelector('#tabs') as HTMLElement).innerHTML = TABS.map(
+      ([id, label, icon]) => `<button class="tab ${this.tab === id ? 'on' : ''} tab-${id}" data-ui="tab:${id}"><span class="tab-icon">${icon}</span><span>${label}</span></button>`,
+    ).join('');
+    const panel = this.root.querySelector('#panel') as HTMLElement;
+    let html = '';
+    switch (this.tab) {
+      case 'aksi': {
+        const res = this.lastResult;
+        const resHtml = res ? `<div class="last-result">${res.text ? `<p>${esc(res.text)}</p>` : ''}${res.summary?.length ? `<div class="chips">${res.summary.map((x) => `<span class="chip ${/-|turun|rusak|hilang/.test(x) ? 'lack' : 'has'}">${esc(x)}</span>`).join('')}</div>` : ''}<button class="icon-btn sm" data-ui="clear-result" aria-label="Tutup">✕</button></div>` : '';
+        html = resHtml + renderActions(s, this.sub);
+        break;
+      }
+      case 'tas':
+        html = renderInventory(s, this.invCat);
+        break;
+      case 'buat':
+        html = renderCraftingTab(s, this.craftCat);
+        break;
+      case 'basis':
+        html = renderBase(s);
+        break;
+      case 'orang':
+        html = renderRelations(s);
+        break;
+      case 'tujuan':
+        html = renderQuests(s);
+        break;
+      case 'log':
+        html = renderLog(s);
+        break;
+    }
+    this.keepScroll(panel, html);
+    this.keepScroll(this.root.querySelector('#log-desk') as HTMLElement, renderLog(s, 40));
+    (this.root.querySelector('#map-card') as HTMLElement).innerHTML = renderMapCard(s, this.selected);
+  }
+
+  private renderModal(): void {
+    const s = store.state;
+    const modal = this.root.querySelector('#modal') as HTMLElement;
+    const confirm = this.root.querySelector('#confirm') as HTMLElement;
+    let html = '';
+    let key = '';
+    if (s?.active && !s.dead && !s.ending) {
+      const act = s.active;
+      const k = `${act.id}:${act.result ? 'r' : 'q'}`;
+      if (!this.modalKey.startsWith(`${act.id}:`)) this.lineShown = 1;
+      if (act.kind === 'dialog') {
+        const d = renderDialogue(s, this.lineShown);
+        html = d.html;
+        key = `${k}:${this.lineShown}`;
+      } else {
+        html = renderEvent(s);
+        key = k;
+      }
+    } else if (this.overlay === 'menu') {
+      html = renderSavePanel(
+        {
+          inGame: !!s && !s.dead && !s.ending,
+          canManual: store.canSaveManual(),
+          auto: savedAt(KEY_AUTO),
+          manual: savedAt(KEY_MANUAL),
+          baseName: s ? LOCATIONS[s.baseCamp].name : '',
+        },
+        store.meta.settings,
+      );
+      key = 'menu';
+    } else if (this.overlay === 'help') {
+      html = renderHelp();
+      key = 'help';
+    } else if (this.overlay === 'warnings' && s) {
+      html = `<div class="modal-card menu"><div class="sub-head"><h2>Peringatan</h2><button class="icon-btn" data-ui="close" aria-label="Tutup">✕</button></div>${renderAllWarnings(s)}</div>`;
+      key = 'warnings';
+    }
+    if (key !== this.modalKey) {
+      const sameEvent = !!key && key.split(':')[0] === this.modalKey.split(':')[0];
+      this.modalKey = key;
+      if (key && key !== 'menu') this.guardUntil = performance.now() + GUARD_MS;
+      modal.innerHTML = html;
+      if (!sameEvent) modal.firstElementChild?.classList.add('fresh');
+      else {
+        const lines = modal.querySelector('.lines');
+        if (lines) lines.scrollTop = lines.scrollHeight;
+      }
+      if (!sameEvent) modal.scrollTop = 0;
+    } else if (key === 'menu' || key === 'warnings') {
+      modal.innerHTML = html;
+    }
+    modal.hidden = !html;
+    document.body.classList.toggle('modal-open', !!html || !!this.confirmText);
+    if (this.confirmText) {
+      confirm.innerHTML = `<div class="modal-card confirm-card"><h3>Yakin?</h3><p>${esc(this.confirmText)}</p><div class="btn-row"><button class="btn btn-accent" data-ui="confirm-yes">Ya, lanjutkan</button><button class="btn btn-ghost" data-ui="confirm-no">Batal</button></div></div>`;
+      confirm.hidden = false;
+    } else {
+      confirm.hidden = true;
+      confirm.innerHTML = '';
+    }
+  }
+
+  /* ------------------------------------------------------------- input */
+
+  private onClick(e: MouseEvent): void {
+    const el = (e.target as HTMLElement).closest('[data-cmd],[data-ui]') as HTMLElement | null;
+    if (!el) {
+      if ((e.target as HTMLElement).id === 'modal' && this.overlay) this.closeOverlays();
+      return;
+    }
+    if (el.hasAttribute('disabled')) return;
+    const inModal = !!el.closest('#modal');
+    if (inModal && performance.now() < this.guardUntil) return;
+    const confirmText = el.dataset.confirm;
+    const isUi = !!el.dataset.ui && !el.dataset.cmd;
+    const run = (): void => (isUi ? this.ui(el.dataset.ui!, el) : this.cmd(el));
+    if (confirmText && (isUi || store.meta.settings.confirmRisky)) {
+      this.confirmText = confirmText;
+      this.confirmFn = run;
+      this.guardUntil = performance.now() + GUARD_MS;
+      this.renderModal();
+      return;
+    }
+    run();
+  }
+
+  private onInput(e: Event): void {
+    const el = e.target as HTMLInputElement;
+    const key = el.dataset.set as keyof typeof store.meta.settings | undefined;
+    if (!key) return;
+    const value = el.type === 'checkbox' ? el.checked : Number(el.value);
+    store.setSettings({ [key]: value } as never);
+  }
+
+  private cmd(el: HTMLElement): void {
+    const type = el.dataset.cmd!;
+    const arg = el.dataset.arg ?? '';
+    const n = Number(el.dataset.n ?? 1);
+    let c: Command;
+    switch (type) {
+      case 'travel':
+        c = { type: 'travel', to: arg };
+        this.selected = null;
+        break;
+      case 'gather':
+        c = { type: 'gather', item: arg };
+        break;
+      case 'use':
+        c = { type: 'use', item: arg };
+        break;
+      case 'craft':
+        c = { type: 'craft', recipe: arg };
+        break;
+      case 'store':
+      case 'retrieve':
+      case 'drop':
+        c = { type, item: arg, n };
+        break;
+      case 'talk':
+        c = { type: 'talk', topic: arg };
+        break;
+      case 'choose':
+        c = { type: 'choose', choice: arg };
+        break;
+      case 'ration':
+        c = { type: 'ration', mode: arg as 'penuh' | 'hemat' | 'tidak' };
+        break;
+      default:
+        c = { type } as Command;
+    }
+    const before = store.state?.day;
+    const keepSub = ['gather', 'store', 'retrieve', 'drop', 'craft', 'use'].includes(type);
+    if (!keepSub && type !== 'choose' && type !== 'dismiss') this.sub = null;
+    if (type !== 'choose' && type !== 'dismiss') this.lastResult = null;
+    store.dispatch(c);
+    if (store.state && before !== undefined && store.state.day !== before) this.toast(`Hari ${store.state.day}. Permainan tersimpan otomatis.`, 'ok');
+  }
+
+  private ui(action: string, el: HTMLElement): void {
+    const [name, arg] = action.split(':');
+    switch (name) {
+      case 'tab':
+        this.tab = arg as Tab;
+        this.sub = null;
+        break;
+      case 'sub':
+        this.sub = arg;
+        this.tab = 'aksi';
+        break;
+      case 'back':
+        this.sub = null;
+        break;
+      case 'inv':
+        this.invCat = arg;
+        break;
+      case 'craft':
+        this.craftCat = arg;
+        break;
+      case 'why':
+        if (el.dataset.why) this.toast(el.dataset.why, 'bad');
+        return;
+      case 'clear-result':
+        this.lastResult = null;
+        break;
+      case 'map-close':
+        this.selected = null;
+        break;
+      case 'line-next':
+        this.lineShown += 1;
+        break;
+      case 'menu':
+        this.overlay = 'menu';
+        break;
+      case 'help':
+        this.overlay = 'help';
+        break;
+      case 'warnings':
+        this.overlay = 'warnings';
+        break;
+      case 'close':
+        this.overlay = null;
+        break;
+      case 'confirm-yes': {
+        const fn = this.confirmFn;
+        this.confirmText = null;
+        this.confirmFn = null;
+        this.renderModal();
+        fn?.();
+        return;
+      }
+      case 'confirm-no':
+        this.confirmText = null;
+        this.confirmFn = null;
+        break;
+      case 'continue': {
+        const r = store.load('auto');
+        if (!r.ok) this.toast(r.error, 'bad');
+        this.resetView();
+        return;
+      }
+      case 'new-game':
+      case 'new-game-plus': {
+        const auto = savedAt(KEY_AUTO);
+        const go = (): void => {
+          this.resetView();
+          store.startNew(name === 'new-game-plus');
+        };
+        if (!store.state && auto && !auto.ended) {
+          this.confirmText = 'Permainan baru akan menimpa autosave yang sedang berjalan. Lanjutkan?';
+          this.confirmFn = go;
+          break;
+        }
+        go();
+        return;
+      }
+      case 'load-manual': {
+        const r = store.load('manual');
+        if (!r.ok) this.toast(r.error, 'bad');
+        else this.toast('Save manual dimuat.', 'ok');
+        this.resetView();
+        return;
+      }
+      case 'save-manual': {
+        const r = store.saveManual();
+        this.toast(r.text, r.ok ? 'ok' : 'bad');
+        break;
+      }
+      case 'export':
+        this.exportFile();
+        return;
+      case 'import':
+        this.fileInput.value = '';
+        this.fileInput.click();
+        return;
+      case 'reset':
+        store.reset();
+        this.resetView();
+        this.toast('Semua save dihapus.', 'ok');
+        return;
+      case 'title':
+        this.resetView();
+        store.quitToTitle();
+        return;
+    }
+    this.render();
+  }
+
+  private resetView(): void {
+    this.overlay = null;
+    this.tab = 'aksi';
+    this.sub = null;
+    this.selected = null;
+    this.lastResult = null;
+    this.modalKey = '';
+  }
+
+  private closeOverlays(): void {
+    if (this.confirmText) {
+      this.confirmText = null;
+      this.confirmFn = null;
+    } else if (this.overlay) this.overlay = null;
+    else if (this.selected) this.selected = null;
+    else if (this.sub) this.sub = null;
+    this.render();
+  }
+
+  private exportFile(): void {
+    const text = store.exportText();
+    if (!text) return;
+    const blob = new Blob([text], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `tanah-sunyi-hari-${store.state?.day ?? 0}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    this.toast('Save diekspor sebagai file JSON.', 'ok');
+  }
+
+  private importFile(): void {
+    const f = this.fileInput.files?.[0];
+    if (!f) return;
+    f.text().then((text) => {
+      const r = store.importText(text);
+      this.resetView();
+      if (r.ok) this.toast(`Save dimuat: hari ${r.state.day}${atBase(r.state) ? ', di basis' : ''}.`, 'ok');
+      else this.toast(r.error, 'bad');
+      this.render();
+    });
+  }
+
+  private toast(text: string, tone: 'ok' | 'bad'): void {
+    const t = this.root.querySelector('#toast') as HTMLElement;
+    t.textContent = text;
+    t.className = `toast show ${tone}`;
+    clearTimeout(this.toastTimer);
+    this.toastTimer = window.setTimeout(() => (t.className = 'toast'), 3200);
+  }
+}

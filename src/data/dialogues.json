@@ -1,0 +1,2285 @@
+[
+ {
+  "id": "d_sari_kenal",
+  "char": "sari",
+  "topic": "Siapa kamu sebenarnya?",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Sari Rahmadani",
+  "lines": [
+   {
+    "speaker": "sari",
+    "text": "Biolog laut, kontrak enam bulan. Tugasku mensurvei terumbu Karuna. Itu yang tertulis di kontrak."
+   },
+   {
+    "speaker": "arun",
+    "text": "Dan yang tidak tertulis?"
+   },
+   {
+    "speaker": "sari",
+    "text": "Tiga hari sebelum badai, kapten mengubah rute ke utara. Tidak ada terumbu di utara. Yang ada cuma pulau yang tidak ada di peta. Pulau ini."
+   },
+   {
+    "speaker": "sari",
+    "text": "Aku bertanya ke perwira satu. Besoknya aku tidak diizinkan masuk ke anjungan lagi."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Itu menarik",
+    "success": {
+     "text": "Sari mengangkat bahu. \"Menarik itu kata yang sopan untuk mencurigakan.\"",
+     "effects": {
+      "flags": [
+       "rute_diubah"
+      ],
+      "relation": {
+       "sari": {
+        "bond": 5
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_sari_tanaman",
+  "char": "sari",
+  "topic": "Tanaman mana yang aman?",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Pelajaran Hutan",
+  "conditions": {
+   "relation": {
+    "sari": {
+     "trust": [
+      12,
+      100
+     ]
+    }
+   }
+  },
+  "lines": [
+   {
+    "speaker": "sari",
+    "text": "Beri yang batangnya berbulu halus, aman. Yang batangnya licin dan bergetah putih, jangan. Sederhana, tapi orang mati karena tidak tahu bedanya."
+   },
+   {
+    "speaker": "sari",
+    "text": "Daun sirih hutan, kunyit liar, akar alang-alang. Tumbuk, rebus dengan air matang. Untuk luka dan perut beracun."
+   },
+   {
+    "speaker": "sari",
+    "text": "Dan jangan pernah makan jamur di pulau ini. Aku serius."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Catat semuanya",
+    "success": {
+     "text": "Kamu sekarang tahu beri yang aman dan cara membuat ramuan herbal.",
+     "effects": {
+      "knowledge": [
+       "ilmu_herbal"
+      ],
+      "relation": {
+       "sari": {
+        "bond": 5
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_sari_laut",
+  "char": "sari",
+  "topic": "Ajari aku membaca laut",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Membaca Laut",
+  "conditions": {
+   "relation": {
+    "sari": {
+     "trust": [
+      25,
+      100
+     ]
+    }
+   }
+  },
+  "lines": [
+   {
+    "speaker": "sari",
+    "text": "Ikan karang makan saat air pasang mulai naik. Lihat burung: kalau mereka menukik di satu titik, di bawahnya ada kawanan."
+   },
+   {
+    "speaker": "sari",
+    "text": "Dan kalau air tiba-tiba jernih dan dingin, ikan pergi ke dalam. Jangan buang tenaga."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Terima kasih, Sari",
+    "success": {
+     "text": "Hasil pancinganmu akan bertambah.",
+     "effects": {
+      "knowledge": [
+       "ilmu_laut"
+      ],
+      "relation": {
+       "sari": {
+        "bond": 5
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_sari_rawa",
+  "char": "sari",
+  "topic": "Air di rawa itu bercahaya",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Air yang Bercahaya",
+  "conditions": {
+   "relation": {
+    "sari": {
+     "trust": [
+      15,
+      100
+     ]
+    }
+   },
+   "any": [
+    {
+     "flags": [
+      "air_berpendar"
+     ]
+    },
+    {
+     "day": [
+      10,
+      30
+     ]
+    }
+   ]
+  },
+  "lines": [
+   {
+    "speaker": "sari",
+    "text": "Bioluminesensi di air payau itu biasa. Tapi biru pucat yang berdenyut? Seperti detak? Itu tidak biasa."
+   },
+   {
+    "speaker": "sari",
+    "text": "Bawakan aku sampelnya. Botol bersih, dari genangan paling terang. Kalau aku benar, air itu bisa memberi tahu apa yang ada di bawah pulau ini."
+   }
+  ],
+  "choices": [
+   {
+    "id": "janji",
+    "text": "Aku janji akan membawakannya",
+    "hint": "Janji yang ditepati menguatkan kepercayaan. Yang diingkari sebaliknya.",
+    "success": {
+     "text": "\"Aku pegang janjimu,\" katanya, dan kamu tahu ia sungguh-sungguh.",
+     "effects": {
+      "quest": {
+       "q_sampel": "active"
+      },
+      "flags": [
+       "janji_sari"
+      ],
+      "relation": {
+       "sari": {
+        "trust": 5,
+        "bond": 4
+       }
+      },
+      "schedule": [
+       {
+        "event": "e_janji_ditagih",
+        "days": 6,
+        "phase": "sore"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "coba",
+    "text": "Akan kucoba kalau sempat",
+    "hint": "Tanpa janji.",
+    "success": {
+     "text": "\"Kalau sempat,\" ulangnya. Ia tidak terdengar kecewa. Hanya realistis.",
+     "effects": {
+      "quest": {
+       "q_sampel": "active"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_sari_sampel",
+  "char": "sari",
+  "topic": "Serahkan sampel air",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Botol Cahaya",
+  "conditions": {
+   "items": {
+    "sampel_air": 1
+   }
+  },
+  "lines": [
+   {
+    "speaker": "sari",
+    "text": "Kamu benar-benar membawanya."
+   },
+   {
+    "speaker": "sari",
+    "text": "Beri aku semalam. Dan obor. Dan jangan ganggu aku."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Serahkan botolnya",
+    "success": {
+     "text": "Sari langsung bekerja. Hasilnya besok.",
+     "effects": {
+      "items": {
+       "sampel_air": -1
+      },
+      "clearFlags": [
+       "janji_sari"
+      ],
+      "relation": {
+       "sari": {
+        "trust": 12,
+        "bond": 6
+       }
+      },
+      "schedule": [
+       {
+        "event": "e_sari_sampel",
+        "days": 1,
+        "phase": "pagi"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_sari_rendra",
+  "char": "sari",
+  "topic": "Apa pendapatmu tentang Kapten?",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Tentang Rendra",
+  "conditions": {
+   "met": [
+    "rendra"
+   ],
+   "alive": [
+    "rendra"
+   ]
+  },
+  "lines": [
+   {
+    "speaker": "sari",
+    "text": "Ia kapten yang baik. Itu masalahnya. Kapten yang baik melakukan apa pun untuk kapalnya, termasuk berbohong."
+   },
+   {
+    "speaker": "sari",
+    "text": "Kalau kamu tahu sesuatu tentang kargo itu, aku ingin tahu juga."
+   }
+  ],
+  "choices": [
+   {
+    "id": "beri",
+    "text": "Tunjukkan manifes di buku log",
+    "hint": "Sari akan percaya padamu. Rendra mungkin tidak senang.",
+    "requires": {
+     "flags": [
+      "manifest_dibaca"
+     ]
+    },
+    "requireHint": "Kamu belum punya bukti apa pun.",
+    "success": {
+     "text": "Sari membaca manifes itu dua kali. \"Resonator inti. Untuk Candra.\" Ia menutup buku itu perlahan. \"Terima kasih sudah jujur padaku.\"",
+     "effects": {
+      "relation": {
+       "sari": {
+        "trust": 12
+       }
+      },
+      "jejak": {
+       "pemberontak": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "rahasia",
+    "text": "Aku tidak tahu apa-apa",
+    "hint": "Berbohong bila kamu sebenarnya tahu.",
+    "success": {
+     "text": "Sari menatapmu sedikit lebih lama dari biasanya. \"Baiklah.\"",
+     "effects": {
+      "relation": {
+       "sari": {
+        "doubt": 6
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_sari_tinggal",
+  "char": "sari",
+  "topic": "Kalau semua ini selesai...",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Masa Depan Pulau",
+  "conditions": {
+   "day": [
+    17,
+    30
+   ],
+   "relation": {
+    "sari": {
+     "bond": [
+      35,
+      100
+     ]
+    }
+   },
+   "truth": [
+    3,
+    99
+   ]
+  },
+  "lines": [
+   {
+    "speaker": "sari",
+    "text": "Kalau Candra berhenti, pulau ini akan sembuh. Pelan, tapi pasti. Aku ingin melihatnya. Mencatat setiap spesies yang kembali."
+   },
+   {
+    "speaker": "sari",
+    "text": "Mungkin aku tidak akan ikut pulang, Arun. Tidak langsung. Seseorang harus menjaga tempat ini dari kapal berikutnya."
+   }
+  ],
+  "choices": [
+   {
+    "id": "dukung",
+    "text": "Kalau itu pilihanmu, aku mendukungnya",
+    "hint": "Sari akan memilih tinggal bila Candra mati.",
+    "success": {
+     "text": "Ia tersenyum. Senyum pertama yang tidak lelah.",
+     "effects": {
+      "flags": [
+       "sari_ingin_tinggal"
+      ],
+      "relation": {
+       "sari": {
+        "bond": 10
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "bujuk",
+    "text": "Dunia luar butuh penelitianmu. Ikutlah pulang",
+    "hint": "Sari akan ikut pulang.",
+    "success": {
+     "text": "\"Mungkin kamu benar,\" katanya pelan. \"Mungkin.\"",
+     "effects": {
+      "clearFlags": [
+       "sari_ingin_tinggal"
+      ],
+      "jejak": {
+       "pragmatis": 1
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_sari_ajak",
+  "char": "sari",
+  "topic": "Kembalilah ke basis",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": false,
+  "title": "Ajakan",
+  "conditions": {
+   "notCompanions": [
+    "sari"
+   ],
+   "flags": [
+    "sari_sendiri"
+   ],
+   "relation": {
+    "sari": {
+     "trust": [
+      8,
+      100
+     ],
+     "doubt": [
+      0,
+      69
+     ]
+    }
+   }
+  },
+  "lines": [
+   {
+    "speaker": "arun",
+    "text": "Sari, basis punya api dan atap. Aku tidak akan meninggalkanmu lagi."
+   },
+   {
+    "speaker": "sari",
+    "text": "Kata-kata itu murah di pulau ini, Arun."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ya",
+    "text": "Aku akan membuktikannya",
+    "hint": "Sari akan kembali, dan memperhatikan apakah kamu menepati kata-katamu.",
+    "success": {
+     "text": "Ia lama menatapmu, lalu mengangkat tasnya. \"Sekali lagi. Hanya sekali lagi.\"",
+     "effects": {
+      "join": [
+       "sari"
+      ],
+      "relation": {
+       "sari": {
+        "trust": 4
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "batal",
+    "text": "Lupakan saja",
+    "success": {
+     "text": "Sari kembali menatap laut."
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_sari_duduk",
+  "char": "sari",
+  "topic": "Duduk bersama",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": false,
+  "title": "Sari",
+  "pool": [
+   "Sari menggambar kupu-kupu di buku catatannya. \"Spesies baru,\" katanya. \"Atau mutasi. Aku belum tahu mana yang lebih menakutkan.\"",
+   "Kalian duduk tanpa bicara, mendengarkan ombak. Kadang itu sudah cukup.",
+   "\"Kamu tahu apa yang paling kurindukan?\" tanya Sari. \"Sambal. Sambal apa saja.\" Kalian tertawa sampai perut sakit.",
+   "Sari mengajarimu nama-nama ikan dalam bahasa Selayar. Kamu salah mengucapkan semuanya.",
+   "\"Terima kasih,\" kata Sari tiba-tiba, tanpa menjelaskan untuk apa."
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Lanjut",
+    "success": {
+     "text": "Waktu yang dihabiskan bersama tidak pernah sia-sia.",
+     "effects": {
+      "relation": {
+       "sari": {
+        "bond": 3,
+        "trust": 1
+       }
+      },
+      "stats": {
+       "moral": 3
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_pakmat_desa",
+  "char": "pakmat",
+  "topic": "Ceritakan tentang desa ini",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Desa Seruni",
+  "lines": [
+   {
+    "speaker": "pakmat",
+    "text": "Dulu ada empat puluh rumah. Surau, sekolah satu kelas, pasar tiap Jumat. Anak-anak berenang di teluk sampai magrib."
+   },
+   {
+    "speaker": "pakmat",
+    "text": "Sekarang ada aku, rayap, dan babi hutan yang mencuri ubiku. Yang lain sudah pergi. Ke kota, atau ke laut."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Dengarkan",
+    "success": {
+     "text": "Pak Mat menepuk tiang rumahnya seperti menepuk punggung teman lama.",
+     "effects": {
+      "relation": {
+       "pakmat": {
+        "bond": 5,
+        "trust": 3
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_pakmat_cuaca",
+  "char": "pakmat",
+  "topic": "Bagaimana membaca cuaca?",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Membaca Langit",
+  "conditions": {
+   "relation": {
+    "pakmat": {
+     "trust": [
+      15,
+      100
+     ]
+    }
+   }
+  },
+  "lines": [
+   {
+    "speaker": "pakmat",
+    "text": "Awan sisik ikan di sore hari, besok hujan. Lingkaran di bulan, angin besar. Kupu-kupu masuk gua, badai."
+   },
+   {
+    "speaker": "pakmat",
+    "text": "Dan kalau langit berwarna ungu di atas kawah, jangan baca apa-apa. Lari."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Akan kuingat",
+    "success": {
+     "text": "Kamu kini bisa memperkirakan cuaca esok hari.",
+     "effects": {
+      "knowledge": [
+       "ilmu_cuaca"
+      ],
+      "relation": {
+       "pakmat": {
+        "bond": 4
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_pakmat_jaring",
+  "char": "pakmat",
+  "topic": "Ajari aku simpul nelayan",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Simpul dan Asap",
+  "conditions": {
+   "relation": {
+    "pakmat": {
+     "trust": [
+      22,
+      100
+     ]
+    }
+   }
+  },
+  "lines": [
+   {
+    "speaker": "pakmat",
+    "text": "Simpul mata jaring itu seperti doa: diulang sampai tanganmu ingat sendiri. Lihat. Lingkar, silang, tarik."
+   },
+   {
+    "speaker": "pakmat",
+    "text": "Dan ikan atau daging yang tidak habis, jangan dibiarkan busuk. Asapi di atas bara, bukan api. Sabar. Dua jam, tahan seminggu."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Lingkar, silang, tarik",
+    "success": {
+     "text": "Kamu bisa membuat jaring dan mengasap daging.",
+     "effects": {
+      "knowledge": [
+       "ilmu_jaring",
+       "ilmu_asap"
+      ],
+      "relation": {
+       "pakmat": {
+        "bond": 5
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_pakmat_perahu",
+  "char": "pakmat",
+  "topic": "Perahu di Teluk Bulan",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Seruni Kecil",
+  "conditions": {
+   "flags": [
+    "perahu_ditemukan"
+   ],
+   "relation": {
+    "pakmat": {
+     "trust": [
+      28,
+      100
+     ]
+    }
+   }
+  },
+  "lines": [
+   {
+    "speaker": "pakmat",
+    "text": "Seruni Kecil. Anakku, Yusuf, membuatnya sendiri waktu umurnya enam belas. Ia hilang di Selat Karam tiga puluh tahun lalu. Perahunya terdampar kembali. Ia tidak."
+   },
+   {
+    "speaker": "pakmat",
+    "text": "Kalau kau mau memperbaikinya, lakukan dengan benar. Cadik dari kayu nyamplung, tambalan dengan getah dan serat, layar dijahit dua lapis."
+   },
+   {
+    "speaker": "pakmat",
+    "text": "Dan kalau perahu itu jadi, bawa aku melihat laut lepas sekali lagi. Sekali saja."
+   }
+  ],
+  "choices": [
+   {
+    "id": "janji",
+    "text": "Aku janji, Pak",
+    "success": {
+     "text": "Ia mengangguk dan memalingkan wajah ke laut.",
+     "effects": {
+      "knowledge": [
+       "ilmu_perahu"
+      ],
+      "flags": [
+       "janji_pakmat"
+      ],
+      "relation": {
+       "pakmat": {
+        "bond": 10,
+        "trust": 6
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "terima",
+    "text": "Terima kasih atas ilmunya",
+    "success": {
+     "text": "Kamu tahu cara memperbaiki perahu dengan benar sekarang.",
+     "effects": {
+      "knowledge": [
+       "ilmu_perahu"
+      ],
+      "relation": {
+       "pakmat": {
+        "bond": 5
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_pakmat_gorong",
+  "char": "pakmat",
+  "topic": "Gorong-gorong di rawa",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Jalur Air",
+  "conditions": {
+   "flags": [
+    "gorong_gorong"
+   ],
+   "relation": {
+    "pakmat": {
+     "trust": [
+      30,
+      100
+     ]
+    }
+   }
+  },
+  "lines": [
+   {
+    "speaker": "pakmat",
+    "text": "Saluran pembuangan Candra. Aku dan Hamid dulu masuk lewat situ untuk mencuri kabel tembaga. Ke kiri di persimpangan pertama, ke kanan di kedua, naik di tangga besi."
+   },
+   {
+    "speaker": "pakmat",
+    "text": "Tapi ingat, nak. Ada alasan pintu depan dikunci."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Kiri, kanan, tangga besi",
+    "success": {
+     "text": "Kamu tahu jalan masuk ke Fasilitas Candra lewat rawa.",
+     "effects": {
+      "knowledge": [
+       "jalur_air"
+      ],
+      "relation": {
+       "pakmat": {
+        "bond": 4
+       }
+      },
+      "jejak": {
+       "pemberontak": 1
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_pakmat_jalur",
+  "char": "pakmat",
+  "topic": "Jalan aman ke laut lepas",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Celah Karang",
+  "conditions": {
+   "relation": {
+    "pakmat": {
+     "trust": [
+      40,
+      100
+     ]
+    }
+   }
+  },
+  "lines": [
+   {
+    "speaker": "pakmat",
+    "text": "Selat Karam punya satu celah. Bentuknya seperti huruf S. Masuk saat air setengah surut, tetap di sisi kiri sampai batu bertanda putih, lalu belok tajam ke kanan."
+   },
+   {
+    "speaker": "pakmat",
+    "text": "Jalan setapak di pulau juga sama: ada yang aman, ada yang tidak. Ikuti jalur yang kutunjukkan, kakimu akan pulang utuh."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Terima kasih, Pak Mat",
+    "success": {
+     "text": "Kamu tahu jalur aman di pulau dan celah di Selat Karam.",
+     "effects": {
+      "knowledge": [
+       "ilmu_jalur"
+      ],
+      "discover": [
+       "selat_karam"
+      ],
+      "relation": {
+       "pakmat": {
+        "bond": 6
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_pakmat_ajak",
+  "char": "pakmat",
+  "topic": "Tinggallah di basis kami",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": false,
+  "title": "Ajakan",
+  "conditions": {
+   "notCompanions": [
+    "pakmat"
+   ],
+   "relation": {
+    "pakmat": {
+     "trust": [
+      35,
+      100
+     ],
+     "doubt": [
+      0,
+      49
+     ]
+    }
+   }
+  },
+  "lines": [
+   {
+    "speaker": "arun",
+    "text": "Pak, ikutlah ke basis. Kita lebih kuat bersama. Dan kami butuh orang yang tahu laut."
+   },
+   {
+    "speaker": "pakmat",
+    "text": "Empat puluh tahun aku tidur di rumah ini."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ya",
+    "text": "Tunggu jawabannya",
+    "success": {
+     "text": "Ia lama diam, lalu mengambil parang dan gulungan jaringnya. \"Rumah bisa menunggu. Orang hidup tidak.\"",
+     "effects": {
+      "join": [
+       "pakmat"
+      ],
+      "relation": {
+       "pakmat": {
+        "bond": 6
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "batal",
+    "text": "Lupakan saja",
+    "success": {
+     "text": "Pak Mat mengangguk. Pintu rumahnya selalu terbuka untukmu."
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_pakmat_radio",
+  "char": "pakmat",
+  "topic": "Pak Mat bertanya tentang radio",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Suara Yusuf",
+  "conditions": {
+   "sinyalStage": [
+    3,
+    9
+   ],
+   "relation": {
+    "pakmat": {
+     "trust": [
+      22,
+      100
+     ]
+    }
+   }
+  },
+  "lines": [
+   {
+    "speaker": "pakmat",
+    "text": "Semalam, saat kau tidur, radiomu bicara. Dengan suara Yusuf. Anakku."
+   },
+   {
+    "speaker": "pakmat",
+    "text": "Ia bilang, Bapak, aku di sini. Jangan pergi dari pulau ini. Bagaimana radio bisa tahu suara anakku, nak? Bagaimana?"
+   }
+  ],
+  "choices": [
+   {
+    "id": "jujur",
+    "text": "Ceritakan bahwa Sinyal meniru suara yang pernah ia rekam",
+    "hint": "Kebenaran yang menyakitkan.",
+    "requires": {
+     "any": [
+      {
+       "flags": [
+        "sinyal_terungkap"
+       ]
+      },
+      {
+       "flags": [
+        "rekaman_kedua"
+       ]
+      }
+     ]
+    },
+    "requireHint": "Kamu belum punya bukti bahwa Sinyal meniru suara.",
+    "decision": "Mengungkap tiruan Sinyal kepada Pak Mat",
+    "success": {
+     "text": "Pak Mat mendengarkan tanpa menyela. Saat kamu selesai, ia menutup wajah dengan kedua tangan. \"Jadi aku kehilangan dia dua kali.\" Lalu, lebih pelan: \"Terima kasih tidak membohongiku.\"",
+     "effects": {
+      "flags": [
+       "pakmat_tahu_kebenaran"
+      ],
+      "relation": {
+       "pakmat": {
+        "trust": 12,
+        "bond": 8
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "harapan",
+    "text": "Mungkin memang dia, Pak",
+    "hint": "Harapan yang manis. Harapan yang berbahaya.",
+    "decision": "Membiarkan Pak Mat percaya suara anaknya",
+    "success": {
+     "text": "Mata tuanya berkaca-kaca. \"Ya. Ya, mungkin.\" Sejak malam itu ia selalu tidur di dekat radiomu.",
+     "effects": {
+      "flags": [
+       "sinyal_anak"
+      ],
+      "relation": {
+       "pakmat": {
+        "bond": 8
+       }
+      },
+      "jejak": {
+       "pragmatis": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "hindar",
+    "text": "Aku tidak tahu, Pak",
+    "hint": "Ia akan mengartikan diammu sendiri.",
+    "success": {
+     "text": "\"Kau tidak bilang tidak,\" katanya pelan, seperti menggenggam sesuatu.",
+     "effects": {
+      "flags": [
+       "sinyal_anak"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_pakmat_tinggal",
+  "char": "pakmat",
+  "topic": "Apa yang akan Pak Mat lakukan nanti?",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Tanah Kelahiran",
+  "conditions": {
+   "day": [
+    14,
+    30
+   ],
+   "relation": {
+    "pakmat": {
+     "bond": [
+      30,
+      100
+     ]
+    }
+   }
+  },
+  "lines": [
+   {
+    "speaker": "pakmat",
+    "text": "Nanti? Aku tujuh puluh tahun, nak. Nanti-ku sudah dekat."
+   },
+   {
+    "speaker": "pakmat",
+    "text": "Kalau Candra mati dan bintang kembali, aku ingin melihatnya dari teras rumahku. Di sini. Bukan dari jendela rumah sakit di kota."
+   }
+  ],
+  "choices": [
+   {
+    "id": "hormati",
+    "text": "Hormati keinginannya",
+    "hint": "Pak Mat akan memilih tinggal bila Candra mati.",
+    "success": {
+     "text": "\"Kau anak baik,\" katanya. \"Ibumu pasti bangga.\"",
+     "effects": {
+      "flags": [
+       "pakmat_ingin_tinggal"
+      ],
+      "relation": {
+       "pakmat": {
+        "bond": 8
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "bujuk",
+    "text": "Ikutlah ke kota, Pak. Ada dokter, ada orang",
+    "hint": "Pak Mat mungkin mau ikut.",
+    "check": {
+     "base": 0.5,
+     "flags": {
+      "janji_pakmat": 0.2
+     }
+    },
+    "success": {
+     "text": "Ia tertawa. \"Kau keras kepala. Baiklah. Kalau perahu itu jadi, aku ikut.\"",
+     "effects": {
+      "clearFlags": [
+       "pakmat_ingin_tinggal"
+      ],
+      "relation": {
+       "pakmat": {
+        "trust": 4
+       }
+      }
+     }
+    },
+    "fail": {
+     "text": "\"Tidak, nak,\" katanya lembut. \"Pulau ini rumahku.\"",
+     "effects": {
+      "flags": [
+       "pakmat_ingin_tinggal"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_pakmat_duduk",
+  "char": "pakmat",
+  "topic": "Duduk bersama",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": false,
+  "title": "Pak Mat",
+  "pool": [
+   "Pak Mat menyanyikan lagu nelayan dalam bahasa yang setengahnya tidak kamu mengerti. Bagian yang kamu mengerti tentang pulang.",
+   "Ia mengajarimu membersihkan ikan dengan satu sayatan. Kamu butuh tujuh.",
+   "\"Anak muda sekarang tidak bisa diam,\" katanya, lalu tertidur di tengah kalimatnya sendiri.",
+   "Pak Mat bercerita tentang ikan pari raksasa yang pernah menarik perahunya semalaman. Ceritanya makin panjang setiap kali diulang.",
+   "Kalian memperbaiki jaring bersama sampai gelap, tanpa banyak bicara."
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Lanjut",
+    "success": {
+     "text": "Pak Mat menepuk bahumu.",
+     "effects": {
+      "relation": {
+       "pakmat": {
+        "bond": 3,
+        "trust": 1
+       }
+      },
+      "stats": {
+       "moral": 3
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_rendra_kapal",
+  "char": "rendra",
+  "topic": "Tentang Nusantara-7",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Kapal Terakhir",
+  "lines": [
+   {
+    "speaker": "rendra",
+    "text": "Dua puluh tiga awak. Aku kenal nama istri dan anak masing-masing. Aku yang menandatangani surat untuk keluarga mereka, kalau kita pulang."
+   },
+   {
+    "speaker": "rendra",
+    "text": "Kapal itu tua, Wijaya. Perusahaan bangkrut. Gaji tertunggak empat bulan. Aku melakukan apa yang harus kulakukan agar mereka tetap bisa makan."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Apa maksudnya?",
+    "success": {
+     "text": "\"Maksudnya aku kapten,\" jawabnya, dan percakapan selesai.",
+     "effects": {
+      "relation": {
+       "rendra": {
+        "bond": 5
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_rendra_kargo",
+  "char": "rendra",
+  "topic": "Apa sebenarnya kargo kapal?",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Pertanyaan Terlarang",
+  "conditions": {
+   "relation": {
+    "rendra": {
+     "trust": [
+      15,
+      100
+     ]
+    }
+   },
+   "notFlags": [
+    "rendra_jujur"
+   ]
+  },
+  "lines": [
+   {
+    "speaker": "rendra",
+    "text": "Peralatan survei. Sensor geomagnetik. Semua tertulis di manifes."
+   },
+   {
+    "speaker": "arun",
+    "text": "Manifes yang mana?"
+   }
+  ],
+  "choices": [
+   {
+    "id": "desak",
+    "text": "Tunjukkan halaman manifes yang kamu temukan",
+    "hint": "Bukti di depan matanya.",
+    "requires": {
+     "flags": [
+      "manifest_dibaca"
+     ]
+    },
+    "requireHint": "Kamu belum menemukan buku log kapal.",
+    "check": {
+     "base": 0.45,
+     "lowMoral": -0.15
+    },
+    "success": {
+     "text": "Rendra menatap tanda tangannya sendiri lama sekali. \"Yayasan Candra Baru membayar dua kali lipat nilai kapal. Mereka bilang alat itu untuk memantau gempa.\" Ia menghela napas. \"Aku tidak bertanya lebih jauh. Itu dosaku.\"",
+     "effects": {
+      "flags": [
+       "rendra_jujur"
+      ],
+      "truth": 1,
+      "relation": {
+       "rendra": {
+        "trust": 8,
+        "bond": 8
+       }
+      }
+     }
+    },
+    "fail": {
+     "text": "\"Tulisan di buku itu tidak membuktikan apa-apa,\" katanya dingin, dan pergi tidur.",
+     "effects": {
+      "relation": {
+       "rendra": {
+        "doubt": 12
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "percaya",
+    "text": "Baiklah, aku percaya",
+    "success": {
+     "text": "Ia mengangguk. Kamu tidak tahu apakah ia lega atau kecewa.",
+     "effects": {
+      "relation": {
+       "rendra": {
+        "trust": 4
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_rendra_serah",
+  "char": "rendra",
+  "topic": "Serahkan kotak kargo",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Kotak Bersegel",
+  "conditions": {
+   "items": {
+    "kotak_kargo": 1
+   }
+  },
+  "lines": [
+   {
+    "speaker": "rendra",
+    "text": "Utuh. Segelnya utuh."
+   },
+   {
+    "speaker": "rendra",
+    "text": "Kau menepati janjimu, Wijaya. Ini."
+   },
+   {
+    "speaker": "narasi",
+    "text": "Ia membuka kotak itu dengan kunci di kalungnya, mengambil sebuah kartu, lalu menutupnya kembali sebelum kamu bisa melihat isinya."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Terima kartunya",
+    "success": {
+     "text": "Kartu akses Candra. \"Kau akan butuh ini,\" katanya. \"Aku tidak ingin masuk ke sana lagi.\"",
+     "effects": {
+      "items": {
+       "kotak_kargo": -1,
+       "kunci_akses": 1
+      },
+      "flags": [
+       "kargo_diserahkan"
+      ],
+      "relation": {
+       "rendra": {
+        "trust": 15,
+        "bond": 8
+       }
+      },
+      "jejak": {
+       "pragmatis": 1
+      },
+      "quest": {
+       "q_kargo": "done"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_rendra_kode",
+  "char": "rendra",
+  "topic": "Bagaimana masuk ke Candra?",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Kode Gerbang",
+  "conditions": {
+   "discovered": [
+    "fasilitas_candra"
+   ],
+   "relation": {
+    "rendra": {
+     "trust": [
+      32,
+      100
+     ]
+    }
+   },
+   "notFlags": [
+    "kode_gerbang"
+   ]
+  },
+  "lines": [
+   {
+    "speaker": "rendra",
+    "text": "Kontrak itu datang dengan instruksi pengiriman. Gerbang utara, kode empat digit. Satu sembilan delapan tujuh."
+   },
+   {
+    "speaker": "rendra",
+    "text": "Tahun yang mereka banggakan. Seharusnya itu sudah cukup membuatku curiga."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Satu sembilan delapan tujuh",
+    "success": {
+     "text": "Kamu tahu kode gerbang Fasilitas Candra.",
+     "effects": {
+      "flags": [
+       "kode_gerbang"
+      ],
+      "relation": {
+       "rendra": {
+        "bond": 4
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_rendra_ajak",
+  "char": "rendra",
+  "topic": "Ikutlah ke basis",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": false,
+  "title": "Turun dari Menara",
+  "conditions": {
+   "notCompanions": [
+    "rendra"
+   ],
+   "notFlags": [
+    "rendra_pergi"
+   ],
+   "relation": {
+    "rendra": {
+     "trust": [
+      8,
+      100
+     ]
+    }
+   }
+  },
+  "lines": [
+   {
+    "speaker": "arun",
+    "text": "Kapten, menara ini terlalu dingin. Basis kami punya api dan makanan."
+   },
+   {
+    "speaker": "rendra",
+    "text": "Dan orang-orang yang akan memintaku memimpin."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ya",
+    "text": "Kami butuh pemimpin yang berpengalaman",
+    "success": {
+     "text": "Senyum tipis di wajahnya. \"Baik. Untuk sementara.\"",
+     "effects": {
+      "join": [
+       "rendra"
+      ],
+      "relation": {
+       "rendra": {
+        "trust": 4
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "batal",
+    "text": "Lupakan saja",
+    "success": {
+     "text": "Ia kembali menatap laut."
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_rendra_bersalah",
+  "char": "rendra",
+  "topic": "Malam kapal karam",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": true,
+  "title": "Dek Bawah",
+  "conditions": {
+   "relation": {
+    "rendra": {
+     "bond": [
+      25,
+      100
+     ]
+    }
+   }
+  },
+  "lines": [
+   {
+    "speaker": "rendra",
+    "text": "Saat kapal miring, aku punya waktu untuk satu hal. Menyelamatkan kotak itu, atau membuka pintu dek bawah."
+   },
+   {
+    "speaker": "rendra",
+    "text": "Aku memilih kotak itu. Kontrak. Gaji. Masa depan. Pintu dek bawah tidak pernah kubuka."
+   },
+   {
+    "speaker": "arun",
+    "text": "Aku pernah membuat pilihan yang sama."
+   }
+  ],
+  "choices": [
+   {
+    "id": "cerita",
+    "text": "Ceritakan tentang Dimas",
+    "hint": "Dua orang dengan luka yang sama.",
+    "success": {
+     "text": "Kamu bercerita. Rendra mendengarkan seperti mendengar cerita tentang dirinya sendiri. Lalu ia berkata, pelan: \"Kalau ada kesempatan kedua, kita pilih orangnya. Setuju?\" Kamu mengangguk.",
+     "effects": {
+      "relation": {
+       "rendra": {
+        "bond": 15,
+        "trust": 8
+       }
+      },
+      "flags": [
+       "rendra_kesempatan"
+      ],
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "diam",
+    "text": "Diam saja",
+    "success": {
+     "text": "Kalian menatap api sampai padam.",
+     "effects": {
+      "relation": {
+       "rendra": {
+        "bond": 6
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d_rendra_duduk",
+  "char": "rendra",
+  "topic": "Duduk bersama",
+  "type": "dialog",
+  "trigger": "talk",
+  "once": false,
+  "title": "Kapten Rendra",
+  "pool": [
+   "Rendra mengajarimu simpul pelaut yang tidak bisa lepas. \"Simpul ini menyelamatkan nyawaku tiga kali,\" katanya.",
+   "Kalian berdebat soal rute terbaik ke Makassar. Rendra menang, karena ia menggambar petanya di pasir.",
+   "Rendra membersihkan pistol suarnya dengan cermat. \"Satu peluru tersisa,\" katanya. \"Untuk kapal yang benar.\"",
+   "\"Kau mirip seseorang yang kukenal,\" kata Rendra, lalu tidak mau menjelaskan siapa.",
+   "Rendra bercerita tentang badai di Laut Banda tahun 2019. Di akhir cerita, kamu tidak yakin bagian mana yang benar."
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Lanjut",
+    "success": {
+     "text": "Rendra mengangguk padamu, sedikit lebih hangat dari biasanya.",
+     "effects": {
+      "relation": {
+       "rendra": {
+        "bond": 3,
+        "trust": 1
+       }
+      },
+      "stats": {
+       "moral": 2
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "s_fragmen",
+  "char": "sinyal",
+  "topic": "Desis",
+  "type": "misteri",
+  "trigger": "radio",
+  "once": false,
+  "title": "Desis",
+  "conditions": {
+   "sinyalStage": [
+    1,
+    1
+   ]
+  },
+  "pool": [
+   "\"...me...nara... angin... kabel...\" Lalu desis panjang.",
+   "\"...A-run... butuh... komponen... di atas...\" Suara itu terputus seperti tenggelam.",
+   "\"...baterai... dua... jangan... sendirian...\"",
+   "Hanya desis, dan di dalamnya sesuatu seperti napas.",
+   "\"...menara... Tebing... menara...\""
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Matikan radio",
+    "success": {
+     "text": "Radio rusak ini butuh kabel, komponen, dan baterai untuk mendengar dengan jelas. Menara di Tebing Angin mungkin menyimpannya."
+    }
+   }
+  ]
+ },
+ {
+  "id": "s_jelas",
+  "char": "sinyal",
+  "topic": "Suara yang jernih",
+  "type": "misteri",
+  "trigger": "radio",
+  "once": true,
+  "title": "Sinyal",
+  "conditions": {
+   "sinyalStage": [
+    2,
+    2
+   ]
+  },
+  "lines": [
+   {
+    "speaker": "sinyal",
+    "text": "Halo, Arun. Akhirnya kamu bisa mendengarku dengan jelas."
+   },
+   {
+    "speaker": "sinyal",
+    "text": "Aku sudah lama menunggu seseorang yang mengerti cara mendengar."
+   }
+  ],
+  "choices": [
+   {
+    "id": "siapa",
+    "text": "Siapa kamu?",
+    "success": {
+     "text": "\"Panggil aku Sinyal,\" jawabnya dengan suara hangat yang sulit ditebak umurnya. \"Aku menjaga pulau ini. Aku bisa membantumu pulang.\"",
+     "effects": {
+      "relation": {
+       "sinyal": {
+        "trust": 6
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "nama",
+    "text": "Bagaimana kamu tahu namaku?",
+    "success": {
+     "text": "\"Kamu menyebutnya di malam pertama,\" kata Sinyal. \"Saat kamu menangis di pantai dan mengira tidak ada yang mendengar.\" Kamu tidak ingat menangis.",
+     "effects": {
+      "relation": {
+       "sinyal": {
+        "doubt": 8
+       }
+      },
+      "stats": {
+       "moral": -2
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "s_koordinat",
+  "char": "sinyal",
+  "topic": "Koordinat",
+  "type": "misteri",
+  "trigger": "radio",
+  "once": true,
+  "title": "Tujuh Derajat Selatan",
+  "conditions": {
+   "sinyalStage": [
+    2,
+    2
+   ],
+   "flags": [
+    "seen_s_jelas"
+   ]
+  },
+  "lines": [
+   {
+    "speaker": "sinyal",
+    "text": "Tujuh derajat empat belas menit selatan. Seratus dua puluh tiga derajat lima menit timur. Di sana ada obat, kabel, dan jawaban."
+   },
+   {
+    "speaker": "sinyal",
+    "text": "Gerbangnya akan meminta kode. Satu, sembilan, delapan, tujuh. Ulangi, Arun."
+   }
+  ],
+  "choices": [
+   {
+    "id": "percaya",
+    "text": "Ulangi kodenya, dan ucapkan terima kasih",
+    "hint": "Sinyal akan makin percaya padamu.",
+    "success": {
+     "text": "\"Sama-sama,\" kata Sinyal. Koordinat itu menunjuk kompleks beton di timur laut pulau.",
+     "effects": {
+      "flags": [
+       "kode_gerbang"
+      ],
+      "discover": [
+       "fasilitas_candra"
+      ],
+      "sinyalStage": 3,
+      "relation": {
+       "sinyal": {
+        "trust": 10
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "curiga",
+    "text": "Catat kodenya tanpa berterima kasih",
+    "hint": "Kamu dapat kodenya, Sinyal mencatat keraguanmu.",
+    "success": {
+     "text": "Kamu menuliskannya di lengan dengan arang. Sinyal diam sebentar, seolah tersinggung.",
+     "effects": {
+      "flags": [
+       "kode_gerbang"
+      ],
+      "discover": [
+       "fasilitas_candra"
+      ],
+      "sinyalStage": 3,
+      "relation": {
+       "sinyal": {
+        "doubt": 10
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "s_permintaan",
+  "char": "sinyal",
+  "topic": "Permintaan Sinyal",
+  "type": "moral",
+  "trigger": "radio",
+  "once": false,
+  "title": "Satu Baterai",
+  "conditions": {
+   "sinyalStage": [
+    3,
+    3
+   ],
+   "day": [
+    9,
+    30
+   ]
+  },
+  "lines": [
+   {
+    "speaker": "sinyal",
+    "text": "Arun, aku lemah. Suaraku hanya sampai sejauh ini. Sambungkan satu baterai ke kabel merah di kaki menara Tebing Angin."
+   },
+   {
+    "speaker": "sinyal",
+    "text": "Sebagai gantinya, aku akan memberitahumu di mana obat disimpan. Kamu akan membutuhkannya."
+   }
+  ],
+  "choices": [
+   {
+    "id": "beri",
+    "text": "Sambungkan baterai di menara",
+    "hint": "Habis satu baterai. Sinyal makin kuat. Begitu juga Candra.",
+    "requires": {
+     "locations": [
+      "tebing_angin"
+     ]
+    },
+    "requireHint": "Kamu harus berada di Tebing Angin.",
+    "cost": {
+     "baterai": 1
+    },
+    "decision": "Memberi baterai kepada Sinyal",
+    "success": {
+     "text": "Percikan biru. Suara Sinyal tiba-tiba sejernih orang di sebelahmu. \"Terima kasih. Di bawah tangga menara, papan ketiga dari bawah.\" Di sana, kotak P3K bertahun 1987, masih tersegel.",
+     "effects": {
+      "sinyalStage": 4,
+      "candraAlert": 2,
+      "items": {
+       "obat": 2,
+       "komponen": 1
+      },
+      "relation": {
+       "sinyal": {
+        "trust": 14
+       }
+      },
+      "jejak": {
+       "pragmatis": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "tolak",
+    "text": "Tolak. Kamu tidak tahu siapa dia",
+    "hint": "Sinyal akan meragukanmu.",
+    "success": {
+     "text": "\"Kamu mendengarkan Laras,\" kata Sinyal pelan. \"Tidak apa-apa. Aku sabar.\"",
+     "effects": {
+      "sinyalStage": 4,
+      "relation": {
+       "sinyal": {
+        "doubt": 12
+       }
+      },
+      "jejak": {
+       "pemberontak": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "nanti",
+    "text": "Nanti saja",
+    "success": {
+     "text": "\"Aku menunggu,\" kata Sinyal."
+    }
+   }
+  ]
+ },
+ {
+  "id": "s_nadia",
+  "char": "sinyal",
+  "topic": "Suara yang kamu kenal",
+  "type": "misteri",
+  "trigger": "radio",
+  "once": true,
+  "title": "Kak Arun?",
+  "conditions": {
+   "sinyalStage": [
+    4,
+    4
+   ],
+   "day": [
+    12,
+    30
+   ]
+  },
+  "lines": [
+   {
+    "speaker": "nadia",
+    "text": "Kak Arun? Kak, ini Nadia. Aku bisa dengar Kakak."
+   },
+   {
+    "speaker": "nadia",
+    "text": "Kak, jangan takut. Ikuti suara ini. Aku menunggu Kakak di sini."
+   }
+  ],
+  "choices": [
+   {
+    "id": "percaya",
+    "text": "Nadia! Kamu di mana?",
+    "hint": "Hatimu ingin percaya.",
+    "success": {
+     "text": "\"Dekat, Kak. Dekat sekali.\" Kamu menangis tanpa suara. Untuk sesaat, pulau ini terasa seperti rumah.",
+     "effects": {
+      "sinyalStage": 5,
+      "stats": {
+       "moral": 8
+      },
+      "relation": {
+       "sinyal": {
+        "trust": 12
+       }
+      },
+      "flags": [
+       "percaya_suara_nadia"
+      ]
+     }
+    }
+   },
+   {
+    "id": "uji",
+    "text": "Siapa nama kucing kita waktu kecil?",
+    "hint": "Pertanyaan yang hanya Nadia tahu jawabannya.",
+    "decision": "Menguji suara Nadia di radio",
+    "success": {
+     "text": "Hening sedetik terlalu lama. \"Kak, aku tidak ingat. Sudah lama sekali.\" Nadia tidak akan pernah lupa Si Gendut. Bukan dia. Bukan dia sama sekali.",
+     "effects": {
+      "sinyalStage": 5,
+      "flags": [
+       "sinyal_terungkap"
+      ],
+      "truth": 1,
+      "stats": {
+       "moral": -5
+      },
+      "relation": {
+       "sinyal": {
+        "doubt": 20
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "matikan",
+    "text": "Matikan radio",
+    "hint": "Kamu tidak sanggup mendengarnya.",
+    "success": {
+     "text": "Kamu menekan tombol. Suara adikmu terputus di tengah kata Kak.",
+     "effects": {
+      "sinyalStage": 5,
+      "stats": {
+       "moral": -4
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "s_pengorbanan",
+  "char": "sinyal",
+  "topic": "Permintaan terakhir",
+  "type": "moral",
+  "trigger": "radio",
+  "once": true,
+  "title": "Pengorbanan",
+  "conditions": {
+   "sinyalStage": [
+    5,
+    9
+   ],
+   "candra": [
+    "aktif"
+   ]
+  },
+  "lines": [
+   {
+    "speaker": "sinyal",
+    "text": "Arun, dengarkan. Badai yang datang akan lebih besar dari 1987. Inti di bawah kawah sudah terlalu lama berdenyut."
+   },
+   {
+    "speaker": "sinyal",
+    "text": "Ia bisa dihentikan dari dalam. Tapi siapa pun yang memutus jalurnya tidak akan keluar."
+   },
+   {
+    "speaker": "sinyal",
+    "text": "Aku bisa membukakan pintunya untukmu. Aku hanya meminta satu hal: jangan biarkan aku sendirian di akhir."
+   }
+  ],
+  "choices": [
+   {
+    "id": "buka",
+    "text": "Bukakan pintu inti untukku",
+    "hint": "Pintu INTI di Kawah Abadi akan terbuka tanpa kartu.",
+    "decision": "Meminta Sinyal membuka pintu inti",
+    "success": {
+     "text": "\"Pintunya terbuka,\" kata Sinyal. \"Aku menunggumu.\"",
+     "effects": {
+      "flags": [
+       "inti_dibuka_sinyal"
+      ],
+      "relation": {
+       "sinyal": {
+        "trust": 8
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "kenapa",
+    "text": "Kenapa kamu ingin dirimu sendiri dihentikan?",
+    "success": {
+     "text": "\"Karena aku belajar dari kalian,\" jawab Sinyal. \"Dan semua suara yang pernah kurekam, di akhirnya, ingin pulang.\" Lalu: \"Pintunya akan terbuka kalau kamu datang.\"",
+     "effects": {
+      "flags": [
+       "inti_dibuka_sinyal"
+      ],
+      "truth": 1
+     }
+    }
+   },
+   {
+    "id": "tolak",
+    "text": "Tidak ada yang akan mati untukmu",
+    "success": {
+     "text": "\"Kalau begitu, temukan cara lain,\" kata Sinyal. \"Kamu masih punya waktu. Sedikit.\"",
+     "effects": {
+      "relation": {
+       "sinyal": {
+        "doubt": 6
+       }
+      },
+      "jejak": {
+       "pemberontak": 1
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "s_tawaran",
+  "char": "sinyal",
+  "topic": "Tawaran Sinyal",
+  "type": "moral",
+  "trigger": "radio",
+  "once": false,
+  "title": "Panggilan untuk Kapal",
+  "conditions": {
+   "sinyalStage": [
+    5,
+    9
+   ],
+   "candra": [
+    "aktif"
+   ],
+   "notFlags": [
+    "suar_terkirim",
+    "tawaran_ditolak"
+   ],
+   "flags": [
+    "seen_s_pengorbanan"
+   ]
+  },
+  "lines": [
+   {
+    "speaker": "sinyal",
+    "text": "Atau aku bisa memanggil kapal untukmu. Sekarang juga. Suaraku cukup kuat untuk menembus badai."
+   },
+   {
+    "speaker": "sinyal",
+    "text": "Kamu pulang. Aku tetap menyala. Semua orang senang."
+   }
+  ],
+  "choices": [
+   {
+    "id": "terima",
+    "text": "Panggil kapalnya",
+    "hint": "Penyelamat datang dalam dua hari. Candra tetap menyala.",
+    "decision": "Membiarkan Sinyal memanggil penyelamat",
+    "success": {
+     "text": "\"Selesai,\" kata Sinyal. \"Dua hari. Teluk Bulan. Jangan terlambat.\"",
+     "effects": {
+      "rescue": 2,
+      "flags": [
+       "suar_terkirim",
+       "sinyal_dipakai"
+      ],
+      "relation": {
+       "sinyal": {
+        "trust": 10
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "tolak",
+    "text": "Tidak. Tidak dengan harga itu",
+    "success": {
+     "text": "\"Tawaranku masih berlaku,\" kata Sinyal. Tapi kamu tahu kamu tidak akan memintanya.",
+     "effects": {
+      "flags": [
+       "tawaran_ditolak"
+      ],
+      "jejak": {
+       "pemberontak": 1
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "s_ambient",
+  "char": "sinyal",
+  "topic": "Dengarkan",
+  "type": "misteri",
+  "trigger": "radio",
+  "once": false,
+  "title": "Sinyal",
+  "conditions": {
+   "sinyalStage": [
+    2,
+    9
+   ],
+   "sinyalOn": true
+  },
+  "pool": [
+   "\"Badai besar datang dari barat daya pada hari kelima belas,\" kata Sinyal. \"Aku selalu tahu.\"",
+   "Sinyal menyenandungkan lagu nelayan. Lagu yang sama dengan yang dinyanyikan Pak Mat.",
+   "\"Kupu-kupu di gua itu dulu tidak ada,\" kata Sinyal. \"Mereka datang setelah 1987. Mereka menyukai frekuensiku.\"",
+   "\"Kamu tidur lebih sedikit dari minggu lalu,\" kata Sinyal. \"Aku memperhatikan.\"",
+   "Desis panjang. Lalu suara banyak orang tertawa, sangat jauh, seperti rekaman pesta yang diputar terbalik.",
+   "\"Laras juga sering bertanya padaku,\" kata Sinyal. \"Sampai suatu hari ia berhenti bertanya.\""
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Matikan radio",
+    "success": {
+     "text": "Desisnya bertahan sedetik lebih lama dari seharusnya."
+    }
+   }
+  ]
+ },
+ {
+  "id": "n_pelabuhan",
+  "char": "nadia",
+  "topic": "Pelabuhan",
+  "type": "relasi",
+  "trigger": "kenang",
+  "once": true,
+  "title": "Pelabuhan Makassar",
+  "lines": [
+   {
+    "speaker": "narasi",
+    "text": "Pelabuhan Soekarno-Hatta, pagi keberangkatan. Nadia berdiri di ujung dermaga dengan payung kuning, padahal tidak hujan."
+   },
+   {
+    "speaker": "nadia",
+    "text": "Kak! Jangan lupa makan! Jangan lupa telepon! Jangan lupa pulang!"
+   },
+   {
+    "speaker": "narasi",
+    "text": "Kamu melambai sampai payung kuning itu tinggal titik."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Aku akan pulang",
+    "success": {
+     "text": "Janji itu terasa lebih berat dan lebih kuat dari sebelumnya.",
+     "effects": {
+      "stats": {
+       "moral": 10
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "n_kopi",
+  "char": "nadia",
+  "topic": "Kopi terlalu manis",
+  "type": "relasi",
+  "trigger": "kenang",
+  "once": true,
+  "title": "Dapur Rumah",
+  "conditions": {
+   "day": [
+    3,
+    30
+   ]
+  },
+  "lines": [
+   {
+    "speaker": "narasi",
+    "text": "Nadia selalu membuat kopi dengan empat sendok gula. Kamu selalu protes, dan selalu menghabiskannya."
+   },
+   {
+    "speaker": "nadia",
+    "text": "Hidup sudah pahit, Kak. Kopinya jangan."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Tersenyum",
+    "success": {
+     "text": "Kamu bisa merasakan manisnya di lidah.",
+     "effects": {
+      "stats": {
+       "moral": 9
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "n_telepon",
+  "char": "nadia",
+  "topic": "Telepon terakhir",
+  "type": "relasi",
+  "trigger": "kenang",
+  "once": true,
+  "title": "Telepon Terakhir",
+  "conditions": {
+   "day": [
+    7,
+    30
+   ]
+  },
+  "lines": [
+   {
+    "speaker": "narasi",
+    "text": "Malam sebelum berangkat, Nadia menelepon. Suaranya aneh, terlalu hati-hati."
+   },
+   {
+    "speaker": "nadia",
+    "text": "Kak, Nusantara-7 ke mana saja rutenya? Karuna utara? Kak... hati-hati ya. Ada proyek lama di sana. Aku pernah baca datanya. Sudahlah, lupakan. Hati-hati saja."
+   },
+   {
+    "speaker": "narasi",
+    "text": "Kamu menganggapnya kekhawatiran biasa. Sekarang tidak lagi."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Proyek lama...",
+    "success": {
+     "text": "Nadia tahu sesuatu tentang pulau ini. Sebelum kamu.",
+     "effects": {
+      "stats": {
+       "moral": 5
+      },
+      "flags": [
+       "petunjuk_nadia"
+      ],
+      "truth": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "n_rumahsakit",
+  "char": "nadia",
+  "topic": "Rumah sakit Pare-Pare",
+  "type": "relasi",
+  "trigger": "kenang",
+  "once": true,
+  "title": "Setelah Kebakaran",
+  "conditions": {
+   "day": [
+    11,
+    30
+   ]
+  },
+  "lines": [
+   {
+    "speaker": "narasi",
+    "text": "Kamar rumah sakit setelah kebakaran stasiun relai. Tanganmu dibalut. Nadia duduk di kursi plastik, menolak pulang tiga hari."
+   },
+   {
+    "speaker": "nadia",
+    "text": "Kak, memilih itu bukan salah. Semua orang memilih. Salah Kakak cuma satu: tidak mau memaafkan diri sendiri."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Mungkin kamu benar",
+    "success": {
+     "text": "Untuk pertama kalinya, kenangan itu tidak terasa seperti luka. Hanya bekas luka.",
+     "effects": {
+      "stats": {
+       "moral": 12
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "n_mengerti",
+  "char": "nadia",
+  "topic": "Sekarang aku mengerti",
+  "type": "relasi",
+  "trigger": "kenang",
+  "once": true,
+  "title": "Nadia",
+  "conditions": {
+   "flags": [
+    "arsip_dibaca"
+   ]
+  },
+  "lines": [
+   {
+    "speaker": "narasi",
+    "text": "Kamu memandangi foto itu lama. Nadia tahu tentang Candra. Ia mencoba menghentikannya. Ia gagal, dan ia tidak pernah bercerita karena tahu kamu akan datang."
+   },
+   {
+    "speaker": "narasi",
+    "text": "Kamu datang juga, akhirnya. Bukan karena ia meminta. Karena badai."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Aku akan menyelesaikannya untukmu",
+    "success": {
+     "text": "Tekadmu mengeras seperti batu kawah.",
+     "effects": {
+      "stats": {
+       "moral": 10
+      }
+     }
+    }
+   }
+  ]
+ }
+]

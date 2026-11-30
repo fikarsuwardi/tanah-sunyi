@@ -1,0 +1,193 @@
+[
+ {
+  "id": "cerah",
+  "name": "Cerah",
+  "icon": "☀",
+  "color": "#f2c14e",
+  "desc": "Langit bersih. Perjalanan efisien, tapi matahari menguras air tubuh.",
+  "temp": {
+   "pagi": 56,
+   "siang": 72,
+   "sore": 60,
+   "malam": 42
+  },
+  "hydration": 3,
+  "travelDanger": 0.8,
+  "fire": 0.95,
+  "rain": 0,
+  "fish": 1,
+  "hunt": 1.1,
+  "animals": 1,
+  "mystery": 0.8,
+  "next": {
+   "cerah": 50,
+   "berawan": 35,
+   "hujan_ringan": 12,
+   "kabut_anomali": 3
+  }
+ },
+ {
+  "id": "berawan",
+  "name": "Berawan",
+  "icon": "☁",
+  "color": "#a9b4bf",
+  "desc": "Mendung yang ramah. Netral, cocok untuk perjalanan jauh.",
+  "temp": {
+   "pagi": 52,
+   "siang": 62,
+   "sore": 54,
+   "malam": 40
+  },
+  "hydration": 1,
+  "travelDanger": 0.9,
+  "fire": 0.9,
+  "rain": 0,
+  "fish": 1.1,
+  "hunt": 1,
+  "animals": 1,
+  "mystery": 1,
+  "next": {
+   "berawan": 40,
+   "cerah": 25,
+   "hujan_ringan": 25,
+   "hujan_deras": 5,
+   "kabut_anomali": 5
+  }
+ },
+ {
+  "id": "hujan_ringan",
+  "name": "Hujan ringan",
+  "icon": "🌦",
+  "color": "#6f9fc2",
+  "desc": "Gerimis panjang. Air melimpah, api sulit menyala, badan pelan-pelan dingin.",
+  "temp": {
+   "pagi": 46,
+   "siang": 52,
+   "sore": 46,
+   "malam": 34
+  },
+  "hydration": -1,
+  "travelDanger": 1.1,
+  "fire": 0.6,
+  "rain": 2,
+  "fish": 1.2,
+  "hunt": 0.9,
+  "animals": 0.9,
+  "mystery": 1,
+  "next": {
+   "hujan_ringan": 40,
+   "berawan": 30,
+   "hujan_deras": 18,
+   "cerah": 10,
+   "kabut_anomali": 2
+  }
+ },
+ {
+  "id": "hujan_deras",
+  "name": "Hujan deras",
+  "icon": "🌧",
+  "color": "#4d7aa3",
+  "desc": "Hujan yang menenggelamkan suara. Air berlimpah, api nyaris mustahil, suhu tubuh turun cepat.",
+  "temp": {
+   "pagi": 40,
+   "siang": 44,
+   "sore": 40,
+   "malam": 28
+  },
+  "hydration": -2,
+  "travelDanger": 1.5,
+  "fire": 0.3,
+  "rain": 3,
+  "fish": 0.8,
+  "hunt": 0.6,
+  "animals": 0.7,
+  "mystery": 1.1,
+  "next": {
+   "hujan_deras": 30,
+   "hujan_ringan": 40,
+   "badai": 15,
+   "berawan": 15
+  }
+ },
+ {
+  "id": "badai",
+  "name": "Badai",
+  "icon": "⛈",
+  "color": "#7a6ea8",
+  "desc": "Angin merobohkan pohon dan atap. Perjalanan berbahaya, hewan bersembunyi, shelter bisa rusak.",
+  "temp": {
+   "pagi": 34,
+   "siang": 38,
+   "sore": 34,
+   "malam": 24
+  },
+  "hydration": -2,
+  "travelDanger": 2.4,
+  "fire": 0.1,
+  "rain": 3,
+  "fish": 0.2,
+  "hunt": 0.3,
+  "animals": 0.3,
+  "mystery": 1.2,
+  "next": {
+   "badai": 25,
+   "hujan_deras": 45,
+   "gelombang_ekstrem": 15,
+   "berawan": 15
+  }
+ },
+ {
+  "id": "kabut_anomali",
+  "name": "Kabut anomali",
+  "icon": "🌫",
+  "color": "#9b6fd1",
+  "desc": "Kabut ungu yang tidak mengikuti angin. Navigasi sulit, radio hidup sendiri, hal-hal aneh terjadi.",
+  "temp": {
+   "pagi": 44,
+   "siang": 50,
+   "sore": 44,
+   "malam": 32
+  },
+  "hydration": 0,
+  "travelDanger": 1.6,
+  "fire": 0.8,
+  "rain": 0,
+  "fish": 0.7,
+  "hunt": 0.8,
+  "animals": 0.8,
+  "mystery": 2.5,
+  "next": {
+   "kabut_anomali": 35,
+   "berawan": 40,
+   "hujan_ringan": 20,
+   "cerah": 5
+  }
+ },
+ {
+  "id": "gelombang_ekstrem",
+  "name": "Gelombang ekstrem",
+  "icon": "🌊",
+  "color": "#2f7f8f",
+  "desc": "Laut mengamuk tanpa hujan. Pantai, teluk, dan selat berbahaya, perahu tidak mungkin turun.",
+  "temp": {
+   "pagi": 48,
+   "siang": 56,
+   "sore": 48,
+   "malam": 36
+  },
+  "hydration": 1,
+  "travelDanger": 1.3,
+  "fire": 0.85,
+  "rain": 0,
+  "fish": 0.3,
+  "hunt": 1,
+  "animals": 1,
+  "mystery": 1,
+  "next": {
+   "gelombang_ekstrem": 30,
+   "berawan": 45,
+   "badai": 10,
+   "cerah": 15
+  }
+ }
+]

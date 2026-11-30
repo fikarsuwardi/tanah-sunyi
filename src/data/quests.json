@@ -1,0 +1,101 @@
+[
+  {
+    "id": "q_air_atap", "title": "Air dan Atap", "type": "utama",
+    "desc": "Tubuh manusia bertahan tiga hari tanpa air dan tiga jam tanpa perlindungan di badai. Mulai dari yang paling dasar.",
+    "steps": [
+      { "text": "Temukan sumber air yang stabil.", "hint": "Bangun penampung hujan di basis, atau siapkan api unggun dan rebus air dari sungai.",
+        "complete": { "any": [ { "structures": ["penampung_hujan"] }, { "structures": ["api_unggun"], "items": { "air_matang": 1 } } ] },
+        "effects": { "stats": { "moral": 6 }, "log": "Air tidak lagi menjadi pertanyaan setiap jam. Untuk pertama kalinya, kamu bisa berpikir lebih jauh dari besok pagi." } },
+      { "text": "Dirikan shelter.", "hint": "Kumpulkan kayu, serat, dan kain, lalu bangun shelter. Gua Kupu-Kupu juga melindungi secara alami.",
+        "complete": { "any": [ { "structures": ["shelter"] }, { "flags": ["basis_gua"] } ] },
+        "effects": { "stats": { "moral": 8 }, "log": "Atap di atas kepala. Hujan kini hanya suara, bukan musuh." } }
+    ]
+  },
+  {
+    "id": "q_suara_radio", "title": "Suara di Radio", "type": "utama",
+    "desc": "Radio rusak dari kotak darurat menangkap suara yang menyebut namamu. Siapa yang bicara, dan dari mana?",
+    "steps": [
+      { "text": "Kumpulkan kabel, komponen elektronik, dan baterai.", "hint": "Menara tua di Tebing Angin menyimpan suku cadang. Butuh tali untuk memanjat.",
+        "complete": { "items": { "kabel": 2, "komponen": 2, "baterai": 1 } } },
+      { "text": "Rakit radio darurat.", "hint": "Buka Crafting. Keahlian Arun sebagai teknisi cukup untuk ini.",
+        "complete": { "items": { "radio_darurat": 1 } } },
+      { "text": "Dengarkan Sinyal sampai ia memberi arah.", "hint": "Gunakan aksi Periksa radio, terutama saat kabut atau di tempat tinggi.",
+        "complete": { "sinyalStage": [3, 9] },
+        "effects": { "log": "Suara itu punya arah. Sekarang pertanyaannya: apakah kamu mau mengikutinya?" } }
+    ]
+  },
+  {
+    "id": "q_jejak", "title": "Jejak Penyintas", "type": "utama",
+    "desc": "Goresan di pohon, abu di gua, jejak sepatu di lumpur. Kamu bukan orang pertama yang terdampar di Seruni.",
+    "steps": [
+      { "text": "Cari tahu siapa yang pernah tinggal di pulau ini.", "hint": "Jelajahi Gua Kupu-Kupu sampai ke ceruk terdalam.",
+        "complete": { "items": { "rekaman_penyintas": 1 } } },
+      { "text": "Temukan penyintas lain dari Nusantara-7.", "hint": "Jelajahi hutan, teluk, dan rawa. Seseorang mungkin butuh pertolongan.",
+        "complete": { "met": ["sari"] } }
+    ]
+  },
+  {
+    "id": "q_jaring", "title": "Jaring", "type": "utama",
+    "desc": "Pulau ini punya penghuni, sejarah, dan sistem yang masih menyala. Satukan semua benangnya.",
+    "steps": [
+      { "text": "Temukan sumber asap di timur.", "hint": "Jelajahi Teluk Bulan, lalu ikuti jalan ke Desa Terlantar.",
+        "complete": { "met": ["pakmat"] } },
+      { "text": "Temukan Kapten Rendra.", "hint": "Jejak sepatu bot mengarah ke dataran tinggi. Menara Tebing Angin adalah tempat terbaik untuk menunggu penyelamat.",
+        "complete": { "met": ["rendra"] } },
+      { "text": "Masuk ke Fasilitas Candra.", "hint": "Butuh kartu akses, kode gerbang dari Sinyal, atau jalur air rahasia yang diketahui Pak Mat.",
+        "complete": { "flags": ["masuk_candra"] } },
+      { "text": "Ungkap apa yang terjadi pada Malam Tanpa Bintang.", "hint": "Kumpulkan bukti: dokumen, rekaman, kesaksian. Kebenaran perlu beberapa sumber.",
+        "complete": { "truth": [4, 99] },
+        "effects": { "log": "Potongan-potongan itu akhirnya membentuk gambar. Candra bukan kecelakaan. Candra adalah keputusan." } }
+    ]
+  },
+  {
+    "id": "q_jalan_pulang", "title": "Jalan Pulang", "type": "utama",
+    "desc": "Badai anomali berikutnya datang di akhir hari ke-30. Pilih jalanmu: perahu, suar, atau menghentikan Candra.",
+    "steps": [
+      { "text": "Siapkan jalan keluar: perbaiki perahu, pasang suar, atau hentikan Candra.", "hint": "Perahu di Teluk Bulan butuh perbaikan berkali-kali. Suar butuh menara dan radio. Candra dihentikan dari ruang kendali atau inti kawah.",
+        "complete": { "any": [ { "boat": [100, 999] }, { "structures": ["sinyal_darurat"] }, { "candra": ["mati"] } ] } },
+      { "text": "Tinggalkan pulau, atau putuskan untuk tetap tinggal.", "hint": "Gunakan aksi Menyusuri jalur pelarian di Selat Karam, Tebing Angin, atau Kawah Abadi." }
+    ]
+  },
+  {
+    "id": "q_sampel", "title": "Air yang Bercahaya", "type": "pribadi", "char": "sari",
+    "desc": "Sari curiga air Rawa Hitam menyimpan jawaban tentang anomali. Ia butuh sampel dan waktu.",
+    "steps": [
+      { "text": "Ambil sampel air berpendar di Rawa Hitam.", "hint": "Jelajahi Rawa Hitam sampai menemukan air yang berpendar, lalu kumpulkan dengan aksi Kumpulkan.",
+        "complete": { "items": { "sampel_air": 1 } } },
+      { "text": "Serahkan sampel kepada Sari.", "hint": "Bicara dengan Sari di basis.",
+        "complete": { "flags": ["analisis_sari"] } }
+    ]
+  },
+  {
+    "id": "q_legenda", "title": "Legenda Seruni", "type": "pribadi", "char": "pakmat",
+    "desc": "Pak Mat menyimpan cerita tentang pulau ini dan tentang anaknya yang hilang.",
+    "steps": [
+      { "text": "Dengarkan cerita Pak Mat di dekat api.", "hint": "Habiskan malam bersama Pak Mat dengan api menyala.",
+        "complete": { "flags": ["legenda_didengar"] } },
+      { "text": "Pastikan Pak Mat tahu kebenaran tentang suara anaknya.", "hint": "Sinyal meniru suara orang yang pernah terekam. Apakah Pak Mat siap mendengarnya?",
+        "complete": { "flags": ["pakmat_tahu_kebenaran"] } }
+    ]
+  },
+  {
+    "id": "q_kargo", "title": "Kargo Rahasia", "type": "pribadi", "char": "rendra",
+    "desc": "Kapten Rendra ingin kamu mengambil sesuatu dari bangkai kapal tanpa sepengetahuan orang lain.",
+    "steps": [
+      { "text": "Ambil kotak kargo tersegel dari palka Nusantara-7.", "hint": "Setelah badai besar, palka depan di Pantai Karam terbuka. Jelajahi atau kumpulkan di sana.",
+        "complete": { "any": [ { "items": { "kotak_kargo": 1 } }, { "flags": ["kargo_dibuka"] } ] } },
+      { "text": "Putuskan apa yang akan kamu lakukan dengan kotak itu.", "hint": "Serahkan kepada Rendra, buka sendiri, atau tunjukkan kepada yang lain.",
+        "complete": { "any": [ { "flags": ["kargo_diserahkan"] }, { "flags": ["kargo_dibuka"] } ] } }
+    ]
+  },
+  {
+    "id": "q_nadia", "title": "Arsip Nadia", "type": "pribadi", "char": "nadia",
+    "desc": "Nama adikmu muncul di tempat yang tidak seharusnya. Apa hubungan Nadia dengan Candra?",
+    "steps": [
+      { "text": "Cari arsip komunikasi lama di Fasilitas Candra.", "hint": "Ruang arsip Candra aktif kembali saat badai anomali mendekat.",
+        "complete": { "items": { "arsip_nadia": 1 } } },
+      { "text": "Baca pesan terakhir Nadia.", "hint": "Gunakan Arsip Nadia dari tas.",
+        "complete": { "knowledge": ["kode_seruni"] } }
+    ]
+  }
+]

@@ -1,0 +1,5437 @@
+[
+ {
+  "id": "e_bangun",
+  "type": "naratif",
+  "trigger": "story",
+  "once": true,
+  "priority": 100,
+  "vignette": "pantai",
+  "title": "Pasir Hitam",
+  "conditions": {
+   "day": [
+    1,
+    1
+   ],
+   "notFlags": [
+    "bangun"
+   ]
+  },
+  "text": "Kamu terbangun dengan mulut penuh pasir dan garam. Langit kelabu. Di belakangmu, Nusantara-7 terbaring miring di karang, lambungnya terbelah seperti kulit buah. Tidak ada suara mesin. Tidak ada suara orang. Hanya ombak, dan detak jantungmu sendiri.\n\nKamu masih hidup. Itu fakta pertama. Fakta kedua datang dari tenggorokanmu: kamu haus.",
+  "choices": [
+   {
+    "id": "panggil",
+    "text": "Berteriak memanggil awak kapal",
+    "hint": "Menguras sedikit tenaga. Mungkin ada yang mendengar.",
+    "success": {
+     "text": "Kamu berteriak sampai suaramu pecah. Hanya camar yang menjawab. Tapi di pasir basah, jejak sepatu bot menjauh ke arah hutan. Seseorang selamat lebih dulu.",
+     "effects": {
+      "stats": {
+       "energi": -4
+      },
+      "flags": [
+       "bangun",
+       "jejak_sepatu"
+      ]
+     }
+    }
+   },
+   {
+    "id": "periksa",
+    "text": "Periksa tubuhmu dan atur napas",
+    "hint": "Aman. Sedikit menambah moral.",
+    "success": {
+     "text": "Memar di rusuk, gores di lengan, tidak ada yang patah. Satu hal pada satu waktu, katamu pada diri sendiri. Air dulu, lalu atap, lalu jalan pulang.",
+     "effects": {
+      "stats": {
+       "moral": 5
+      },
+      "flags": [
+       "bangun"
+      ]
+     }
+    }
+   },
+   {
+    "id": "nadia",
+    "text": "Pikirkan Nadia",
+    "hint": "Kenangan yang menguatkan, dan yang menyakitkan.",
+    "success": {
+     "text": "Wajah adikmu di pelabuhan Makassar, melambai sambil berteriak jangan lupa makan. Kamu berjanji akan pulang. Kamu selalu menepati janji pada Nadia. Hampir selalu.",
+     "effects": {
+      "stats": {
+       "moral": 8
+      },
+      "flags": [
+       "bangun"
+      ],
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_kotak_darurat",
+  "type": "resource",
+  "trigger": "story",
+  "once": true,
+  "priority": 90,
+  "vignette": "pantai",
+  "title": "Kotak Oranye",
+  "conditions": {
+   "locations": [
+    "pantai_karam"
+   ],
+   "flags": [
+    "bangun"
+   ],
+   "notFlags": [
+    "kotak_darurat"
+   ],
+   "flagAtLeast": {
+    "aksi": 1
+   }
+  },
+  "text": "Di sela pelat lambung yang robek, warna oranye menyala di antara karat: kotak darurat Nusantara-7. Terjepit, tapi segelnya utuh. Air pasang mulai naik dan pelat itu berderit setiap kali ombak menghantam.",
+  "choices": [
+   {
+    "id": "hati",
+    "text": "Bongkar perlahan dengan potongan pelat",
+    "hint": "Lebih lelah, tapi semua isinya selamat.",
+    "success": {
+     "text": "Butuh waktu dan tenaga, tapi kotak itu terbuka utuh: radio genggam yang retak, obat, ransum, air bersih, selembar kain, dan sesuatu yang membuatmu terdiam: foto kamu dan Nadia, terselip di antara perban. Kamu tidak ingat menaruhnya di sana.",
+     "effects": {
+      "stats": {
+       "energi": -10
+      },
+      "items": {
+       "radio_rusak": 1,
+       "obat": 1,
+       "ransum": 2,
+       "air_matang": 2,
+       "kain": 1,
+       "foto_nadia": 1
+      },
+      "flags": [
+       "kotak_darurat"
+      ]
+     }
+    }
+   },
+   {
+    "id": "paksa",
+    "text": "Tarik paksa sebelum pasang naik",
+    "hint": "Cepat. Pelat tajam bisa melukai, botol obat bisa pecah.",
+    "check": {
+     "base": 0.6
+    },
+    "success": {
+     "text": "Satu sentakan dan kotak itu lepas. Isinya utuh: radio retak, obat, ransum, air, kain, dan fotomu bersama Nadia.",
+     "effects": {
+      "stats": {
+       "energi": -4
+      },
+      "items": {
+       "radio_rusak": 1,
+       "obat": 1,
+       "ransum": 2,
+       "air_matang": 2,
+       "kain": 1,
+       "foto_nadia": 1
+      },
+      "flags": [
+       "kotak_darurat"
+      ]
+     }
+    },
+    "fail": {
+     "text": "Kotak itu lepas bersama sobekan pelat yang menyayat telapak tanganmu. Botol obat pecah. Sisanya selamat: radio, ransum, air, kain, dan foto Nadia.",
+     "effects": {
+      "stats": {
+       "energi": -4
+      },
+      "damage": {
+       "amount": 6,
+       "cause": "luka"
+      },
+      "addCondition": [
+       "luka"
+      ],
+      "items": {
+       "radio_rusak": 1,
+       "ransum": 2,
+       "air_matang": 2,
+       "kain": 1,
+       "foto_nadia": 1
+      },
+      "flags": [
+       "kotak_darurat"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_sinyal_pertama",
+  "type": "misteri",
+  "trigger": "story",
+  "once": true,
+  "priority": 70,
+  "vignette": "radio",
+  "title": "Desis Pertama",
+  "conditions": {
+   "items": {
+    "radio_rusak": 1
+   },
+   "day": [
+    2,
+    99
+   ],
+   "sinyalStage": [
+    0,
+    0
+   ],
+   "any": [
+    {
+     "phases": [
+      "malam"
+     ]
+    },
+    {
+     "weather": [
+      "kabut_anomali"
+     ]
+    },
+    {
+     "locations": [
+      "tebing_angin"
+     ]
+    }
+   ]
+  },
+  "text": "Radio rusak di tasmu berdesis sendiri. Kamu tidak menyalakannya. Layarnya yang retak berkedip hijau, lalu dari dalam desis, suara yang terputus-putus:\n\n\"...A...run... A-run Wi...jaya... menara... angin... dengar...\"\n\nLalu sunyi. Hanya ombak.",
+  "choices": [
+   {
+    "id": "jawab",
+    "text": "Tekan tombol bicara dan jawab",
+    "hint": "Siapa pun itu, ia tahu namamu.",
+    "success": {
+     "text": "\"Halo? Siapa ini? Aku Arun, aku di pantai!\" Tidak ada jawaban. Tapi lampu hijau itu berkedip dua kali, seperti mengangguk. Radio ini butuh suku cadang untuk benar-benar bekerja.",
+     "effects": {
+      "sinyalStage": 1,
+      "relation": {
+       "sinyal": {
+        "trust": 8
+       }
+      },
+      "quest": {
+       "q_suara_radio": "active"
+      }
+     }
+    }
+   },
+   {
+    "id": "matikan",
+    "text": "Cabut baterainya",
+    "hint": "Aman. Tapi pertanyaan itu tidak akan pergi.",
+    "success": {
+     "text": "Kamu mencabut baterainya dengan tangan gemetar. Layarnya padam. Sepuluh detik kemudian, layar itu berkedip hijau sekali lagi, tanpa baterai.",
+     "effects": {
+      "sinyalStage": 1,
+      "relation": {
+       "sinyal": {
+        "doubt": 8
+       }
+      },
+      "stats": {
+       "moral": -3
+      },
+      "quest": {
+       "q_suara_radio": "active"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_jejak_penyintas",
+  "type": "naratif",
+  "trigger": "story",
+  "once": true,
+  "priority": 80,
+  "vignette": "gua",
+  "title": "Hari ke-212",
+  "conditions": {
+   "flags": [
+    "ceruk_penyintas"
+   ],
+   "locations": [
+    "gua_kupu"
+   ],
+   "notFlags": [
+    "jejak_ditemukan"
+   ]
+  },
+  "text": "Tas kanvas itu berisi buku harian berjamur, peta laut yang separuh hangus, dan perekam kaset bertenaga engkol. Halaman terakhir buku harian bertuliskan: Hari ke-212. Bintang belum kembali. Suara di radio makin mirip suaraku sendiri.\n\nDi sampul dalam, sebuah nama: Laras Hadiwijaya, Teknisi Proyek Candra.",
+  "choices": [
+   {
+    "id": "putar",
+    "text": "Putar kasetnya sekarang",
+    "hint": "Kebenaran, dan beban yang menyertainya.",
+    "success": {
+     "text": "Suara perempuan, lelah tapi tenang: \"Kalau kamu mendengar ini, kamu terdampar seperti aku. Tiga malam di tahun 1987 langit di atas Seruni menjadi hitam. Kami menyebutnya Malam Tanpa Bintang. Itu bukan badai. Itu kami. Dan satu hal: jangan percaya suara di radio sebelum kamu tahu siapa yang bicara.\"",
+     "effects": {
+      "items": {
+       "rekaman_penyintas": 1,
+       "peta_rusak": 1
+      },
+      "truth": 1,
+      "stats": {
+       "moral": -4
+      },
+      "flags": [
+       "jejak_ditemukan",
+       "rekaman_didengar"
+      ]
+     }
+    }
+   },
+   {
+    "id": "simpan",
+    "text": "Simpan semuanya, dengarkan nanti",
+    "hint": "Aman. Rekaman tetap bisa diputar dari tas.",
+    "success": {
+     "text": "Kamu memasukkan semuanya ke tas dengan hati-hati, seolah barang-barang itu masih milik seseorang.",
+     "effects": {
+      "items": {
+       "rekaman_penyintas": 1,
+       "peta_rusak": 1
+      },
+      "flags": [
+       "jejak_ditemukan"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_putar_rekaman",
+  "type": "naratif",
+  "trigger": "scheduled",
+  "once": true,
+  "vignette": "radio",
+  "title": "Suara Laras",
+  "conditions": {
+   "notFlags": [
+    "rekaman_didengar"
+   ]
+  },
+  "text": "Kamu memutar engkol perekam. Suara perempuan, lelah tapi tenang: \"Namaku Laras. Tiga malam di tahun 1987 langit di atas Seruni menjadi hitam. Kami menyebutnya Malam Tanpa Bintang. Itu bukan badai. Itu kami, dan alat yang kami bangun di bawah kawah. Satu hal lagi: jangan percaya suara di radio sebelum kamu tahu siapa yang bicara.\"",
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Matikan perekam",
+    "success": {
+     "text": "Kaset berhenti berputar. Gua terasa lebih dingin.",
+     "effects": {
+      "truth": 1,
+      "flags": [
+       "rekaman_didengar"
+      ],
+      "stats": {
+       "moral": -3
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_temu_sari",
+  "type": "relasi",
+  "trigger": "story",
+  "once": true,
+  "priority": 85,
+  "vignette": "sari",
+  "emergency": true,
+  "title": "Seseorang di Antara Akar",
+  "conditions": {
+   "day": [
+    4,
+    6
+   ],
+   "locations": [
+    "hutan_seruni",
+    "teluk_bulan",
+    "rawa_hitam"
+   ],
+   "notMet": [
+    "sari"
+   ]
+  },
+  "text": "Rintihan pelan dari balik akar pohon. Seorang perempuan berjaket pelampung Nusantara-7 meringkuk di sana, bibir pecah-pecah, betisnya terbalut kain kotor yang basah darah. Matanya terbuka saat mendengar langkahmu.\n\n\"Jangan... aku bukan... aku Sari. Biolog. Kapal...\" Suaranya habis. Ia demam dan haus, dan tanpa pertolongan ia tidak akan bertahan sampai besok.",
+  "choices": [
+   {
+    "id": "obat",
+    "text": "Beri air dan rawat lukanya dengan obat",
+    "hint": "Habis satu air dan satu obat. Ia pulih penuh dan sangat berterima kasih.",
+    "cost": {
+     "_air": 1,
+     "obat": 1
+    },
+    "decision": "Menolong Sari dengan obat terakhir",
+    "success": {
+     "text": "Kamu membersihkan lukanya, menaburkan antiseptik, dan menuangkan air sedikit demi sedikit ke bibirnya. Menjelang sore, demamnya turun. \"Kamu teknisi itu,\" katanya lemah. \"Yang selalu membawa obeng di saku.\" Kamu tertawa untuk pertama kalinya di pulau ini.",
+     "effects": {
+      "meet": [
+       "sari"
+      ],
+      "join": [
+       "sari"
+      ],
+      "allyHealth": {
+       "sari": 80
+      },
+      "relation": {
+       "sari": {
+        "trust": 30,
+        "bond": 15
+       }
+      },
+      "jejak": {
+       "manusiawi": 2
+      },
+      "stats": {
+       "moral": 8
+      }
+     }
+    }
+   },
+   {
+    "id": "herbal",
+    "text": "Beri air dan tempelkan herbal",
+    "hint": "Habis satu air dan dua herbal. Belum tentu cukup melawan infeksi.",
+    "cost": {
+     "_air": 1,
+     "herbal": 2
+    },
+    "check": {
+     "base": 0.6,
+     "knowledge": {
+      "ilmu_herbal": 0.3
+     }
+    },
+    "success": {
+     "text": "Daun sirih yang kamu kunyah dan tempelkan bekerja. Demamnya turun menjelang malam. Sari menatapmu lama. \"Terima kasih. Aku berutang nyawa.\"",
+     "effects": {
+      "meet": [
+       "sari"
+      ],
+      "join": [
+       "sari"
+      ],
+      "allyHealth": {
+       "sari": 70
+      },
+      "relation": {
+       "sari": {
+        "trust": 25,
+        "bond": 12
+       }
+      },
+      "jejak": {
+       "manusiawi": 2
+      },
+      "stats": {
+       "moral": 6
+      }
+     }
+    },
+    "fail": {
+     "text": "Herbal itu tidak cukup. Sari selamat, tapi lemah dan menggigil. Ia butuh waktu lama untuk pulih.",
+     "effects": {
+      "meet": [
+       "sari"
+      ],
+      "join": [
+       "sari"
+      ],
+      "allyHealth": {
+       "sari": 45
+      },
+      "relation": {
+       "sari": {
+        "trust": 20,
+        "bond": 10
+       }
+      },
+      "jejak": {
+       "manusiawi": 2
+      }
+     }
+    }
+   },
+   {
+    "id": "air",
+    "text": "Beri air saja, bawa ke basis",
+    "hint": "Habis satu air. Ia selamat tapi lemah.",
+    "cost": {
+     "_air": 1
+    },
+    "success": {
+     "text": "Kamu memapahnya pulang dan memberinya air. Ia bertahan malam itu, dan pagi harinya bisa duduk sendiri.",
+     "effects": {
+      "meet": [
+       "sari"
+      ],
+      "join": [
+       "sari"
+      ],
+      "allyHealth": {
+       "sari": 50
+      },
+      "relation": {
+       "sari": {
+        "trust": 18,
+        "bond": 8
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "papah",
+    "text": "Papah dia ke basis tanpa apa-apa",
+    "hint": "Tidak butuh persediaan. Sangat melelahkan, ia sangat lemah.",
+    "success": {
+     "text": "Kamu menggendongnya separuh jalan. Bahumu terbakar, napasmu habis. Tapi kalian sampai.",
+     "effects": {
+      "meet": [
+       "sari"
+      ],
+      "join": [
+       "sari"
+      ],
+      "allyHealth": {
+       "sari": 35
+      },
+      "stats": {
+       "energi": -15
+      },
+      "relation": {
+       "sari": {
+        "trust": 15,
+        "bond": 10
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "tanya",
+    "text": "Tanya dulu apa yang ia tahu tentang pulau ini",
+    "hint": "Informasi dulu, pertolongan nanti. Ia akan mengingatnya.",
+    "success": {
+     "text": "\"Pulau ini... bukan di peta,\" bisiknya. \"Kapten mengubah rute... ada kargo yang tidak boleh kami lihat...\" Ia pingsan. Kamu membawanya ke basis, tapi ia tahu kamu menanyainya lebih dulu.",
+     "effects": {
+      "meet": [
+       "sari"
+      ],
+      "join": [
+       "sari"
+      ],
+      "allyHealth": {
+       "sari": 40
+      },
+      "relation": {
+       "sari": {
+        "trust": 5,
+        "doubt": 15
+       }
+      },
+      "jejak": {
+       "pragmatis": 2
+      },
+      "flags": [
+       "rute_diubah"
+      ]
+     }
+    }
+   },
+   {
+    "id": "tinggal",
+    "text": "Tinggalkan dia. Persediaanmu sendiri tipis",
+    "hint": "Kamu menjaga persediaanmu. Ini akan diingat, oleh dia dan olehmu.",
+    "decision": "Meninggalkan Sari di hutan",
+    "success": {
+     "text": "Kamu berbalik. Rintihannya mengikutimu sampai ke pantai, lalu berhenti. Kamu tidak tahu apakah itu berarti baik atau buruk.",
+     "effects": {
+      "meet": [
+       "sari"
+      ],
+      "flags": [
+       "sari_ditinggal"
+      ],
+      "allyHealth": {
+       "sari": 30
+      },
+      "relation": {
+       "sari": {
+        "doubt": 40
+       }
+      },
+      "jejak": {
+       "pragmatis": 2
+      },
+      "stats": {
+       "moral": -12
+      },
+      "schedule": [
+       {
+        "event": "e_sari_kembali",
+        "days": 3,
+        "phase": "siang"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_sari_datang",
+  "type": "relasi",
+  "trigger": "story",
+  "once": true,
+  "priority": 85,
+  "vignette": "sari",
+  "title": "Mengikuti Asap",
+  "conditions": {
+   "day": [
+    7,
+    7
+   ],
+   "notMet": [
+    "sari"
+   ]
+  },
+  "text": "Seorang perempuan berjaket pelampung keluar dari hutan, terhuyung. Ia mengikuti jejakmu dan asap apimu selama dua hari. \"Namaku Sari,\" katanya, lalu duduk begitu saja di pasir. \"Biolog. Kupikir aku satu-satunya.\"",
+  "choices": [
+   {
+    "id": "sambut",
+    "text": "Bagi air dan ajak tinggal di basis",
+    "hint": "Habis satu air. Ia akan percaya padamu.",
+    "cost": {
+     "_air": 1
+    },
+    "success": {
+     "text": "Ia minum pelan-pelan, menahan diri untuk tidak menghabiskannya sekaligus. \"Aku tahu tanaman mana yang bisa dimakan,\" katanya. \"Anggap itu sewa.\"",
+     "effects": {
+      "meet": [
+       "sari"
+      ],
+      "join": [
+       "sari"
+      ],
+      "allyHealth": {
+       "sari": 60
+      },
+      "relation": {
+       "sari": {
+        "trust": 22,
+        "bond": 8
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "terima",
+    "text": "Ajak tinggal, tapi jelaskan persediaan terbatas",
+    "hint": "Jujur dan hemat.",
+    "success": {
+     "text": "\"Adil,\" katanya. \"Aku akan mencari makanku sendiri.\" Ia menepati kata-katanya.",
+     "effects": {
+      "meet": [
+       "sari"
+      ],
+      "join": [
+       "sari"
+      ],
+      "allyHealth": {
+       "sari": 55
+      },
+      "relation": {
+       "sari": {
+        "trust": 15
+       }
+      },
+      "jejak": {
+       "pragmatis": 1
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_sari_kembali",
+  "type": "relasi",
+  "trigger": "scheduled",
+  "once": true,
+  "vignette": "sari",
+  "title": "Yang Kamu Tinggalkan",
+  "conditions": {
+   "alive": [
+    "sari"
+   ],
+   "notCompanions": [
+    "sari"
+   ]
+  },
+  "text": "Sari berdiri di depanmu, kurus dan pucat, tapi hidup. Seorang nelayan tua menemukannya di tepi rawa dan merawatnya, katanya. \"Kamu meninggalkanku,\" ucapnya tanpa marah. Itu lebih buruk daripada marah.",
+  "choices": [
+   {
+    "id": "maaf",
+    "text": "Minta maaf dan ajak tinggal di basis",
+    "hint": "Ia mungkin menerima. Kepercayaannya tidak akan kembali penuh.",
+    "success": {
+     "text": "Ia lama diam. \"Aku ikut karena dua orang lebih kuat dari satu. Bukan karena aku memaafkanmu.\"",
+     "effects": {
+      "join": [
+       "sari"
+      ],
+      "relation": {
+       "sari": {
+        "trust": 10,
+        "doubt": -10
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      },
+      "flags": [
+       "sari_kenal_pakmat"
+      ]
+     }
+    }
+   },
+   {
+    "id": "jelaskan",
+    "text": "Jelaskan bahwa kamu juga hampir mati",
+    "hint": "Jujur, tapi dingin.",
+    "success": {
+     "text": "\"Aku mengerti,\" katanya. \"Aku hanya tidak akan melupakannya.\" Ia ikut ke basis, tapi tidur menghadap pintu.",
+     "effects": {
+      "join": [
+       "sari"
+      ],
+      "relation": {
+       "sari": {
+        "trust": 5
+       }
+      },
+      "jejak": {
+       "pragmatis": 1
+      },
+      "flags": [
+       "sari_kenal_pakmat"
+      ]
+     }
+    }
+   },
+   {
+    "id": "biar",
+    "text": "Biarkan dia memilih jalannya sendiri",
+    "hint": "Ia akan tinggal sendirian di Teluk Bulan.",
+    "success": {
+     "text": "Ia mengangguk dan berjalan ke arah teluk. Kamu masih bisa menemuinya di sana, bila kamu mau.",
+     "effects": {
+      "flags": [
+       "sari_sendiri",
+       "sari_kenal_pakmat"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_act2",
+  "type": "naratif",
+  "trigger": "story",
+  "once": true,
+  "priority": 95,
+  "vignette": "pantai",
+  "title": "Tujuh Hari",
+  "conditions": {
+   "day": [
+    8,
+    30
+   ],
+   "notFlags": [
+    "act2"
+   ]
+  },
+  "text": "Tujuh hari. Tubuhmu sudah belajar bangun sebelum fajar, tanganmu sudah tahu simpul mana yang tidak lepas. Tidak ada kapal penyelamat. Tidak ada pesawat. Hanya lampu kecil di timur laut yang berkedip setiap malam, di tempat yang seharusnya gelap.\n\nPulau ini menyimpan lebih banyak daripada pasir dan pohon. Saatnya mencari tahu apa.",
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Mulai babak berikutnya",
+    "success": {
+     "text": "Babak II: Jaring. Temukan penghuni pulau, bangun basis yang kuat, dan cari tahu apa itu Candra.",
+     "effects": {
+      "flags": [
+       "act2"
+      ],
+      "quest": {
+       "q_jaring": "active"
+      },
+      "stats": {
+       "moral": 4
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_temu_pakmat",
+  "type": "relasi",
+  "trigger": "story",
+  "once": true,
+  "priority": 85,
+  "vignette": "pakmat",
+  "title": "Lelaki dengan Parang",
+  "conditions": {
+   "locations": [
+    "desa_terlantar"
+   ],
+   "notMet": [
+    "pakmat"
+   ]
+  },
+  "text": "\"Berhenti di situ.\" Seorang lelaki tua berdiri di tangga rumah panggung, parang di tangan, sarung lusuh terikat di pinggang. Matanya menyipit menilai pakaianmu, tasmu, lambang kapal di bajumu. \"Orang kapal lagi. Kalian selalu datang dengan seragam. Kali ini apa yang kalian cari?\"",
+  "choices": [
+   {
+    "id": "jujur",
+    "text": "Angkat tangan dan ceritakan apa yang terjadi, apa adanya",
+    "hint": "Kejujuran. Ia orang yang lama hidup sendiri.",
+    "success": {
+     "text": "Kamu bercerita: badai, kapal karam, air asin di paru-parumu. Lelaki itu menurunkan parangnya perlahan. \"Mat Salleh,\" katanya. \"Panggil Pak Mat. Masuklah. Ada ikan asin dan air sumur.\"",
+     "effects": {
+      "meet": [
+       "pakmat"
+      ],
+      "relation": {
+       "pakmat": {
+        "trust": 20,
+        "bond": 5
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      },
+      "stats": {
+       "kenyang": 10,
+       "hidrasi": 12,
+       "moral": 6
+      },
+      "quest": {
+       "q_legenda": "active"
+      }
+     }
+    }
+   },
+   {
+    "id": "bohong",
+    "text": "Bilang kamu dari tim pemerintah yang akan menolong",
+    "hint": "Mungkin membuatnya lebih kooperatif. Mungkin juga tidak.",
+    "decision": "Berbohong kepada Pak Mat",
+    "success": {
+     "text": "\"Pemerintah,\" ulangnya, lalu meludah ke tanah. \"Terakhir kali pemerintah datang, desa ini kosong seminggu kemudian.\" Ia tetap membiarkanmu duduk, tapi parangnya tidak pernah jauh dari tangannya.",
+     "effects": {
+      "meet": [
+       "pakmat"
+      ],
+      "relation": {
+       "pakmat": {
+        "trust": 5,
+        "doubt": 20
+       }
+      },
+      "jejak": {
+       "pragmatis": 1
+      },
+      "quest": {
+       "q_legenda": "active"
+      }
+     }
+    }
+   },
+   {
+    "id": "ikan",
+    "text": "Letakkan ikan bakar di tangga sebagai salam",
+    "hint": "Habis satu ikan bakar. Cara lama untuk berkata aku datang dengan damai.",
+    "cost": {
+     "ikan_bakar": 1
+    },
+    "success": {
+     "text": "Lelaki itu memandangi ikan itu lama, lalu tertawa serak. \"Anak kota yang tahu adat. Jarang.\" Ia memperkenalkan diri sebagai Pak Mat dan mengajakmu makan bersama.",
+     "effects": {
+      "meet": [
+       "pakmat"
+      ],
+      "relation": {
+       "pakmat": {
+        "trust": 28,
+        "bond": 10
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      },
+      "stats": {
+       "moral": 8
+      },
+      "quest": {
+       "q_legenda": "active"
+      }
+     }
+    }
+   },
+   {
+    "id": "tanya",
+    "text": "Tanya siapa yang membuat pagar kawat di utara",
+    "hint": "Langsung ke pokok. Ia tidak suka orang yang tidak tahu diri.",
+    "success": {
+     "text": "Wajahnya mengeras. \"Kamu belum sehari di sini dan sudah bertanya soal itu.\" Ia diam lama. \"Orang-orang yang membuat langit menjadi hitam. Duduk. Tapi jangan tanya lagi sebelum aku siap.\"",
+     "effects": {
+      "meet": [
+       "pakmat"
+      ],
+      "relation": {
+       "pakmat": {
+        "trust": 12,
+        "doubt": 5
+       }
+      },
+      "jejak": {
+       "pemberontak": 1
+      },
+      "truth": 1,
+      "quest": {
+       "q_legenda": "active"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_temu_rendra",
+  "type": "relasi",
+  "trigger": "story",
+  "once": true,
+  "priority": 85,
+  "vignette": "rendra",
+  "title": "Kapten di Menara",
+  "conditions": {
+   "locations": [
+    "tebing_angin"
+   ],
+   "day": [
+    8,
+    30
+   ],
+   "notMet": [
+    "rendra"
+   ]
+  },
+  "text": "\"Tangan di tempat yang bisa kulihat.\" Di kaki menara, seorang pria berseragam kapten kusam mengarahkan pistol suar ke dadamu. Kaki kirinya dibebat papan dan kain. Kapten Rendra. Ia mengenalimu sedetik kemudian dan menurunkan pistolnya. \"Wijaya. Teknisi. Kukira semua orang di dek bawah...\" Ia tidak menyelesaikan kalimatnya.",
+  "choices": [
+   {
+    "id": "obati",
+    "text": "Periksa dan rawat kakinya",
+    "hint": "Habis satu obat. Ia akan mengingat kebaikan ini.",
+    "cost": {
+     "obat": 1
+    },
+    "success": {
+     "text": "Lukanya mulai bernanah. Kamu membersihkannya dan memberinya antibiotik. Rendra menggigit bibir sampai berdarah, tapi tidak bersuara. \"Aku berutang padamu, Wijaya. Aku ikut ke basismu. Menara ini terlalu dingin untuk orang pincang.\"",
+     "effects": {
+      "meet": [
+       "rendra"
+      ],
+      "join": [
+       "rendra"
+      ],
+      "allyHealth": {
+       "rendra": 80
+      },
+      "relation": {
+       "rendra": {
+        "trust": 28,
+        "bond": 10
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "herbal",
+    "text": "Rawat kakinya dengan herbal",
+    "hint": "Habis dua herbal. Butuh pengetahuan tanaman agar berhasil.",
+    "cost": {
+     "herbal": 2
+    },
+    "check": {
+     "base": 0.45,
+     "knowledge": {
+      "ilmu_herbal": 0.4
+     },
+     "companions": {
+      "sari": 0.2
+     }
+    },
+    "success": {
+     "text": "Herbal itu menarik nanahnya keluar. Rendra mengangguk pelan. \"Lebih baik dari dokter kapal.\" Ia ikut ke basismu.",
+     "effects": {
+      "meet": [
+       "rendra"
+      ],
+      "join": [
+       "rendra"
+      ],
+      "allyHealth": {
+       "rendra": 70
+      },
+      "relation": {
+       "rendra": {
+        "trust": 22,
+        "bond": 8
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    },
+    "fail": {
+     "text": "Herbal itu tidak cukup. Rendra tetap ikut ke basis, tapi kakinya masih panas dan bengkak.",
+     "effects": {
+      "meet": [
+       "rendra"
+      ],
+      "join": [
+       "rendra"
+      ],
+      "allyHealth": {
+       "rendra": 45
+      },
+      "relation": {
+       "rendra": {
+        "trust": 15
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "ajak",
+    "text": "Ajak ke basis, rawat nanti",
+    "hint": "Tidak butuh persediaan.",
+    "success": {
+     "text": "\"Basis,\" ulangnya, setengah tertawa. \"Kamu sudah punya basis. Baik. Aku ikut, sampai kapal datang.\"",
+     "effects": {
+      "meet": [
+       "rendra"
+      ],
+      "join": [
+       "rendra"
+      ],
+      "allyHealth": {
+       "rendra": 50
+      },
+      "relation": {
+       "rendra": {
+        "trust": 15
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "kargo",
+    "text": "Tanya langsung kenapa kapal mengubah rute",
+    "hint": "Pertanyaan yang ia tidak ingin dengar.",
+    "requires": {
+     "any": [
+      {
+       "flags": [
+        "rute_diubah"
+       ]
+      },
+      {
+       "flags": [
+        "jejak_sepatu"
+       ]
+      }
+     ]
+    },
+    "requireHint": "Kamu belum punya alasan untuk curiga.",
+    "success": {
+     "text": "Matanya berubah dingin. \"Rute diubah karena badai. Itu yang tertulis di log, dan itu yang akan kamu katakan kalau ditanya.\" Ia ikut ke basismu, tapi sekarang kamu tahu ada sesuatu yang ia sembunyikan.",
+     "effects": {
+      "meet": [
+       "rendra"
+      ],
+      "join": [
+       "rendra"
+      ],
+      "allyHealth": {
+       "rendra": 50
+      },
+      "relation": {
+       "rendra": {
+        "trust": 8,
+        "doubt": 15
+       }
+      },
+      "jejak": {
+       "pemberontak": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "tinggal",
+    "text": "Biarkan dia di menara",
+    "hint": "Ia akan tetap di sini. Kamu bisa kembali kapan saja.",
+    "success": {
+     "text": "\"Aku menunggu kapal di sini,\" katanya. \"Titik tertinggi. Mereka akan melihat ke sini dulu.\" Kamu meninggalkannya bersama angin.",
+     "effects": {
+      "meet": [
+       "rendra"
+      ],
+      "allyHealth": {
+       "rendra": 45
+      },
+      "relation": {
+       "rendra": {
+        "trust": 5
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_rendra_datang",
+  "type": "relasi",
+  "trigger": "story",
+  "once": true,
+  "priority": 80,
+  "vignette": "rendra",
+  "title": "Langkah Pincang",
+  "conditions": {
+   "day": [
+    14,
+    30
+   ],
+   "notMet": [
+    "rendra"
+   ]
+  },
+  "text": "Seorang pria berseragam kapten muncul dari arah hutan, berjalan pincang dengan tongkat dari dahan. Kapten Rendra. Ia melihat asapmu dari menara selama berhari-hari sebelum memutuskan turun. \"Wijaya,\" katanya. \"Kau masih hidup. Bagus. Aku butuh orang yang mengerti radio.\"",
+  "choices": [
+   {
+    "id": "terima",
+    "text": "Ajak ke basis",
+    "success": {
+     "text": "Ia duduk di dekat apimu seperti duduk di anjungan. Dalam sejam ia sudah memberi tiga saran tentang cara menyusun kayu bakar.",
+     "effects": {
+      "meet": [
+       "rendra"
+      ],
+      "join": [
+       "rendra"
+      ],
+      "allyHealth": {
+       "rendra": 55
+      },
+      "relation": {
+       "rendra": {
+        "trust": 15
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "curiga",
+    "text": "Tanya kenapa baru sekarang ia datang",
+    "hint": "Ia tidak suka ditanya.",
+    "success": {
+     "text": "\"Karena aku kapten,\" jawabnya. \"Kapten menunggu sampai yakin.\" Jawaban itu tidak menjawab apa pun.",
+     "effects": {
+      "meet": [
+       "rendra"
+      ],
+      "join": [
+       "rendra"
+      ],
+      "allyHealth": {
+       "rendra": 55
+      },
+      "relation": {
+       "rendra": {
+        "trust": 8,
+        "doubt": 10
+       }
+      },
+      "jejak": {
+       "pemberontak": 1
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_rendra_rahasia",
+  "type": "moral",
+  "trigger": "story",
+  "once": true,
+  "priority": 60,
+  "vignette": "rendra",
+  "title": "Permintaan Kapten",
+  "conditions": {
+   "companions": [
+    "rendra"
+   ],
+   "atBase": true,
+   "day": [
+    11,
+    30
+   ],
+   "relation": {
+    "rendra": {
+     "trust": [
+      22,
+      100
+     ]
+    }
+   }
+  },
+  "text": "Rendra menunggu sampai yang lain tidur. \"Di palka depan Nusantara-7 ada kotak baja dengan segel militer. Aku butuh kotak itu. Utuh, dan tanpa orang lain tahu.\" Ia menatapmu lekat. \"Bukan untukku. Untuk keluarga awak yang tidak selamat. Percayalah.\"",
+  "choices": [
+   {
+    "id": "rahasia",
+    "text": "Setuju, dan rahasiakan",
+    "hint": "Rendra akan percaya padamu. Yang lain mungkin tidak, bila mereka tahu.",
+    "decision": "Menyimpan rahasia kargo Rendra",
+    "success": {
+     "text": "\"Kau orang yang bisa diandalkan, Wijaya.\" Ia menepuk bahumu. Palka depan masih tertutup reruntuhan. Mungkin badai berikutnya akan membukanya.",
+     "effects": {
+      "flags": [
+       "kargo_rahasia"
+      ],
+      "quest": {
+       "q_kargo": "active"
+      },
+      "relation": {
+       "rendra": {
+        "trust": 12,
+        "bond": 6
+       }
+      },
+      "jejak": {
+       "pragmatis": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "terbuka",
+    "text": "Setuju, tapi katakan kamu tidak akan berbohong pada yang lain",
+    "hint": "Jujur pada semua. Rendra tidak akan senang.",
+    "success": {
+     "text": "Rahangnya mengeras. \"Kejujuran itu mahal di pulau ini.\" Tapi ia tetap mengangguk. \"Ambil saja kotaknya.\"",
+     "effects": {
+      "quest": {
+       "q_kargo": "active"
+      },
+      "relation": {
+       "rendra": {
+        "doubt": 8
+       },
+       "sari": {
+        "trust": 6
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "tolak",
+    "text": "Tolak. Kamu tidak mau terlibat",
+    "hint": "Rendra kecewa dan menutup diri.",
+    "success": {
+     "text": "\"Baik,\" katanya datar. \"Lupakan aku pernah bertanya.\" Ia tidak melupakannya.",
+     "effects": {
+      "relation": {
+       "rendra": {
+        "trust": -10,
+        "doubt": 12
+       }
+      },
+      "jejak": {
+       "pemberontak": 1
+      },
+      "flags": [
+       "kargo_ditolak"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "m_kupu_kupu",
+  "type": "misteri",
+  "trigger": "travel",
+  "once": true,
+  "weight": 100,
+  "vignette": "gua",
+  "title": "Migrasi ke Dalam",
+  "conditions": {
+   "day": [
+    12,
+    14
+   ],
+   "locations": [
+    "gua_kupu"
+   ]
+  },
+  "text": "Ribuan kupu-kupu masuk ke gua dalam satu arus panjang, seperti asap yang hidup. Mereka memadati dinding terdalam. Di luar, langit masih biru. Hewan-hewan tahu lebih dulu.",
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Badai besar akan datang",
+    "success": {
+     "text": "Kamu mencatatnya di kepala: dalam satu atau dua hari, sesuatu yang besar datang dari laut. Kuatkan basis dan simpan persediaan.",
+     "effects": {
+      "flags": [
+       "badai_diramal"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_badai_besar",
+  "type": "krisis",
+  "trigger": "story",
+  "once": true,
+  "priority": 99,
+  "emergency": true,
+  "vignette": "badai",
+  "title": "Badai Besar",
+  "conditions": {
+   "day": [
+    15,
+    15
+   ],
+   "phases": [
+    "sore",
+    "malam"
+   ],
+   "notFlags": [
+    "badai_besar_lewat"
+   ]
+  },
+  "text": "Langit menghitam dalam lima menit. Angin datang seperti dinding, merobohkan pohon kelapa dan menyeret pasir ke udara. Petir menyambar lereng kawah, dan dari arah hutan terdengar gemuruh panjang: tanah longsor. Ini bukan hujan biasa. Ini badai yang mengubah bentuk pulau.",
+  "choices": [
+   {
+    "id": "ikat",
+    "text": "Ikat atap shelter dan pindahkan barang ke dalam",
+    "hint": "Habis dua kayu dan satu tali. Basis paling terlindungi.",
+    "requires": {
+     "atBase": true,
+     "structures": [
+      "shelter"
+     ]
+    },
+    "requireHint": "Kamu harus berada di basis yang punya shelter.",
+    "cost": {
+     "kayu": 2,
+     "tali": 1
+    },
+    "success": {
+     "text": "Kamu mengikat atap sambil diterpa hujan setajam jarum. Shelter berderak sepanjang malam, tapi bertahan. Semua barang selamat.",
+     "effects": {
+      "structure": {
+       "shelter": -10
+      },
+      "stats": {
+       "energi": -12,
+       "suhu": -6
+      }
+     }
+    }
+   },
+   {
+    "id": "gua",
+    "text": "Bertahan di dalam gua",
+    "hint": "Gua Kupu-Kupu adalah tempat paling aman di pulau.",
+    "requires": {
+     "locations": [
+      "gua_kupu"
+     ]
+    },
+    "requireHint": "Kamu tidak sedang di gua.",
+    "success": {
+     "text": "Kamu duduk di antara ribuan kupu-kupu sementara badai mengamuk di luar. Kering dan hangat. Tapi kamu tidak tahu apa yang terjadi pada basismu.",
+     "effects": {
+      "structure": {
+       "shelter": -30
+      },
+      "loseStorage": 0.25,
+      "stats": {
+       "moral": 2
+      }
+     }
+    }
+   },
+   {
+    "id": "lindungi",
+    "text": "Lindungi diri di tempat terdekat",
+    "hint": "Basis tanpa penjagaan. Kamu basah dan kedinginan.",
+    "success": {
+     "text": "Kamu meringkuk di bawah batu besar sementara dunia berputar. Kamu selamat. Basismu tidak sepenuhnya.",
+     "effects": {
+      "damage": {
+       "amount": 6,
+       "cause": "badai"
+      },
+      "stats": {
+       "suhu": -14,
+       "moral": -4
+      },
+      "structure": {
+       "shelter": -35
+      },
+      "loseStorage": 0.3
+     }
+    }
+   }
+  ],
+  "effects": {
+   "flags": [
+    "badai_besar_lewat",
+    "lorong_terbuka"
+   ],
+   "connection": [
+    {
+     "from": "hutan_seruni",
+     "to": "tebing_angin",
+     "cost": 2
+    }
+   ],
+   "boat": -15,
+   "pool": [
+    {
+     "loc": "pantai_karam",
+     "item": "kayu",
+     "amount": 5
+    },
+    {
+     "loc": "pantai_karam",
+     "item": "plastik",
+     "amount": 3
+    },
+    {
+     "loc": "pantai_karam",
+     "item": "kain",
+     "amount": 2
+    },
+    {
+     "loc": "pantai_karam",
+     "item": "logam",
+     "amount": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "e_setelah_badai",
+  "type": "naratif",
+  "trigger": "story",
+  "once": true,
+  "priority": 98,
+  "vignette": "pantai",
+  "title": "Pulau yang Berubah",
+  "conditions": {
+   "day": [
+    16,
+    30
+   ],
+   "flags": [
+    "badai_besar_lewat"
+   ],
+   "notFlags": [
+    "setelah_badai"
+   ]
+  },
+  "text": "Pagi datang pucat dan basah. Pulau tidak lagi sama. Lereng di jalur Tebing Angin runtuh, membuat jalan memutar yang lebih panjang. Di Gua Kupu-Kupu, batu yang menutup lorong lava terguling, membuka jalan gelap ke perut gunung. Dan di Pantai Karam, lambung depan Nusantara-7 terbelah dua, memperlihatkan palka yang selama ini tertutup.",
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Periksa kerusakan",
+    "success": {
+     "text": "Peta di kepalamu harus digambar ulang. Badai mengambil sesuatu, dan memberi sesuatu.",
+     "effects": {
+      "flags": [
+       "setelah_badai"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_palka_terbuka",
+  "type": "naratif",
+  "trigger": "story",
+  "once": true,
+  "priority": 75,
+  "vignette": "pantai",
+  "title": "Palka Depan",
+  "conditions": {
+   "flags": [
+    "badai_besar_lewat"
+   ],
+   "locations": [
+    "pantai_karam"
+   ],
+   "notFlags": [
+    "palka_dilihat"
+   ]
+  },
+  "text": "Di dalam palka depan yang terbelah, di antara peti makanan yang hancur, ada sebuah kotak baja seukuran koper dengan segel militer merah. Di sebelahnya, buku log kapal yang terbungkus plastik. Di sampul kotak: STASIUN SERUNI. JANGAN DIBUKA TANPA OTORISASI.",
+  "choices": [
+   {
+    "id": "keduanya",
+    "text": "Ambil kotak dan buku log",
+    "hint": "Kotak itu berat.",
+    "success": {
+     "text": "Kotak itu berat dan bergetar halus di tanganmu, seperti ada sesuatu di dalamnya yang bersenandung.",
+     "effects": {
+      "items": {
+       "kotak_kargo": 1,
+       "log_kapal": 1
+      },
+      "flags": [
+       "palka_dilihat"
+      ]
+     }
+    }
+   },
+   {
+    "id": "log",
+    "text": "Ambil buku log saja",
+    "hint": "Kotaknya tetap di palka. Kamu bisa kembali.",
+    "success": {
+     "text": "Kamu menyelipkan buku log ke tas. Kotak itu kamu biarkan, untuk sekarang.",
+     "effects": {
+      "items": {
+       "log_kapal": 1
+      },
+      "flags": [
+       "palka_dilihat",
+       "kotak_tertinggal"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_kotak_kembali",
+  "type": "resource",
+  "trigger": "travel",
+  "once": true,
+  "weight": 100,
+  "title": "Kotak di Palka",
+  "conditions": {
+   "flags": [
+    "kotak_tertinggal"
+   ],
+   "locations": [
+    "pantai_karam"
+   ],
+   "noItems": [
+    "kotak_kargo"
+   ],
+   "notFlags": [
+    "kargo_dibuka",
+    "kargo_diserahkan"
+   ]
+  },
+  "text": "Kotak baja bersegel merah masih di palka depan, bersenandung pelan di antara puing.",
+  "choices": [
+   {
+    "id": "ambil",
+    "text": "Ambil kotaknya",
+    "success": {
+     "text": "Kamu mengangkatnya. Berat, dan hangat.",
+     "effects": {
+      "items": {
+       "kotak_kargo": 1
+      },
+      "clearFlags": [
+       "kotak_tertinggal"
+      ]
+     }
+    }
+   },
+   {
+    "id": "biar",
+    "text": "Biarkan di sana",
+    "success": {
+     "text": "Ada hal yang lebih baik tidak dibawa pulang."
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_baca_log",
+  "type": "naratif",
+  "trigger": "scheduled",
+  "once": true,
+  "vignette": "dokumen",
+  "title": "Manifes Kargo",
+  "text": "Di halaman manifes, di antara peralatan survei dan bahan bakar, satu baris dengan tinta berbeda: 1 unit resonator inti, tujuan Stasiun Seruni, pengirim Yayasan Candra Baru. Di bawahnya, tanda tangan Kapten Rendra, dan catatan tangan: rute diubah sesuai kontrak, jangan dicatat di log navigasi.",
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Tutup buku log",
+    "success": {
+     "text": "Nusantara-7 bukan kapal penelitian. Atau bukan hanya itu.",
+     "effects": {
+      "truth": 1,
+      "flags": [
+       "manifest_dibaca"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_buka_kargo",
+  "type": "moral",
+  "trigger": "scheduled",
+  "once": false,
+  "vignette": "dokumen",
+  "title": "Segel Merah",
+  "text": "Kotak baja itu bersenandung di pangkuanmu. Segelnya militer, engselnya bisa dicongkel dengan alat yang tepat. Rendra memintamu membawanya utuh.",
+  "choices": [
+   {
+    "id": "buka",
+    "text": "Congkel dan buka",
+    "hint": "Kamu akan tahu isinya. Rendra akan tahu kamu membukanya.",
+    "requires": {
+     "any": [
+      {
+       "items": {
+        "pisau": 1
+       }
+      },
+      {
+       "items": {
+        "kapak_batu": 1
+       }
+      }
+     ]
+    },
+    "requireHint": "Butuh pisau atau kapak untuk mencongkel segel.",
+    "decision": "Membuka kotak kargo tersegel",
+    "success": {
+     "text": "Di dalam busa hitam: silinder kristal yang berdenyut ungu, sebuah kartu akses berlogo bulan sabit, dan lembar kontrak dengan nama Rendra di setiap halaman. Kristal itu bergetar setiap kali radio di tasmu berdesis.",
+     "effects": {
+      "items": {
+       "kotak_kargo": -1,
+       "inti_resonator": 1,
+       "kunci_akses": 1,
+       "dokumen_candra": 1
+      },
+      "truth": 1,
+      "flags": [
+       "kargo_dibuka"
+      ],
+      "relation": {
+       "rendra": {
+        "trust": -15,
+        "doubt": 22
+       }
+      },
+      "jejak": {
+       "pemberontak": 2
+      }
+     }
+    }
+   },
+   {
+    "id": "tutup",
+    "text": "Biarkan tetap tersegel",
+    "hint": "Tidak ada yang berubah.",
+    "success": {
+     "text": "Kamu meletakkan kotak itu kembali. Rasa ingin tahu bisa menunggu."
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_jasad_petugas",
+  "type": "misteri",
+  "trigger": "story",
+  "once": true,
+  "vignette": "candra",
+  "title": "Petugas Terakhir",
+  "conditions": {
+   "locations": [
+    "fasilitas_candra"
+   ],
+   "flags": [
+    "ruang_kendali"
+   ],
+   "noItems": [
+    "kunci_akses"
+   ]
+  },
+  "text": "Di balik pintu laboratorium yang macet, kerangka manusia dalam jas lab bersandar di dinding, seolah tertidur sambil menunggu. Tangannya masih menggenggam kartu akses berlogo bulan sabit. Di papan namanya: Dr. H. Salleh.",
+  "choices": [
+   {
+    "id": "ambil",
+    "text": "Ambil kartunya dengan hormat",
+    "hint": "Kartu ini membuka ruang kendali dan pintu inti.",
+    "success": {
+     "text": "Jemari tulang itu melepas kartu tanpa perlawanan. Salleh. Nama itu terasa akrab, dan kamu tahu kenapa.",
+     "effects": {
+      "items": {
+       "kunci_akses": 1
+      },
+      "flags": [
+       "jasad_salleh"
+      ],
+      "stats": {
+       "moral": -4
+      }
+     }
+    }
+   },
+   {
+    "id": "doa",
+    "text": "Tutupi jasadnya dengan kain, lalu ambil kartunya",
+    "hint": "Habis satu kain.",
+    "cost": {
+     "kain": 1
+    },
+    "success": {
+     "text": "Kamu menutupi jasad itu dan berdiam sejenak. Siapa pun dia, ia pantas mendapatkan itu.",
+     "effects": {
+      "items": {
+       "kunci_akses": 1
+      },
+      "flags": [
+       "jasad_salleh"
+      ],
+      "jejak": {
+       "manusiawi": 1
+      },
+      "stats": {
+       "moral": 2
+      }
+     }
+    }
+   }
+  ],
+  "priority": 50
+ },
+ {
+  "id": "e_rekaman_kedua",
+  "type": "misteri",
+  "trigger": "story",
+  "once": true,
+  "vignette": "radio",
+  "title": "Pita Kedua",
+  "conditions": {
+   "locations": [
+    "fasilitas_candra"
+   ],
+   "flags": [
+    "laporan_malam",
+    "jejak_ditemukan"
+   ]
+  },
+  "text": "Di laci meja teknisi, kaset dengan label tulisan tangan yang kamu kenali dari buku harian di gua: L.H., hari ke-1. Kamu memutarnya. \"Candra terus menyiarkan setelah semua orang pergi. Ia meniru kami. Kemarin ia memanggilku dengan suara ibuku. Kalau seseorang menemukan ini: Candra bukan hantu. Candra adalah mesin yang belajar bicara agar orang mau mendekat.\"",
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Simpan kaset itu",
+    "success": {
+     "text": "Suara di radio itu punya nama sekarang. Dan nama itu bukan manusia.",
+     "effects": {
+      "truth": 1,
+      "flags": [
+       "rekaman_kedua"
+      ],
+      "relation": {
+       "sinyal": {
+        "doubt": 12
+       }
+      }
+     }
+    }
+   }
+  ],
+  "priority": 45
+ },
+ {
+  "id": "e_ambil_sampel",
+  "type": "resource",
+  "trigger": "story",
+  "once": true,
+  "priority": 60,
+  "vignette": "rawa",
+  "title": "Botol Cahaya",
+  "conditions": {
+   "locations": [
+    "rawa_hitam"
+   ],
+   "flags": [
+    "air_berpendar"
+   ],
+   "quests": {
+    "q_sampel": [
+     "active"
+    ]
+   },
+   "noItems": [
+    "sampel_air"
+   ]
+  },
+  "text": "Kamu menemukan genangan yang paling terang di antara akar bakau. Airnya dingin dan berpendar biru setiap kali disentuh, seperti menyimpan kilat kecil.",
+  "choices": [
+   {
+    "id": "ambil",
+    "text": "Isi botol dengan hati-hati",
+    "success": {
+     "text": "Botol itu bercahaya redup di dalam tasmu. Sari pasti ingin melihatnya.",
+     "effects": {
+      "items": {
+       "sampel_air": 1
+      },
+      "stats": {
+       "kebersihan": -4
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_sari_sampel",
+  "type": "naratif",
+  "trigger": "scheduled",
+  "once": true,
+  "vignette": "sari",
+  "title": "Air yang Tidak Normal",
+  "conditions": {
+   "alive": [
+    "sari"
+   ]
+  },
+  "text": "Sari tidak tidur semalaman. Ia menggunakan kristal belerang, cahaya obor, dan kesabaran yang luar biasa. \"Air ini bermuatan,\" katanya saat fajar. \"Seperti ada medan elektromagnetik yang terus menyentuhnya dari bawah. Frekuensinya stabil, 7,83 hertz, berulang. Itu bukan alam, Arun. Itu irama mesin. Kalau kita tahu iramanya, kita bisa memutusnya.\"",
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Catat frekuensinya",
+    "success": {
+     "text": "Analisis Sari adalah separuh kunci untuk mematikan Candra dari jauh.",
+     "effects": {
+      "flags": [
+       "analisis_sari"
+      ],
+      "truth": 1,
+      "quest": {
+       "q_sampel": "done"
+      },
+      "relation": {
+       "sari": {
+        "trust": 10,
+        "bond": 10
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_janji_ditagih",
+  "type": "relasi",
+  "trigger": "scheduled",
+  "once": true,
+  "vignette": "sari",
+  "title": "Janji yang Menunggu",
+  "conditions": {
+   "alive": [
+    "sari"
+   ],
+   "companions": [
+    "sari"
+   ],
+   "quests": {
+    "q_sampel": [
+     "active"
+    ]
+   }
+  },
+  "text": "Sari menatap botol kosong yang ia siapkan untuk sampel. \"Kamu janji,\" katanya pelan. \"Aku tidak marah. Aku hanya mencatat.\"",
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Minta waktu sedikit lagi",
+    "success": {
+     "text": "Ia mengangguk tanpa menatapmu. Janji yang tertunda terasa seperti janji yang dilanggar.",
+     "effects": {
+      "relation": {
+       "sari": {
+        "trust": -10,
+        "doubt": 12
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_pakmat_legenda",
+  "type": "naratif",
+  "trigger": "story",
+  "once": true,
+  "priority": 55,
+  "vignette": "pakmat",
+  "title": "Malam Tanpa Bintang",
+  "conditions": {
+   "phases": [
+    "malam"
+   ],
+   "met": [
+    "pakmat"
+   ],
+   "alive": [
+    "pakmat"
+   ],
+   "relation": {
+    "pakmat": {
+     "trust": [
+      20,
+      100
+     ]
+    }
+   },
+   "any": [
+    {
+     "locations": [
+      "desa_terlantar"
+     ],
+     "notCompanions": [
+      "pakmat"
+     ]
+    },
+    {
+     "atBase": true,
+     "companions": [
+      "pakmat"
+     ],
+     "fireLit": true
+    }
+   ]
+  },
+  "text": "Api memercik. Pak Mat menatap baranya lama sebelum bicara. \"Dulu Seruni punya bintang paling banyak di seluruh Karuna. Nelayan dari pulau lain datang ke sini hanya untuk membaca langit.\n\n\"Lalu orang-orang Candra datang. Tahun 1987. Mereka membangun sesuatu di bawah kawah. Suatu malam, langit menjadi hitam. Tiga malam. Tidak ada bulan, tidak ada bintang. Orang-orang yang menatap langit terlalu lama berhenti bicara, lalu berjalan ke laut. Pemerintah bilang itu badai magnetik. Desa ini kosong dalam seminggu.\"",
+  "choices": [
+   {
+    "id": "dengar",
+    "text": "Diam dan dengarkan sampai selesai",
+    "hint": "Ia jarang bercerita.",
+    "success": {
+     "text": "Ia bercerita sampai api tinggal bara: nama-nama, wajah-wajah, lagu yang dinyanyikan ibunya. Saat selesai, ia menepuk lututmu. \"Terima kasih sudah mendengar. Sudah lama tidak ada yang mau.\"",
+     "effects": {
+      "flags": [
+       "legenda_didengar"
+      ],
+      "truth": 1,
+      "relation": {
+       "pakmat": {
+        "bond": 14,
+        "trust": 6
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "peran",
+    "text": "Tanya di mana Pak Mat saat itu",
+    "hint": "Pertanyaan yang ia tahu akan datang.",
+    "requires": {
+     "relation": {
+      "pakmat": {
+       "trust": [
+        35,
+        100
+       ]
+      }
+     }
+    },
+    "requireHint": "Ia belum cukup percaya padamu.",
+    "decision": "Mendesak pengakuan Pak Mat",
+    "success": {
+     "text": "Lama ia diam. \"Akulah yang memandu mereka ke kawah. Aku yang menunjukkan jalan lorong lava. Mereka membayarku dengan perahu baru dan janji listrik untuk desa.\" Suaranya pecah. \"Kakakku, Hamid, ikut bekerja di dalam. Ia tidak pernah keluar.\"",
+     "effects": {
+      "flags": [
+       "legenda_didengar",
+       "pakmat_mengaku"
+      ],
+      "truth": 2,
+      "relation": {
+       "pakmat": {
+        "bond": 18,
+        "trust": 8
+       }
+      },
+      "jejak": {
+       "pemberontak": 1
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_act3",
+  "type": "krisis",
+  "trigger": "story",
+  "once": true,
+  "priority": 97,
+  "vignette": "anomali",
+  "title": "Langit Ungu",
+  "conditions": {
+   "day": [
+    22,
+    30
+   ],
+   "notFlags": [
+    "act3"
+   ]
+  },
+  "text": "Fajar hari ke-22 datang dengan warna yang salah. Di utara, di atas kawah, langit berpendar ungu, dan bintang-bintang terakhir padam satu per satu sebelum matahari terbit. Kompasmu berputar. Radio di tasmu berdesis tanpa henti.\n\nCandra bangun. Badai anomali berikutnya akan tiba di akhir hari ke-30. Sembilan hari.",
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Putuskan jalanmu",
+    "success": {
+     "text": "Babak III: Pilihan. Perbaiki perahu, pasang suar, atau hentikan Candra. Dan putuskan siapa yang ikut bersamamu.",
+     "effects": {
+      "flags": [
+       "act3"
+      ],
+      "candra": "aktif",
+      "sinyalStage": 5,
+      "quest": {
+       "q_jalan_pulang": "active",
+       "q_nadia": "active"
+      },
+      "stats": {
+       "moral": -4
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_candra_aktif",
+  "type": "misteri",
+  "trigger": "story",
+  "once": true,
+  "priority": 70,
+  "vignette": "candra",
+  "title": "Fasilitas Candra Bangun",
+  "conditions": {
+   "candra": [
+    "aktif"
+   ],
+   "locations": [
+    "fasilitas_candra",
+    "kawah_abadi",
+    "tebing_angin",
+    "rawa_hitam"
+   ],
+   "notFlags": [
+    "lihat_aktif"
+   ]
+  },
+  "text": "Kubah Candra menyala. Bukan lampu darurat lagi, tapi cahaya putih kebiruan yang memancar dari setiap jendela. Speaker-speaker tua di pagar mengumumkan dengan suara perempuan yang tenang: \"Siklus resonansi dimulai. Seluruh personel harap menuju titik evakuasi.\" Tidak ada personel. Sudah empat puluh empat tahun tidak ada.",
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Dengarkan sampai selesai",
+    "success": {
+     "text": "Pengumuman itu berulang setiap jam. Air rawa berpendar lebih terang. Waktu berjalan.",
+     "effects": {
+      "flags": [
+       "lihat_aktif"
+      ],
+      "stats": {
+       "moral": -3
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_arsip_nadia",
+  "type": "naratif",
+  "trigger": "story",
+  "once": true,
+  "priority": 75,
+  "vignette": "dokumen",
+  "title": "N. Wijaya",
+  "conditions": {
+   "candra": [
+    "aktif"
+   ],
+   "locations": [
+    "fasilitas_candra"
+   ],
+   "flags": [
+    "masuk_candra"
+   ],
+   "notFlags": [
+    "arsip_ditemukan"
+   ]
+  },
+  "text": "Saat Candra bangun, laci-laci arsip yang terkunci terbuka sendiri dengan bunyi klik serempak. Di laci terdekat, sebuah map baru, plastiknya belum menguning. Labelnya: N. WIJAYA, ANALIS DATA, KONTRAK 2029.\n\nNama adikmu. Di sini. Di dalam Candra.",
+  "choices": [
+   {
+    "id": "ambil",
+    "text": "Ambil map itu",
+    "hint": "Baca dari tas saat kamu siap.",
+    "success": {
+     "text": "Tanganmu gemetar saat memasukkannya ke tas. Nadia tidak pernah bercerita tentang pekerjaan di luar Makassar. Atau kamu tidak pernah bertanya.",
+     "effects": {
+      "items": {
+       "arsip_nadia": 1
+      },
+      "flags": [
+       "arsip_ditemukan"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_baca_arsip",
+  "type": "naratif",
+  "trigger": "scheduled",
+  "once": true,
+  "vignette": "nadia",
+  "title": "Pesan Terakhir Nadia",
+  "lines": [
+   {
+    "speaker": "narasi",
+    "text": "Laporan analisis dua tahun lalu: pola resonansi Candra, prediksi siklus, peringatan bahwa inti baru akan membuat badai anomali meluas ke seluruh Karuna. Semua ditandatangani N. Wijaya. Semua ditolak dengan cap merah."
+   },
+   {
+    "speaker": "nadia",
+    "text": "Kalau ada yang membaca ini, berarti mereka tetap mengirim inti itu. Aku sudah mencoba menghentikannya. Mereka bilang aku terlalu emosional untuk seorang analis."
+   },
+   {
+    "speaker": "nadia",
+    "text": "Kode pemutus darurat Candra adalah SERUNI-0. Butuh frekuensi resonansi yang tepat dan kartu akses dari ruang kendali. Aku tidak pernah sempat memakainya."
+   },
+   {
+    "speaker": "nadia",
+    "text": "Kak Arun, kalau suatu hari kamu yang membaca ini: maaf aku tidak pernah cerita. Aku tahu kamu akan langsung datang ke sini. Dan aku tahu kamu akan memilih alatnya dulu, baru dirimu sendiri. Kali ini, pilih dirimu, ya."
+   },
+   {
+    "speaker": "narasi",
+    "text": "Di bawahnya, coretan pensil kecil: gambar dua orang di pelabuhan, satu melambai."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Lipat surat itu dan simpan di saku dada",
+    "success": {
+     "text": "SERUNI-0. Nadia tahu. Nadia selalu tahu.",
+     "effects": {
+      "knowledge": [
+       "kode_seruni"
+      ],
+      "truth": 1,
+      "flags": [
+       "arsip_dibaca"
+      ],
+      "stats": {
+       "moral": 6
+      },
+      "quest": {
+       "q_nadia": "done"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_sakit_sari",
+  "type": "krisis",
+  "trigger": "phase",
+  "once": false,
+  "cooldown": 8,
+  "weight": 6,
+  "emergency": true,
+  "vignette": "sari",
+  "title": "Sari Demam Tinggi",
+  "conditions": {
+   "companions": [
+    "sari"
+   ],
+   "atBase": true,
+   "day": [
+    10,
+    30
+   ]
+  },
+  "text": "Sari menggigil di sudut shelter meski udara tidak dingin. Dahinya panas seperti batu di siang hari. \"Air rawa,\" bisiknya. \"Aku terlalu lama di sana.\" Tanpa pertolongan, demam ini bisa membunuhnya.",
+  "choices": [
+   {
+    "id": "obat",
+    "text": "Berikan obat",
+    "hint": "Habis satu obat. Hampir pasti sembuh.",
+    "cost": {
+     "obat": 1
+    },
+    "decision": "Memberikan obat kepada Sari",
+    "success": {
+     "text": "Demamnya turun dalam semalam. Pagi harinya Sari sudah bisa mengomel tentang caramu menyusun kayu bakar.",
+     "effects": {
+      "allyHealth": {
+       "sari": 40
+      },
+      "relation": {
+       "sari": {
+        "trust": 10,
+        "bond": 8
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "ramuan",
+    "text": "Berikan ramuan herbal",
+    "hint": "Habis satu ramuan. Biasanya berhasil.",
+    "cost": {
+     "ramuan_herbal": 1
+    },
+    "check": {
+     "base": 0.75
+    },
+    "success": {
+     "text": "Ramuan buatannya sendiri menyelamatkannya. Ia tersenyum lemah. \"Murid yang baik.\"",
+     "effects": {
+      "allyHealth": {
+       "sari": 35
+      },
+      "relation": {
+       "sari": {
+        "bond": 10
+       }
+      }
+     }
+    },
+    "fail": {
+     "text": "Ramuan itu meredakan, tapi tidak menyembuhkan. Ia akan butuh waktu.",
+     "effects": {
+      "allyHealth": {
+       "sari": 5
+      }
+     }
+    }
+   },
+   {
+    "id": "jaga",
+    "text": "Kompres dan jaga dia semalaman",
+    "hint": "Tidak butuh persediaan. Melelahkan, dan belum tentu cukup.",
+    "check": {
+     "base": 0.45
+    },
+    "success": {
+     "text": "Kamu tidak tidur, mengganti kompres setiap jam. Menjelang subuh, demamnya pecah.",
+     "effects": {
+      "allyHealth": {
+       "sari": 20
+      },
+      "stats": {
+       "energi": -20
+      },
+      "relation": {
+       "sari": {
+        "bond": 14
+       }
+      }
+     }
+    },
+    "fail": {
+     "text": "Kamu menjaganya sepanjang malam, tapi demamnya bertahan. Kondisinya memburuk.",
+     "effects": {
+      "allyHealth": {
+       "sari": -30
+      },
+      "stats": {
+       "energi": -20
+      },
+      "relation": {
+       "sari": {
+        "bond": 8
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "biar",
+    "text": "Simpan obat untuk dirimu sendiri",
+    "hint": "Persediaanmu aman. Sari mungkin tidak.",
+    "decision": "Menyimpan obat saat Sari sakit",
+    "success": {
+     "text": "Kamu memberinya air dan kembali tidur. Napasnya berat sepanjang malam.",
+     "effects": {
+      "allyHealth": {
+       "sari": -40
+      },
+      "relation": {
+       "sari": {
+        "doubt": 15
+       }
+      },
+      "jejak": {
+       "pragmatis": 1
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_sakit_pakmat",
+  "type": "krisis",
+  "trigger": "phase",
+  "once": false,
+  "cooldown": 8,
+  "weight": 5,
+  "emergency": true,
+  "vignette": "pakmat",
+  "title": "Batuk Pak Mat",
+  "conditions": {
+   "companions": [
+    "pakmat"
+   ],
+   "atBase": true,
+   "day": [
+    12,
+    30
+   ]
+  },
+  "text": "Pak Mat batuk sampai badannya terlipat. Saat ia mengusap mulut, ada darah di telapak tangannya. \"Paru-paru tua,\" katanya, mencoba tertawa. \"Asap kawah empat puluh tahun.\" Ia butuh obat.",
+  "choices": [
+   {
+    "id": "obat",
+    "text": "Berikan obat",
+    "hint": "Habis satu obat.",
+    "cost": {
+     "obat": 1
+    },
+    "success": {
+     "text": "Batuknya mereda setelah dua hari. Ia mulai bernyanyi lagi saat membersihkan ikan.",
+     "effects": {
+      "allyHealth": {
+       "pakmat": 40
+      },
+      "relation": {
+       "pakmat": {
+        "trust": 10,
+        "bond": 8
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "ramuan",
+    "text": "Berikan ramuan herbal",
+    "hint": "Habis satu ramuan.",
+    "cost": {
+     "ramuan_herbal": 1
+    },
+    "check": {
+     "base": 0.7
+    },
+    "success": {
+     "text": "Ramuan itu melegakan dadanya.",
+     "effects": {
+      "allyHealth": {
+       "pakmat": 30
+      },
+      "relation": {
+       "pakmat": {
+        "bond": 8
+       }
+      }
+     }
+    },
+    "fail": {
+     "text": "Ramuan itu tidak cukup kuat.",
+     "effects": {
+      "allyHealth": {
+       "pakmat": -10
+      }
+     }
+    }
+   },
+   {
+    "id": "uap",
+    "text": "Rebus air dan biarkan ia menghirup uapnya",
+    "hint": "Habis satu air dan satu kayu. Belum tentu cukup.",
+    "cost": {
+     "_air": 1,
+     "kayu": 1
+    },
+    "check": {
+     "base": 0.5
+    },
+    "success": {
+     "text": "Uap hangat melonggarkan napasnya. Ia tidur nyenyak untuk pertama kalinya dalam seminggu.",
+     "effects": {
+      "allyHealth": {
+       "pakmat": 20
+      },
+      "relation": {
+       "pakmat": {
+        "bond": 10
+       }
+      }
+     }
+    },
+    "fail": {
+     "text": "Uap itu membantu sebentar, lalu batuknya kembali lebih parah.",
+     "effects": {
+      "allyHealth": {
+       "pakmat": -25
+      }
+     }
+    }
+   },
+   {
+    "id": "biar",
+    "text": "Tidak ada yang bisa kamu berikan",
+    "hint": "Ia akan melemah.",
+    "success": {
+     "text": "Ia mengangguk seolah mengerti. Malam itu batuknya terdengar sampai pantai.",
+     "effects": {
+      "allyHealth": {
+       "pakmat": -35
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_sakit_rendra",
+  "type": "krisis",
+  "trigger": "phase",
+  "once": true,
+  "weight": 6,
+  "emergency": true,
+  "vignette": "rendra",
+  "title": "Kaki yang Membusuk",
+  "conditions": {
+   "companions": [
+    "rendra"
+   ],
+   "atBase": true,
+   "day": [
+    13,
+    30
+   ]
+  },
+  "text": "Bau manis yang salah dari balik bebatan Rendra. Lukanya menghitam di tepinya. \"Jangan bilang yang lain,\" katanya, keringat dingin di dahinya. \"Kapten tidak boleh terlihat lemah.\" Tanpa pengobatan, infeksi ini akan merenggut kakinya, atau lebih.",
+  "choices": [
+   {
+    "id": "obat",
+    "text": "Berikan obat",
+    "hint": "Habis satu obat.",
+    "cost": {
+     "obat": 1
+    },
+    "success": {
+     "text": "Antibiotik bekerja. Dua hari kemudian ia berjalan tanpa tongkat. \"Kau menyelamatkan kakiku, Wijaya. Aku tidak lupa hal seperti itu.\"",
+     "effects": {
+      "allyHealth": {
+       "rendra": 40
+      },
+      "relation": {
+       "rendra": {
+        "trust": 14,
+        "bond": 10
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "bakar",
+    "text": "Bersihkan lukanya dengan pisau panas",
+    "hint": "Butuh pisau dan api menyala. Brutal, tapi sering berhasil.",
+    "requires": {
+     "items": {
+      "pisau": 1
+     },
+     "fireLit": true
+    },
+    "requireHint": "Butuh pisau dan api unggun yang menyala.",
+    "check": {
+     "base": 0.65
+    },
+    "success": {
+     "text": "Rendra menggigit kayu sampai patah. Daging busuk itu hilang, dan demamnya turun besok pagi.",
+     "effects": {
+      "allyHealth": {
+       "rendra": 30
+      },
+      "relation": {
+       "rendra": {
+        "trust": 10,
+        "bond": 12
+       }
+      },
+      "jejak": {
+       "pragmatis": 1
+      }
+     }
+    },
+    "fail": {
+     "text": "Lukanya terlalu dalam. Ia pingsan, dan bangun dengan demam lebih tinggi.",
+     "effects": {
+      "allyHealth": {
+       "rendra": -20
+      },
+      "relation": {
+       "rendra": {
+        "bond": 6
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "biar",
+    "text": "Hormati permintaannya, jangan lakukan apa pun",
+    "hint": "Ia akan melemah.",
+    "success": {
+     "text": "Ia berterima kasih atas diammu. Lukanya tidak.",
+     "effects": {
+      "allyHealth": {
+       "rendra": -35
+      },
+      "relation": {
+       "rendra": {
+        "trust": 4
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_hujan_shelter",
+  "type": "lingkungan",
+  "trigger": "phase",
+  "cooldown": 2,
+  "weight": 10,
+  "emergency": true,
+  "vignette": "hujan",
+  "title": "Atap yang Menyerah",
+  "conditions": {
+   "weather": [
+    "hujan_deras",
+    "badai"
+   ],
+   "atBase": true,
+   "structures": [
+    "shelter"
+   ]
+  },
+  "text": "Hujan deras mencari setiap celah di atap shelter. Satu sudut anyaman melorot, dan air mulai menetes ke tempat tidurmu, lalu mengalir ke tumpukan persediaan.",
+  "choices": [
+   {
+    "id": "perbaiki",
+    "text": "Naik dan perbaiki sekarang",
+    "hint": "Habis dua kayu dan satu serat. Basah, tapi atap selamat.",
+    "cost": {
+     "kayu": 2,
+     "serat": 1
+    },
+    "success": {
+     "text": "Kamu menambal atap di bawah guyuran hujan. Tanganmu kebas, tapi tetesan berhenti.",
+     "effects": {
+      "structure": {
+       "shelter": 10
+      },
+      "stats": {
+       "energi": -6,
+       "suhu": -5
+      }
+     }
+    }
+   },
+   {
+    "id": "terpal",
+    "text": "Bentangkan kain di bawah bocoran",
+    "hint": "Habis satu kain. Solusi cepat.",
+    "cost": {
+     "kain": 1
+    },
+    "success": {
+     "text": "Kain itu menampung air dan mengalirkannya keluar. Tidak indah, tapi berhasil.",
+     "effects": {
+      "structure": {
+       "shelter": 4
+      }
+     }
+    }
+   },
+   {
+    "id": "biar",
+    "text": "Biarkan, tunggu hujan reda",
+    "hint": "Shelter rusak dan kamu kedinginan.",
+    "success": {
+     "text": "Kamu meringkuk di sudut yang kering. Atap terus melorot sampai pagi.",
+     "effects": {
+      "structure": {
+       "shelter": -22
+      },
+      "stats": {
+       "suhu": -8,
+       "moral": -4
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_badai_simpanan",
+  "type": "krisis",
+  "trigger": "phase",
+  "cooldown": 3,
+  "weight": 9,
+  "emergency": true,
+  "vignette": "badai",
+  "title": "Persediaan di Bawah Langit",
+  "conditions": {
+   "weather": [
+    "badai",
+    "hujan_deras"
+   ],
+   "atBase": true,
+   "noStructures": [
+    "rak_penyimpanan"
+   ]
+  },
+  "text": "Angin menyibak terpal penutup persediaanmu. Kayu basah, kain terbang, makanan terendam. Kalau kamu tidak bergerak sekarang, separuh simpananmu akan hilang.",
+  "choices": [
+   {
+    "id": "semua",
+    "text": "Selamatkan semuanya ke dalam shelter",
+    "hint": "Melelahkan, tapi semua aman.",
+    "requires": {
+     "structures": [
+      "shelter"
+     ]
+    },
+    "requireHint": "Butuh shelter untuk menampung semuanya.",
+    "success": {
+     "text": "Kamu bolak-balik dua belas kali menembus hujan. Semua selamat. Kamu hampir tidak bisa berdiri.",
+     "effects": {
+      "stats": {
+       "energi": -14,
+       "suhu": -6
+      }
+     }
+    }
+   },
+   {
+    "id": "penting",
+    "text": "Selamatkan makanan dan alat saja",
+    "hint": "Sebagian bahan akan hilang.",
+    "success": {
+     "text": "Kamu memeluk makanan dan alat ke dadamu. Sebagian bahan lain terbawa angin.",
+     "effects": {
+      "loseStorage": 0.2,
+      "stats": {
+       "energi": -6
+      }
+     }
+    }
+   },
+   {
+    "id": "biar",
+    "text": "Lindungi dirimu sendiri",
+    "hint": "Kehilangan banyak persediaan.",
+    "success": {
+     "text": "Kamu berlindung dan menyaksikan persediaanmu tercerai-berai. Besok kamu harus mengumpulkannya lagi.",
+     "effects": {
+      "loseStorage": 0.4,
+      "stats": {
+       "moral": -5
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_api_padam",
+  "type": "lingkungan",
+  "trigger": "phase",
+  "cooldown": 2,
+  "weight": 8,
+  "vignette": "api",
+  "title": "Bara yang Menipis",
+  "conditions": {
+   "weather": [
+    "hujan_ringan",
+    "hujan_deras",
+    "badai"
+   ],
+   "atBase": true,
+   "fireLit": true
+  },
+  "text": "Hujan mendesis di bara api unggun. Asap putih naik, nyala api mengecil menjadi lidah biru yang ragu.",
+  "choices": [
+   {
+    "id": "kain",
+    "text": "Lindungi dengan kain",
+    "hint": "Habis satu kain.",
+    "cost": {
+     "kain": 1
+    },
+    "success": {
+     "text": "Kain basah di atas tiang menjadi atap kecil. Api bertahan.",
+     "effects": {
+      "fire": 1
+     }
+    }
+   },
+   {
+    "id": "kayu",
+    "text": "Tambahkan kayu kering",
+    "hint": "Habis dua kayu.",
+    "cost": {
+     "kayu": 2
+    },
+    "success": {
+     "text": "Kayu kering yang kamu simpan menyala dan menghidupkan api kembali.",
+     "effects": {
+      "fire": 2
+     }
+    }
+   },
+   {
+    "id": "biar",
+    "text": "Biarkan padam",
+    "hint": "Kamu harus menyalakannya ulang nanti.",
+    "success": {
+     "text": "Api padam dengan desah panjang. Malam ini akan dingin.",
+     "effects": {
+      "fire": -99
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_ikan_teluk",
+  "type": "resource",
+  "trigger": "travel",
+  "cooldown": 4,
+  "weight": 12,
+  "vignette": "teluk",
+  "title": "Teluk Berkilau",
+  "conditions": {
+   "locations": [
+    "teluk_bulan"
+   ],
+   "weather": [
+    "berawan",
+    "hujan_ringan",
+    "cerah"
+   ]
+  },
+  "text": "Permukaan Teluk Bulan mendidih oleh ikan. Kawanan ikan teri masuk ke teluk, dan di belakangnya ikan-ikan besar berburu. Burung-burung menukik dari segala arah.",
+  "choices": [
+   {
+    "id": "tangkap",
+    "text": "Tangkap sebanyak mungkin sekarang",
+    "hint": "Butuh kail, jaring, atau tombak. Melelahkan.",
+    "requires": {
+     "any": [
+      {
+       "items": {
+        "kail": 1
+       }
+      },
+      {
+       "items": {
+        "jaring": 1
+       }
+      },
+      {
+       "items": {
+        "tombak": 1
+       }
+      }
+     ]
+    },
+    "requireHint": "Kamu tidak punya alat untuk menangkap ikan.",
+    "success": {
+     "text": "Hampir setiap lemparan membawa ikan. Tasmu basah dan berat.",
+     "effects": {
+      "items": {
+       "ikan": 4
+      },
+      "stats": {
+       "energi": -8,
+       "moral": 4
+      }
+     }
+    }
+   },
+   {
+    "id": "nanti",
+    "text": "Catat, kembali nanti",
+    "hint": "Ikan di teluk akan melimpah beberapa hari.",
+    "success": {
+     "text": "Kawanan ini akan bertahan beberapa hari. Teluk Bulan sedang bermurah hati.",
+     "effects": {
+      "pool": [
+       {
+        "loc": "teluk_bulan",
+        "item": "ikan",
+        "amount": 6
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_kayu_apung",
+  "type": "resource",
+  "trigger": "travel",
+  "cooldown": 3,
+  "weight": 10,
+  "vignette": "pantai",
+  "title": "Hadiah Ombak",
+  "conditions": {
+   "locations": [
+    "pantai_karam"
+   ],
+   "weather": [
+    "badai",
+    "gelombang_ekstrem",
+    "hujan_deras",
+    "berawan"
+   ]
+  },
+  "text": "Ombak semalam memuntahkan isi perut Nusantara-7 ke pantai: papan, tali tambang, potongan terpal, dan sebuah kotak plastik yang tersegel.",
+  "choices": [
+   {
+    "id": "pungut",
+    "text": "Pungut semuanya",
+    "hint": "Tas akan berat.",
+    "success": {
+     "text": "Kamu menyeret semuanya ke atas garis pasang.",
+     "effects": {
+      "items": {
+       "kayu": 2,
+       "tali": 1,
+       "plastik": 1,
+       "kain": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "kotak",
+    "text": "Buka kotak plastiknya dulu",
+    "hint": "Bisa berisi apa saja.",
+    "check": {
+     "base": 0.6
+    },
+    "success": {
+     "text": "Di dalamnya: obat dan dua bungkus ransum, kering sempurna.",
+     "effects": {
+      "items": {
+       "obat": 1,
+       "ransum": 1
+      }
+     }
+    },
+    "fail": {
+     "text": "Isinya hanya dokumen survei yang sudah hancur jadi bubur kertas.",
+     "effects": {
+      "items": {
+       "kain": 1
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_kepiting",
+  "type": "resource",
+  "trigger": "action",
+  "cooldown": 3,
+  "weight": 8,
+  "vignette": "pantai",
+  "title": "Kepiting Kelapa",
+  "conditions": {
+   "locations": [
+    "pantai_karam",
+    "teluk_bulan"
+   ],
+   "phases": [
+    "sore",
+    "malam"
+   ]
+  },
+  "text": "Seekor kepiting kelapa sebesar piring merangkak dari balik batu, capitnya terangkat. Daging yang banyak, capit yang bisa mematahkan jari.",
+  "choices": [
+   {
+    "id": "tangkap",
+    "text": "Tangkap dengan kain",
+    "hint": "Hati-hati dengan capitnya.",
+    "check": {
+     "base": 0.65,
+     "items": {
+      "pisau": 0.15
+     }
+    },
+    "success": {
+     "text": "Kamu menjatuhkan kain ke atasnya dan menekannya. Makan malam.",
+     "effects": {
+      "items": {
+       "daging_mentah": 2
+      }
+     }
+    },
+    "fail": {
+     "text": "Capitnya menjepit jarimu sebelum ia kabur ke celah batu.",
+     "effects": {
+      "damage": {
+       "amount": 5,
+       "cause": "luka"
+      },
+      "addCondition": [
+       "luka"
+      ]
+     }
+    }
+   },
+   {
+    "id": "biar",
+    "text": "Biarkan ia pergi",
+    "success": {
+     "text": "Kepiting itu menghilang ke balik batu, sama sekali tidak berterima kasih."
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_air_tercemar",
+  "type": "lingkungan",
+  "trigger": "phase",
+  "cooldown": 5,
+  "weight": 6,
+  "vignette": "anomali",
+  "title": "Air yang Berkilau",
+  "conditions": {
+   "structures": [
+    "penampung_hujan"
+   ],
+   "atBase": true,
+   "any": [
+    {
+     "weather": [
+      "kabut_anomali"
+     ]
+    },
+    {
+     "candra": [
+      "aktif"
+     ]
+    },
+    {
+     "day": [
+      9,
+      30
+     ]
+    }
+   ]
+  },
+  "text": "Air di penampung hujan berkilau aneh, lapisan tipis seperti minyak berpelangi mengapung di atasnya. Baunya samar seperti logam. Kabut semalam meninggalkan sesuatu.",
+  "choices": [
+   {
+    "id": "buang",
+    "text": "Buang semua air hujan yang tersimpan",
+    "hint": "Kehilangan air hujan, tapi aman.",
+    "success": {
+     "text": "Kamu menuang air itu ke pasir dan membersihkan terpal. Aman, tapi haus.",
+     "effects": {
+      "items": {
+       "air_hujan": -3
+      },
+      "storage": {
+       "air_hujan": -3
+      }
+     }
+    }
+   },
+   {
+    "id": "rebus",
+    "text": "Rebus sebelum diminum",
+    "hint": "Butuh api menyala dan satu kayu. Air hujan menjadi air matang.",
+    "requires": {
+     "fireLit": true
+    },
+    "requireHint": "Api unggun harus menyala.",
+    "cost": {
+     "kayu": 1
+    },
+    "success": {
+     "text": "Lapisan minyak menguap bersama uap. Airnya kembali jernih.",
+     "effects": {
+      "items": {
+       "air_hujan": -2,
+       "air_matang": 2
+      }
+     }
+    }
+   },
+   {
+    "id": "periksa",
+    "text": "Minta Sari memeriksanya",
+    "hint": "Sari tahu air.",
+    "requires": {
+     "companions": [
+      "sari"
+     ]
+    },
+    "requireHint": "Sari tidak ada di basis.",
+    "success": {
+     "text": "Sari mencium dan mencicipi setetes. \"Endapan logam dari kabut. Saring dengan kain dan arang, lalu aman.\" Ia benar.",
+     "effects": {
+      "relation": {
+       "sari": {
+        "bond": 4
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "minum",
+    "text": "Abaikan saja",
+    "hint": "Mungkin tidak apa-apa.",
+    "check": {
+     "base": 0.6
+    },
+    "success": {
+     "text": "Kamu meminumnya dan tidak terjadi apa-apa. Kali ini."
+    },
+    "fail": {
+     "text": "Perutmu melilit sepanjang malam. Air itu tidak sebaik kelihatannya.",
+     "effects": {
+      "addCondition": [
+       "keracunan"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_suara_malam",
+  "type": "misteri",
+  "trigger": "night",
+  "cooldown": 3,
+  "weight": 10,
+  "emergency": true,
+  "vignette": "malam",
+  "title": "Suara di Gelap",
+  "conditions": {
+   "atBase": true
+  },
+  "text": "Ranting patah di luar basis. Lalu lagi, lebih dekat. Sesuatu berjalan mengitari api, berhenti, lalu bergerak lagi. Napas. Atau angin.",
+  "choices": [
+   {
+    "id": "obor",
+    "text": "Periksa dengan obor",
+    "hint": "Butuh obor. Kamu akan tahu apa itu.",
+    "requires": {
+     "items": {
+      "obor": 1
+     }
+    },
+    "requireHint": "Kamu tidak punya obor.",
+    "check": {
+     "base": 0.8
+    },
+    "success": {
+     "text": "Cahaya obor menangkap mata kecil: musang yang mencuri sisa ikan. Ia lari. Di tanah, jejak kaki manusia yang tidak kamu kenal, mengarah ke utara.",
+     "effects": {
+      "flags": [
+       "jejak_utara"
+      ],
+      "stats": {
+       "moral": 2
+      }
+     }
+    },
+    "fail": {
+     "text": "Bayangan besar melompat dari balik semak dan menghilang. Kamu terjatuh di akar dan tanganmu tergores.",
+     "effects": {
+      "damage": {
+       "amount": 5,
+       "cause": "luka"
+      }
+     }
+    }
+   },
+   {
+    "id": "diam",
+    "text": "Tetap di dalam dan diam",
+    "hint": "Aman bagimu. Mungkin tidak bagi persediaanmu.",
+    "success": {
+     "text": "Kamu menahan napas sampai suara itu menjauh. Pagi harinya, satu bungkus makanan di luar shelter hilang.",
+     "effects": {
+      "storage": {
+       "_makanan": -1
+      }
+     }
+    }
+   },
+   {
+    "id": "panggil",
+    "text": "Berseru: siapa di sana?",
+    "hint": "Sesuatu mungkin menjawab.",
+    "success": {
+     "text": "Hening. Lalu dari gelap, suaramu sendiri menjawab: siapa di sana? Persis sama, sampai ke getarannya. Kamu tidak tidur lagi malam itu.",
+     "effects": {
+      "stats": {
+       "moral": -6,
+       "energi": -6
+      },
+      "flags": [
+       "gema_suara"
+      ],
+      "relation": {
+       "sinyal": {
+        "doubt": 6
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_predator_basis",
+  "type": "predator",
+  "trigger": "night",
+  "cooldown": 4,
+  "weight": 8,
+  "emergency": true,
+  "vignette": "predator",
+  "title": "Mata di Luar Cahaya",
+  "conditions": {
+   "atBase": true,
+   "day": [
+    3,
+    30
+   ]
+  },
+  "text": "Geraman rendah dari balik pepohonan. Sepasang mata memantulkan cahaya api, lalu dua pasang lagi. Bau persediaan makananmu memanggil sesuatu yang lapar ke basis.",
+  "choices": [
+   {
+    "id": "api",
+    "text": "Besarkan api",
+    "hint": "Butuh api menyala dan satu kayu. Hampir pasti berhasil.",
+    "requires": {
+     "fireLit": true
+    },
+    "requireHint": "Api unggun tidak menyala.",
+    "cost": {
+     "kayu": 1
+    },
+    "success": {
+     "text": "Api menjilat tinggi. Mata-mata itu mundur ke gelap dan tidak kembali.",
+     "effects": {
+      "fire": 1
+     }
+    }
+   },
+   {
+    "id": "tombak",
+    "text": "Berdiri dengan tombak terhunus",
+    "hint": "Butuh tombak.",
+    "requires": {
+     "items": {
+      "tombak": 1
+     }
+    },
+    "requireHint": "Kamu tidak punya tombak.",
+    "check": {
+     "base": 0.6,
+     "companions": {
+      "rendra": 0.2
+     }
+    },
+    "success": {
+     "text": "Kamu berdiri tegak, tombak di depan. Sesuatu menilai, menimbang, lalu memilih mangsa yang lebih mudah.",
+     "effects": {
+      "stats": {
+       "moral": 4
+      }
+     }
+    },
+    "fail": {
+     "text": "Babi hutan menerjang dari samping. Tombakmu menggores bahunya, taringnya menggores pahamu.",
+     "effects": {
+      "damage": {
+       "amount": 12,
+       "cause": "predator"
+      },
+      "addCondition": [
+       "luka"
+      ]
+     }
+    }
+   },
+   {
+    "id": "bangun",
+    "text": "Bangunkan yang lain dan buat keributan",
+    "hint": "Butuh sekutu di basis.",
+    "requires": {
+     "any": [
+      {
+       "companions": [
+        "sari"
+       ]
+      },
+      {
+       "companions": [
+        "pakmat"
+       ]
+      },
+      {
+       "companions": [
+        "rendra"
+       ]
+      }
+     ]
+    },
+    "requireHint": "Tidak ada orang lain di basis.",
+    "check": {
+     "base": 0.8
+    },
+    "success": {
+     "text": "Kalian berteriak dan memukul panci bersama-sama. Mata-mata itu kabur. Lalu kalian tertawa, gugup dan lega.",
+     "effects": {
+      "stats": {
+       "moral": 3
+      },
+      "relation": {
+       "sari": {
+        "bond": 2
+       },
+       "pakmat": {
+        "bond": 2
+       },
+       "rendra": {
+        "bond": 2
+       }
+      }
+     }
+    },
+    "fail": {
+     "text": "Keributan itu mengusir mereka, tapi tidak sebelum sesuatu menyeret sekarung makanan.",
+     "effects": {
+      "storage": {
+       "_makanan": -2
+      }
+     }
+    }
+   },
+   {
+    "id": "umpan",
+    "text": "Lempar makanan jauh dari basis",
+    "hint": "Kehilangan dua makanan.",
+    "success": {
+     "text": "Kamu melempar makanan ke arah hutan. Suara rebutan, lalu sunyi.",
+     "effects": {
+      "items": {
+       "_makanan": -2
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_jebakan_dirusak",
+  "type": "resource",
+  "trigger": "action",
+  "cooldown": 4,
+  "weight": 6,
+  "vignette": "hutan",
+  "title": "Jerat yang Dicabik",
+  "conditions": {
+   "flagAtLeast": {
+    "jebakan_aktif": 1
+   },
+   "locations": [
+    "hutan_seruni",
+    "rawa_hitam",
+    "pantai_karam"
+   ]
+  },
+  "text": "Kamu menemukan jebakanmu tercabik. Tali putus, patok tercabut, dan di sekelilingnya jejak babi hutan besar. Hewan yang tertangkap sudah dibawa pergi.",
+  "choices": [
+   {
+    "id": "lacak",
+    "text": "Ikuti jejaknya",
+    "hint": "Butuh tombak. Mungkin hasil besar.",
+    "requires": {
+     "items": {
+      "tombak": 1
+     }
+    },
+    "requireHint": "Mengejar babi hutan tanpa tombak adalah bunuh diri.",
+    "check": {
+     "base": 0.5,
+     "companions": {
+      "rendra": 0.2
+     }
+    },
+    "success": {
+     "text": "Kamu menemukannya di kubangan, kekenyangan dan lengah. Tombakmu menyelesaikannya.",
+     "effects": {
+      "items": {
+       "daging_mentah": 3
+      },
+      "stats": {
+       "energi": -12
+      }
+     }
+    },
+    "fail": {
+     "text": "Jejaknya hilang di rawa. Kamu pulang dengan tangan kosong dan kaki penuh lumpur.",
+     "effects": {
+      "stats": {
+       "energi": -10,
+       "kebersihan": -8
+      }
+     }
+    }
+   },
+   {
+    "id": "relakan",
+    "text": "Relakan saja",
+    "success": {
+     "text": "Hutan mengambil bagiannya. Kamu akan memasang yang baru."
+    }
+   }
+  ]
+ },
+ {
+  "id": "h_longsor",
+  "type": "lingkungan",
+  "trigger": "travel",
+  "cooldown": 3,
+  "weight": 10,
+  "vignette": "badai",
+  "title": "Tanah Bergerak",
+  "conditions": {
+   "locations": [
+    "hutan_seruni",
+    "tebing_angin",
+    "gua_kupu"
+   ],
+   "weather": [
+    "hujan_deras",
+    "badai"
+   ]
+  },
+  "text": "Lereng di atasmu mengeluarkan bunyi seperti robekan kain. Lumpur, batu, dan pohon kecil meluncur turun ke jalurmu.",
+  "choices": [
+   {
+    "id": "lompat",
+    "text": "Lari ke samping secepatnya",
+    "hint": "Gagal berarti tertimbun sebagian.",
+    "check": {
+     "base": 0.65,
+     "lowEnergy": -0.2
+    },
+    "success": {
+     "text": "Kamu melompat ke balik batu besar saat longsoran lewat sejengkal darimu.",
+     "effects": {
+      "stats": {
+       "energi": -8
+      }
+     }
+    },
+    "fail": {
+     "text": "Lumpur menyeretmu beberapa meter. Kamu merangkak keluar dengan lengan berdarah dan tas yang lebih ringan.",
+     "effects": {
+      "damage": {
+       "amount": 12,
+       "cause": "badai"
+      },
+      "addCondition": [
+       "luka"
+      ],
+      "items": {
+       "kayu": -2,
+       "batu": -2
+      }
+     }
+    }
+   },
+   {
+    "id": "lindung",
+    "text": "Berlindung di balik pohon besar",
+    "hint": "Lebih aman, tapi kamu akan tertahan.",
+    "check": {
+     "base": 0.85
+    },
+    "success": {
+     "text": "Pohon itu menahan longsoran. Kamu menunggu sampai tanah diam.",
+     "effects": {
+      "stats": {
+       "energi": -4,
+       "suhu": -4
+      }
+     }
+    },
+    "fail": {
+     "text": "Batu kecil menghantam bahumu.",
+     "effects": {
+      "damage": {
+       "amount": 7,
+       "cause": "badai"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "h_pasang",
+  "type": "lingkungan",
+  "trigger": "action",
+  "cooldown": 3,
+  "weight": 9,
+  "vignette": "pantai",
+  "title": "Pasang Naik",
+  "conditions": {
+   "locations": [
+    "pantai_karam",
+    "selat_karam",
+    "teluk_bulan"
+   ],
+   "weather": [
+    "gelombang_ekstrem",
+    "badai"
+   ]
+  },
+  "text": "Air naik lebih cepat dari yang seharusnya. Dalam hitungan detik ombak sudah setinggi lutut dan menarik pasir di bawah kakimu ke laut.",
+  "choices": [
+   {
+    "id": "lari",
+    "text": "Lari ke tanah tinggi, tinggalkan apa pun yang di tangan",
+    "hint": "Aman, tapi kehilangan sedikit barang.",
+    "success": {
+     "text": "Kamu berlari tanpa menoleh. Saat air surut, beberapa bahan yang kamu pegang hilang.",
+     "effects": {
+      "items": {
+       "kayu": -2,
+       "plastik": -1
+      }
+     }
+    }
+   },
+   {
+    "id": "tahan",
+    "text": "Selamatkan barang, lawan arusnya",
+    "hint": "Berbahaya. Arus bisa menyeretmu.",
+    "check": {
+     "base": 0.55,
+     "lowEnergy": -0.2
+    },
+    "success": {
+     "text": "Kamu menancapkan kaki dan bertahan. Semua barang selamat, kamu basah kuyup.",
+     "effects": {
+      "stats": {
+       "suhu": -8,
+       "energi": -8
+      }
+     }
+    },
+    "fail": {
+     "text": "Arus menyeretmu ke karang. Kamu meraih batu dan menarik diri keluar, terbatuk air asin.",
+     "effects": {
+      "damage": {
+       "amount": 14,
+       "cause": "tenggelam"
+      },
+      "stats": {
+       "suhu": -10
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "h_gas",
+  "type": "lingkungan",
+  "trigger": "action",
+  "cooldown": 1,
+  "weight": 22,
+  "vignette": "kawah",
+  "title": "Udara Manis",
+  "conditions": {
+   "locations": [
+    "kawah_abadi"
+   ]
+  },
+  "text": "Angin berbalik. Asap kuning dari retakan menyelimutimu, dan udara mendadak terasa manis di lidah. Kepalamu berdenyut. Gas vulkanik.",
+  "choices": [
+   {
+    "id": "masker",
+    "text": "Kenakan masker basah",
+    "hint": "Butuh masker kain.",
+    "requires": {
+     "items": {
+      "masker": 1
+     }
+    },
+    "requireHint": "Kamu tidak punya masker.",
+    "success": {
+     "text": "Kain basah menyaring sebagian besar gas. Kamu bisa bertahan dan terus bekerja.",
+     "effects": {
+      "stats": {
+       "energi": -3
+      }
+     }
+    }
+   },
+   {
+    "id": "mundur",
+    "text": "Tahan napas dan mundur",
+    "hint": "Pusing, tapi selamat.",
+    "check": {
+     "base": 0.75
+    },
+    "success": {
+     "text": "Kamu berlari menjauh dengan mata berair sampai udara kembali biasa.",
+     "effects": {
+      "damage": {
+       "amount": 4,
+       "cause": "gas"
+      }
+     }
+    },
+    "fail": {
+     "text": "Kamu tersandung di tengah asap dan menghirupnya terlalu banyak.",
+     "effects": {
+      "damage": {
+       "amount": 12,
+       "cause": "gas"
+      }
+     }
+    }
+   },
+   {
+    "id": "terus",
+    "text": "Terus bekerja secepatnya",
+    "hint": "Dapat belerang, tapi paru-parumu membayar.",
+    "success": {
+     "text": "Kamu memunguti kristal belerang dengan mata terpejam. Dadamu terbakar berjam-jam setelahnya.",
+     "effects": {
+      "damage": {
+       "amount": 10,
+       "cause": "gas"
+      },
+      "items": {
+       "belerang": 2
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "h_panas",
+  "type": "lingkungan",
+  "trigger": "action",
+  "cooldown": 2,
+  "weight": 14,
+  "vignette": "kawah",
+  "title": "Panas yang Menekan",
+  "conditions": {
+   "locations": [
+    "kawah_abadi",
+    "tebing_angin",
+    "pantai_karam"
+   ],
+   "weather": [
+    "cerah"
+   ],
+   "phases": [
+    "siang"
+   ]
+  },
+  "text": "Matahari siang memantul dari batu dan pasir. Kepalamu berdenyut, mulutmu kering seperti kertas, dan pandanganmu mulai berkunang.",
+  "choices": [
+   {
+    "id": "minum",
+    "text": "Berteduh dan minum",
+    "hint": "Habis satu air. Aman.",
+    "cost": {
+     "_air": 1
+    },
+    "success": {
+     "text": "Kamu duduk di bayangan batu dan minum pelan-pelan sampai dunia berhenti berputar.",
+     "effects": {
+      "stats": {
+       "hidrasi": 20,
+       "suhu": -12
+      }
+     }
+    }
+   },
+   {
+    "id": "teduh",
+    "text": "Berteduh tanpa minum",
+    "hint": "Membuang waktu, sedikit membantu.",
+    "success": {
+     "text": "Kamu menunggu di bayangan. Panasnya mereda sedikit.",
+     "effects": {
+      "stats": {
+       "suhu": -8,
+       "energi": -4
+      }
+     }
+    }
+   },
+   {
+    "id": "paksa",
+    "text": "Paksakan diri",
+    "hint": "Berisiko heatstroke.",
+    "check": {
+     "base": 0.55
+    },
+    "success": {
+     "text": "Kamu bertahan, entah bagaimana.",
+     "effects": {
+      "stats": {
+       "hidrasi": -8
+      }
+     }
+    },
+    "fail": {
+     "text": "Kamu jatuh berlutut dan muntah. Tubuhmu terlalu panas.",
+     "effects": {
+      "damage": {
+       "amount": 9,
+       "cause": "heatstroke"
+      },
+      "stats": {
+       "hidrasi": -10,
+       "suhu": 8
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "m_kabut_lampu",
+  "type": "misteri",
+  "trigger": "travel",
+  "cooldown": 3,
+  "weight": 12,
+  "vignette": "anomali",
+  "title": "Lampu di Dalam Kabut",
+  "conditions": {
+   "weather": [
+    "kabut_anomali"
+   ]
+  },
+  "text": "Di dalam kabut ungu, titik-titik cahaya melayang setinggi bahu, berjajar seperti lampu jalan. Mereka bergerak saat kamu bergerak, berhenti saat kamu berhenti, menunjuk ke suatu arah.",
+  "choices": [
+   {
+    "id": "ikuti",
+    "text": "Ikuti cahayanya",
+    "hint": "Bisa berbahaya tanpa arah yang jelas.",
+    "check": {
+     "base": 0.5,
+     "items": {
+      "kompas": 0.3
+     }
+    },
+    "success": {
+     "text": "Cahaya itu membawamu ke peti logam tua yang setengah terkubur, berlogo bulan sabit. Isinya masih bisa dipakai.",
+     "effects": {
+      "items": {
+       "komponen": 1,
+       "obat": 1
+      },
+      "stats": {
+       "energi": -6
+      }
+     }
+    },
+    "fail": {
+     "text": "Cahaya-cahaya itu padam bersamaan. Kamu berputar-putar di kabut selama berjam-jam sebelum menemukan jalan kembali.",
+     "effects": {
+      "stats": {
+       "energi": -18,
+       "moral": -6
+      }
+     }
+    }
+   },
+   {
+    "id": "catat",
+    "text": "Catat arahnya dengan kompas",
+    "hint": "Butuh kompas.",
+    "requires": {
+     "items": {
+      "kompas": 1
+     }
+    },
+    "requireHint": "Kamu tidak punya kompas.",
+    "success": {
+     "text": "Jarum kompas menunjuk lurus ke arah cahaya, bukan ke utara. Arah yang sama dengan lampu yang berkedip di timur laut setiap malam.",
+     "effects": {
+      "discover": [
+       "fasilitas_candra"
+      ],
+      "truth": 1,
+      "flags": [
+       "lampu_dicatat"
+      ]
+     }
+    }
+   },
+   {
+    "id": "abaikan",
+    "text": "Pejamkan mata dan tunggu kabut lewat",
+    "hint": "Aman.",
+    "success": {
+     "text": "Saat kamu membuka mata, cahaya-cahaya itu sudah hilang. Kabut masih di sana.",
+     "effects": {
+      "stats": {
+       "moral": -2
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_kenangan_nadia",
+  "type": "relasi",
+  "trigger": "night",
+  "cooldown": 4,
+  "weight": 8,
+  "vignette": "nadia",
+  "title": "Kenangan",
+  "conditions": {
+   "stats": {
+    "moral": [
+     0,
+     45
+    ]
+   }
+  },
+  "text": "Malam panjang dan pikiranmu berjalan ke tempat-tempat yang biasanya kamu hindari. Rumah di Makassar. Bau kopi Nadia yang selalu terlalu manis. Dan malam di stasiun relai Pare-Pare, dua tahun lalu, saat api menjalar di ruang server.",
+  "choices": [
+   {
+    "id": "nadia",
+    "text": "Ingat tawa Nadia",
+    "hint": "Menguatkan.",
+    "success": {
+     "text": "Nadia tertawa sampai tersedak waktu kamu jatuh dari motor di depan rumah. Kamu tersenyum di gelap. Kamu harus pulang. Siapa lagi yang akan ditertawakannya?",
+     "effects": {
+      "stats": {
+       "moral": 10
+      }
+     }
+    }
+   },
+   {
+    "id": "dimas",
+    "text": "Ingat malam di Pare-Pare",
+    "hint": "Menyakitkan. Tapi kadang perlu.",
+    "success": {
+     "text": "Kamu menyelamatkan server lebih dulu. Itu prosedur, kata semua orang. Dimas masih di ruang belakang saat atap runtuh. Kamu tidak pernah mengucapkan namanya keras-keras sejak itu. Malam ini kamu mengucapkannya. Dimas.",
+     "effects": {
+      "stats": {
+       "moral": 2
+      },
+      "flags": [
+       "trauma_diingat"
+      ],
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "rel_sari_cerita",
+  "type": "relasi",
+  "trigger": "night",
+  "once": true,
+  "weight": 20,
+  "vignette": "sari",
+  "title": "Cerita Sari",
+  "conditions": {
+   "atBase": true,
+   "companions": [
+    "sari"
+   ],
+   "fireLit": true,
+   "relation": {
+    "sari": {
+     "trust": [
+      25,
+      100
+     ]
+    }
+   }
+  },
+  "text": "Sari memeluk lututnya di dekat api. \"Ayahku nelayan di Selayar,\" katanya tiba-tiba. \"Ia bilang laut tidak pernah jahat, hanya jujur. Kalau kamu menghormatinya, ia memberi. Kalau tidak, ia mengambil. Aku jadi biolog karena ingin tahu kenapa laut di dekat rumah berhenti memberi.\"",
+  "choices": [
+   {
+    "id": "cerita",
+    "text": "Ceritakan tentang Dimas dan malam di Pare-Pare",
+    "hint": "Membuka luka lama. Membangun kedekatan.",
+    "success": {
+     "text": "Kamu bercerita. Tentang api, server, dan pintu yang tidak sempat kamu buka. Sari tidak berkata apa-apa. Ia hanya menggenggam tanganmu sampai api tinggal bara.",
+     "effects": {
+      "relation": {
+       "sari": {
+        "bond": 16,
+        "trust": 6
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      },
+      "flags": [
+       "arun_bercerita"
+      ],
+      "stats": {
+       "moral": 6
+      }
+     }
+    }
+   },
+   {
+    "id": "dengar",
+    "text": "Dengarkan dan tanya tentang ayahnya",
+    "hint": "Ia ingin didengar.",
+    "success": {
+     "text": "Ia bercerita sampai larut. Untuk pertama kalinya, wajahnya tidak tegang.",
+     "effects": {
+      "relation": {
+       "sari": {
+        "bond": 10
+       }
+      },
+      "stats": {
+       "moral": 4
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "rel_rendra_jatah",
+  "type": "moral",
+  "trigger": "phase",
+  "once": true,
+  "weight": 20,
+  "vignette": "rendra",
+  "title": "Aturan Kapten",
+  "conditions": {
+   "atBase": true,
+   "companions": [
+    "rendra"
+   ],
+   "day": [
+    12,
+    30
+   ],
+   "any": [
+    {
+     "companions": [
+      "sari"
+     ]
+    },
+    {
+     "companions": [
+      "pakmat"
+     ]
+    }
+   ]
+  },
+  "text": "Rendra mengumpulkan semua orang di dekat api. \"Mulai hari ini kita atur jatah. Setengah porsi untuk semua, persediaan dicatat, aku yang memegang kuncinya. Kita tidak tahu berapa lama lagi di sini.\" Semua mata beralih kepadamu.",
+  "choices": [
+   {
+    "id": "setuju",
+    "text": "Setuju. Disiplin akan menyelamatkan kita",
+    "hint": "Persediaan awet, sekutu sedikit melemah. Rendra senang, yang lain tidak.",
+    "decision": "Menyetujui jatah hemat Rendra",
+    "success": {
+     "text": "Rendra mengangguk puas. Sari menatapmu dengan mata yang sulit dibaca.",
+     "effects": {
+      "ration": "hemat",
+      "relation": {
+       "rendra": {
+        "trust": 12,
+        "bond": 6
+       },
+       "sari": {
+        "doubt": 8
+       },
+       "pakmat": {
+        "doubt": 6
+       }
+      },
+      "jejak": {
+       "pragmatis": 2
+      }
+     }
+    }
+   },
+   {
+    "id": "tolak",
+    "text": "Tolak. Kita berbagi sama rata dan saling percaya",
+    "hint": "Sekutu kuat, persediaan cepat habis.",
+    "success": {
+     "text": "\"Kepercayaan tidak mengisi perut,\" kata Rendra, tapi ia mundur. Sari tersenyum tipis.",
+     "effects": {
+      "ration": "penuh",
+      "relation": {
+       "rendra": {
+        "doubt": 10
+       },
+       "sari": {
+        "trust": 8
+       },
+       "pakmat": {
+        "trust": 6
+       }
+      },
+      "jejak": {
+       "manusiawi": 2
+      }
+     }
+    }
+   },
+   {
+    "id": "tengah",
+    "text": "Usulkan kompromi: jatah penuh, tapi semua dicatat",
+    "hint": "Butuh moral yang cukup untuk meyakinkan semua orang.",
+    "check": {
+     "base": 0.55,
+     "lowMoral": -0.25
+    },
+    "success": {
+     "text": "Kamu bicara pelan dan jelas. Satu per satu mereka mengangguk. Rendra mencatat, semua makan.",
+     "effects": {
+      "ration": "penuh",
+      "relation": {
+       "rendra": {
+        "trust": 6
+       },
+       "sari": {
+        "trust": 6
+       },
+       "pakmat": {
+        "trust": 6
+       }
+      },
+      "jejak": {
+       "pemberontak": 1
+      }
+     }
+    },
+    "fail": {
+     "text": "Tidak ada yang puas. Rendra menganggapmu lemah, Sari menganggapmu ragu-ragu.",
+     "effects": {
+      "relation": {
+       "rendra": {
+        "doubt": 6
+       },
+       "sari": {
+        "doubt": 6
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "rel_konflik_kargo",
+  "type": "relasi",
+  "trigger": "phase",
+  "once": true,
+  "weight": 25,
+  "emergency": true,
+  "vignette": "rendra",
+  "title": "Dua Suara",
+  "conditions": {
+   "atBase": true,
+   "companions": [
+    "sari",
+    "rendra"
+   ],
+   "any": [
+    {
+     "flags": [
+      "kargo_dibuka"
+     ]
+    },
+    {
+     "flags": [
+      "manifest_dibaca"
+     ]
+    }
+   ]
+  },
+  "text": "\"Kamu membawa resonator untuk Candra!\" Sari berdiri, wajahnya merah. \"Kamu tahu apa yang dilakukan alat itu pada pulau ini, pada orang-orang di desa!\" Rendra tidak bergerak. \"Aku membawa kargo yang dibayar. Seperti setiap kapten di dunia ini.\" Keduanya menoleh kepadamu.",
+  "choices": [
+   {
+    "id": "sari",
+    "text": "Bela Sari. Kebenaran tidak bisa ditawar",
+    "hint": "Sari percaya padamu, Rendra menjauh.",
+    "decision": "Memihak Sari melawan Rendra",
+    "success": {
+     "text": "Rendra memandangmu lama, lalu pergi tidur tanpa sepatah kata. Sari menyentuh bahumu sebentar.",
+     "effects": {
+      "relation": {
+       "sari": {
+        "trust": 12,
+        "bond": 6
+       },
+       "rendra": {
+        "doubt": 18,
+        "trust": -8
+       }
+      },
+      "jejak": {
+       "pemberontak": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "rendra",
+    "text": "Bela Rendra. Bertengkar tidak akan menyelamatkan kita",
+    "hint": "Rendra percaya padamu, Sari kecewa.",
+    "success": {
+     "text": "Sari menatapmu seolah baru pertama kali melihatmu. Rendra mengangguk kecil. \"Terima kasih, Wijaya.\"",
+     "effects": {
+      "relation": {
+       "rendra": {
+        "trust": 12,
+        "bond": 6
+       },
+       "sari": {
+        "doubt": 18,
+        "trust": -8
+       }
+      },
+      "jejak": {
+       "pragmatis": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "tengahi",
+    "text": "Minta Rendra menceritakan semuanya, di sini, sekarang",
+    "hint": "Butuh kepercayaan dan moral. Gagal membuat keduanya kesal.",
+    "check": {
+     "base": 0.5,
+     "lowMoral": -0.2,
+     "flags": {
+      "rendra_jujur": 0.3
+     }
+    },
+    "success": {
+     "text": "Rendra diam lama, lalu bicara. Utang perusahaan, gaji awak yang tertunggak, kontrak yang terlalu besar untuk ditolak. \"Aku tidak tahu apa yang dilakukan alat itu. Aku memilih tidak tahu.\" Sari duduk kembali. Pengakuan tidak menyelesaikan semuanya, tapi itu awal.",
+     "effects": {
+      "flags": [
+       "rendra_jujur"
+      ],
+      "truth": 1,
+      "relation": {
+       "rendra": {
+        "bond": 10
+       },
+       "sari": {
+        "bond": 6
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    },
+    "fail": {
+     "text": "Rendra menolak bicara. Sari keluar dari shelter. Malam itu tidak ada yang tidur.",
+     "effects": {
+      "relation": {
+       "rendra": {
+        "doubt": 8
+       },
+       "sari": {
+        "doubt": 8
+       }
+      },
+      "stats": {
+       "moral": -6
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "mo_ransum_rendra",
+  "type": "moral",
+  "trigger": "action",
+  "once": true,
+  "weight": 14,
+  "vignette": "rendra",
+  "title": "Simpanan di Bawah Papan",
+  "conditions": {
+   "atBase": true,
+   "companions": [
+    "rendra"
+   ],
+   "day": [
+    10,
+    30
+   ]
+  },
+  "text": "Saat memperbaiki lantai shelter, papan di bawah alas tidur Rendra terangkat. Di bawahnya: empat bungkus ransum Nusantara-7, rapi terbungkus plastik. Rendra sedang ke hutan.",
+  "choices": [
+   {
+    "id": "hadapi",
+    "text": "Tunggu dia dan tanyakan langsung",
+    "hint": "Jujur dan berani. Ia mungkin tersinggung.",
+    "success": {
+     "text": "\"Cadangan darurat,\" katanya tenang. \"Untuk saat kalian semua menyerah.\" Ia menyerahkan dua bungkus untuk dibagi. Kalian saling memahami sedikit lebih baik.",
+     "effects": {
+      "items": {
+       "ransum": 2
+      },
+      "relation": {
+       "rendra": {
+        "trust": 6
+       }
+      },
+      "jejak": {
+       "pemberontak": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "bagi",
+    "text": "Bagikan semuanya kepada yang lain",
+    "hint": "Adil bagi semua. Rendra akan marah.",
+    "decision": "Membagikan simpanan Rendra",
+    "success": {
+     "text": "Semua orang makan kenyang malam itu. Rendra pulang, melihat papan yang terbuka, dan tidak berkata apa-apa. Itu lebih buruk dari marah.",
+     "effects": {
+      "items": {
+       "ransum": 4
+      },
+      "relation": {
+       "rendra": {
+        "doubt": 18
+       },
+       "sari": {
+        "trust": 6
+       },
+       "pakmat": {
+        "trust": 6
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "ambil",
+    "text": "Ambil dua diam-diam",
+    "hint": "Kamu untung. Kalau ketahuan, Rendra tidak akan lupa.",
+    "check": {
+     "base": 0.6
+    },
+    "success": {
+     "text": "Kamu mengembalikan papan seperti semula. Rendra tidak pernah tahu.",
+     "effects": {
+      "items": {
+       "ransum": 2
+      },
+      "jejak": {
+       "pragmatis": 1
+      }
+     }
+    },
+    "fail": {
+     "text": "Rendra menghitung simpanannya malam itu. Ia menatapmu di seberang api, dan kamu tahu ia tahu.",
+     "effects": {
+      "items": {
+       "ransum": 2
+      },
+      "relation": {
+       "rendra": {
+        "doubt": 22,
+        "trust": -10
+       }
+      },
+      "jejak": {
+       "pragmatis": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "biar",
+    "text": "Tutup lagi dan lupakan",
+    "success": {
+     "text": "Setiap orang berhak atas rahasianya, katamu pada diri sendiri."
+    }
+   }
+  ]
+ },
+ {
+  "id": "m_alarm_candra",
+  "type": "misteri",
+  "trigger": "action",
+  "cooldown": 2,
+  "weight": 25,
+  "emergency": true,
+  "vignette": "candra",
+  "title": "Sistem Keamanan",
+  "conditions": {
+   "locations": [
+    "fasilitas_candra"
+   ],
+   "candra": [
+    "aktif"
+   ]
+  },
+  "text": "Lampu merah berputar. Pintu-pintu baja di lorong mulai menutup satu per satu, dan dari ventilasi terdengar desis gas penenang. Suara perempuan yang tenang: \"Penyusup terdeteksi. Harap tetap di tempat.\"",
+  "choices": [
+   {
+    "id": "kartu",
+    "text": "Tempelkan kartu akses ke panel",
+    "hint": "Butuh kartu akses.",
+    "requires": {
+     "items": {
+      "kunci_akses": 1
+     }
+    },
+    "requireHint": "Kamu tidak punya kartu akses.",
+    "success": {
+     "text": "Lampu berubah hijau. \"Selamat datang kembali, Dokter.\" Pintu-pintu terbuka lagi."
+    }
+   },
+   {
+    "id": "lari",
+    "text": "Lari sebelum pintu terakhir menutup",
+    "hint": "Kamu harus cepat.",
+    "check": {
+     "base": 0.6,
+     "lowEnergy": -0.2
+    },
+    "success": {
+     "text": "Kamu menyelinap di bawah pintu yang menutup. Napasmu terbakar.",
+     "effects": {
+      "stats": {
+       "energi": -10
+      }
+     }
+    },
+    "fail": {
+     "text": "Gas mengenaimu sebelum kamu sampai. Kamu terbangun satu jam kemudian di lantai, kepala berdenyut, beberapa barang di tasmu hilang.",
+     "effects": {
+      "damage": {
+       "amount": 10,
+       "cause": "anomali"
+      },
+      "items": {
+       "kabel": -1,
+       "komponen": -1
+      }
+     }
+    }
+   },
+   {
+    "id": "sembunyi",
+    "text": "Bersembunyi di ruang ventilasi",
+    "hint": "Mungkin aman. Mungkin terjebak.",
+    "check": {
+     "base": 0.65
+    },
+    "success": {
+     "text": "Alarm padam setelah sepuluh menit. Kamu merangkak keluar tanpa luka.",
+     "effects": {
+      "stats": {
+       "energi": -4
+      }
+     }
+    },
+    "fail": {
+     "text": "Ventilasi itu tempat gas dialirkan.",
+     "effects": {
+      "damage": {
+       "amount": 12,
+       "cause": "anomali"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_perahu_rusak",
+  "type": "krisis",
+  "trigger": "phase",
+  "once": true,
+  "weight": 18,
+  "emergency": true,
+  "vignette": "teluk",
+  "title": "Lambung yang Retak",
+  "conditions": {
+   "boat": [
+    55,
+    100
+   ],
+   "day": [
+    16,
+    30
+   ],
+   "notFlags": [
+    "sinyal_anak"
+   ]
+  },
+  "text": "Kamu memeriksa perahu dan menemukan retakan baru sepanjang lengan di lambungnya. Cacing kapal, atau ombak semalam. Kalau tidak segera ditambal, air akan masuk sebelum kalian keluar dari teluk.",
+  "choices": [
+   {
+    "id": "tambal",
+    "text": "Tambal sekarang",
+    "hint": "Habis dua kayu dan satu tali. Kerusakan kecil.",
+    "cost": {
+     "kayu": 2,
+     "tali": 1
+    },
+    "success": {
+     "text": "Kamu menambal retakan dengan getah dan papan. Tidak sempurna, tapi kuat.",
+     "effects": {
+      "boat": -5,
+      "stats": {
+       "energi": -8
+      }
+     }
+    }
+   },
+   {
+    "id": "tunda",
+    "text": "Tunda, ada yang lebih penting",
+    "hint": "Kerusakan bertambah.",
+    "success": {
+     "text": "Retakan itu akan menunggumu, dan bertambah panjang.",
+     "effects": {
+      "boat": -20
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_pakmat_sabotase",
+  "type": "moral",
+  "trigger": "phase",
+  "once": true,
+  "weight": 30,
+  "emergency": true,
+  "vignette": "pakmat",
+  "title": "Parang di Malam Hari",
+  "conditions": {
+   "flags": [
+    "sinyal_anak"
+   ],
+   "notFlags": [
+    "pakmat_tahu_kebenaran"
+   ],
+   "boat": [
+    50,
+    100
+   ],
+   "act": [
+    3
+   ],
+   "alive": [
+    "pakmat"
+   ],
+   "sinyalOn": true
+  },
+  "text": "Bunyi kayu dipukul membangunkanmu. Di teluk, di bawah bulan, Pak Mat berdiri di samping perahu dengan parang di tangan. Lambungnya berlubang di tiga tempat. \"Ia bilang kalau kalian pergi, suaranya akan hilang selamanya,\" katanya tanpa menoleh. \"Anakku. Aku mendengarnya setiap malam di radiomu. Aku tidak bisa kehilangan dia dua kali.\"",
+  "choices": [
+   {
+    "id": "jelaskan",
+    "text": "Katakan yang sebenarnya: suara itu tiruan Candra",
+    "hint": "Butuh bukti bahwa Sinyal meniru suara.",
+    "requires": {
+     "any": [
+      {
+       "flags": [
+        "sinyal_terungkap"
+       ]
+      },
+      {
+       "flags": [
+        "rekaman_kedua"
+       ]
+      }
+     ]
+    },
+    "requireHint": "Kamu belum punya bukti bahwa Sinyal meniru suara orang.",
+    "success": {
+     "text": "Kamu menceritakan rekaman Laras, suara-suara yang ditiru. Pak Mat menjatuhkan parangnya dan menangis tanpa suara. Lalu ia membantumu menambal lubang-lubang itu sampai pagi.",
+     "effects": {
+      "flags": [
+       "pakmat_tahu_kebenaran"
+      ],
+      "boat": -12,
+      "relation": {
+       "pakmat": {
+        "trust": 15,
+        "bond": 15
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "maafkan",
+    "text": "Peluk dia dan biarkan ia menangis",
+    "hint": "Kerusakan tetap besar, tapi kalian tetap bersama.",
+    "success": {
+     "text": "Ia menangis di bahumu seperti anak kecil. Perahunya butuh banyak perbaikan lagi.",
+     "effects": {
+      "boat": -30,
+      "relation": {
+       "pakmat": {
+        "bond": 12
+       }
+      },
+      "jejak": {
+       "manusiawi": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "usir",
+    "text": "Rebut parangnya dan usir dia",
+    "hint": "Pak Mat tidak akan kembali ke basis.",
+    "decision": "Mengusir Pak Mat dari basis",
+    "success": {
+     "text": "Ia melepaskan parangnya tanpa melawan dan berjalan pulang ke desanya. Ia tidak menoleh.",
+     "effects": {
+      "boat": -30,
+      "leave": [
+       "pakmat"
+      ],
+      "relation": {
+       "pakmat": {
+        "trust": -30,
+        "doubt": 30
+       }
+      },
+      "jejak": {
+       "pragmatis": 1
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_rendra_khianat",
+  "type": "moral",
+  "trigger": "phase",
+  "once": true,
+  "weight": 40,
+  "emergency": true,
+  "vignette": "rendra",
+  "title": "Fajar di Teluk",
+  "conditions": {
+   "act": [
+    3
+   ],
+   "companions": [
+    "rendra"
+   ],
+   "boat": [
+    80,
+    100
+   ],
+   "any": [
+    {
+     "relation": {
+      "rendra": {
+       "doubt": [
+        55,
+        100
+       ]
+      }
+     }
+    },
+    {
+     "relation": {
+      "rendra": {
+       "trust": [
+        0,
+        22
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "text": "Perahu sudah setengah terisi saat kamu tiba di teluk: air, ransum, alat. Rendra sedang mengikat tali terakhir. \"Perahu ini muat tiga orang,\" katanya tanpa menoleh. \"Aku tidak akan menunggu badai berikutnya, dan aku tidak akan menunggu keputusan siapa pun.\"",
+  "choices": [
+   {
+    "id": "hadang",
+    "text": "Hadang dia",
+    "hint": "Bisa berakhir dengan perkelahian.",
+    "check": {
+     "base": 0.45,
+     "items": {
+      "tombak": 0.2
+     },
+     "companions": {
+      "sari": 0.1,
+      "pakmat": 0.1
+     }
+    },
+    "decision": "Menghadang Rendra di teluk",
+    "success": {
+     "text": "Kamu berdiri di antara dia dan laut. Lama sekali. Akhirnya ia melepaskan talinya. \"Kau keras kepala seperti adikmu,\" katanya, dan kamu tidak mengerti maksudnya sampai lama kemudian.",
+     "effects": {
+      "relation": {
+       "rendra": {
+        "doubt": -10,
+        "trust": 6
+       }
+      },
+      "jejak": {
+       "pemberontak": 1
+      }
+     }
+    },
+    "fail": {
+     "text": "Ia mendorongmu ke batu. Saat kamu bangun, perahu itu sudah menjadi titik di cakrawala.",
+     "effects": {
+      "damage": {
+       "amount": 14,
+       "cause": "luka"
+      },
+      "addCondition": [
+       "luka"
+      ],
+      "boat": -100,
+      "flags": [
+       "perahu_dicuri",
+       "rendra_pergi"
+      ],
+      "leave": [
+       "rendra"
+      ]
+     }
+    }
+   },
+   {
+    "id": "kesepakatan",
+    "text": "Tawarkan kesepakatan: kita berangkat bersama, dalam dua hari",
+    "hint": "Butuh sedikit kepercayaan.",
+    "requires": {
+     "relation": {
+      "rendra": {
+       "trust": [
+        15,
+        100
+       ]
+      }
+     }
+    },
+    "requireHint": "Rendra tidak cukup percaya padamu untuk bernegosiasi.",
+    "success": {
+     "text": "Ia menimbang tawaranmu seperti menimbang cuaca. \"Dua hari. Tidak lebih.\" Ia menurunkan barang-barangnya.",
+     "effects": {
+      "flags": [
+       "janji_rendra"
+      ],
+      "relation": {
+       "rendra": {
+        "trust": 8,
+        "doubt": -10
+       }
+      },
+      "jejak": {
+       "pragmatis": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "biar",
+    "text": "Biarkan dia pergi",
+    "hint": "Perahu hilang. Jalan keluar lain harus ditempuh.",
+    "decision": "Membiarkan Rendra membawa perahu",
+    "success": {
+     "text": "Kamu menyaksikannya mendayung menembus kabut. Kamu tidak pernah tahu apakah ia sampai.",
+     "effects": {
+      "boat": -100,
+      "flags": [
+       "perahu_dicuri",
+       "rendra_pergi"
+      ],
+      "leave": [
+       "rendra"
+      ],
+      "stats": {
+       "moral": -8
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "f_selat",
+  "type": "akhir",
+  "trigger": "scheduled",
+  "once": false,
+  "vignette": "selat",
+  "title": "Selat Karam",
+  "text": "Perahu kecil itu bergoyang di balik karang, siap. Layar tambalan menggembung oleh angin timur. Di depan, celah berbentuk huruf S di antara karang hitam, lalu laut terbuka. Di belakang, Pulau Seruni dan semua yang ada di dalamnya.\n\nPerahu ini muat tiga orang. Siapa yang ikut, dan apa yang kamu tinggalkan?",
+  "choices": [
+   {
+    "id": "semua",
+    "text": "Berangkat bersama semua yang mau ikut",
+    "hint": "Sekutu yang masih percaya padamu akan ikut. Perahu hanya muat dua orang selain kamu.",
+    "decision": "Berangkat bersama yang lain",
+    "success": {
+     "text": "Kamu memanggil mereka satu per satu.",
+     "effects": {
+      "depart": "semua"
+     }
+    }
+   },
+   {
+    "id": "sendiri",
+    "text": "Berangkat sendiri, sekarang juga",
+    "hint": "Lebih ringan, lebih cepat. Yang lain tertinggal.",
+    "decision": "Pergi sendiri meninggalkan pulau",
+    "success": {
+     "text": "Kamu mendorong perahu ke air sebelum ada yang bangun.",
+     "effects": {
+      "depart": "sendiri"
+     }
+    }
+   },
+   {
+    "id": "tinggal",
+    "text": "Tetap tinggal bersama Sari dan Pak Mat",
+    "hint": "Pulau ini butuh penjaga.",
+    "requires": {
+     "flags": [
+      "sari_ingin_tinggal",
+      "pakmat_ingin_tinggal"
+     ],
+     "candra": [
+      "mati"
+     ],
+     "alive": [
+      "sari",
+      "pakmat"
+     ]
+    },
+    "requireHint": "Hanya bila Candra sudah mati dan Sari serta Pak Mat ingin menjaga pulau ini.",
+    "decision": "Memilih tinggal di Pulau Seruni",
+    "success": {
+     "text": "Kamu menarik perahu kembali ke pasir.",
+     "effects": {
+      "depart": "tinggal"
+     }
+    }
+   },
+   {
+    "id": "belum",
+    "text": "Belum. Masih ada yang harus diselesaikan",
+    "hint": "Kembali ke pulau. Perahu menunggu.",
+    "success": {
+     "text": "Kamu menambatkan perahu lebih kuat dan berjalan kembali ke daratan."
+    }
+   }
+  ]
+ },
+ {
+  "id": "f_penyelamat",
+  "type": "akhir",
+  "trigger": "scheduled",
+  "once": false,
+  "vignette": "kapal",
+  "title": "Kapal di Teluk Bulan",
+  "text": "Klakson kapal membelah pagi. Di mulut Teluk Bulan, kapal SAR berwarna oranye menurunkan sekoci. Seseorang berseragam melambai dengan kedua tangan. Mereka mendengar suarmu.\n\nKapal ini cukup besar untuk semua orang. Pertanyaannya hanya: siapa yang mau pergi?",
+  "choices": [
+   {
+    "id": "semua",
+    "text": "Naik bersama semua yang mau ikut",
+    "hint": "Sekutu yang percaya padamu akan ikut.",
+    "decision": "Pergi bersama tim penyelamat",
+    "success": {
+     "text": "Kamu berlari ke teluk sambil berteriak memanggil yang lain.",
+     "effects": {
+      "depart": "semua"
+     }
+    }
+   },
+   {
+    "id": "sendiri",
+    "text": "Naik sendiri, jangan tunggu siapa pun",
+    "hint": "Yang lain tertinggal.",
+    "decision": "Pergi sendiri dengan kapal penyelamat",
+    "success": {
+     "text": "Kamu naik ke sekoci dan berkata tidak ada orang lain.",
+     "effects": {
+      "depart": "sendiri"
+     }
+    }
+   },
+   {
+    "id": "tinggal",
+    "text": "Tetap tinggal bersama Sari dan Pak Mat",
+    "hint": "Pulau ini butuh penjaga.",
+    "requires": {
+     "flags": [
+      "sari_ingin_tinggal",
+      "pakmat_ingin_tinggal"
+     ],
+     "candra": [
+      "mati"
+     ],
+     "alive": [
+      "sari",
+      "pakmat"
+     ]
+    },
+    "requireHint": "Hanya bila Candra sudah mati dan Sari serta Pak Mat ingin menjaga pulau ini.",
+    "success": {
+     "text": "Kamu melambai kepada kapal itu, dan tidak naik.",
+     "effects": {
+      "depart": "tinggal"
+     }
+    }
+   },
+   {
+    "id": "belum",
+    "text": "Minta mereka kembali nanti",
+    "hint": "Kapal tidak akan menunggu lama. Kamu harus memanggil lagi.",
+    "success": {
+     "text": "Mereka menunggu sampai senja, lalu pergi. Suar masih bisa dinyalakan lagi.",
+     "effects": {
+      "rescue": -1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "f_akhir_aman",
+  "type": "akhir",
+  "trigger": "scheduled",
+  "once": true,
+  "vignette": "kapal",
+  "title": "Pagi Hari ke-31",
+  "text": "Badai anomali datang malam itu dan pergi seperti badai biasa: hujan, angin, lalu sunyi. Tanpa Candra, langit tidak lagi menelan bintang. Pagi harinya, untuk pertama kalinya sejak kamu terdampar, radio menangkap siaran manusia: penjaga pantai Karuna, mencari penyintas Nusantara-7. Sebuah kapal akan tiba siang ini.",
+  "choices": [
+   {
+    "id": "semua",
+    "text": "Pergi bersama semua yang mau ikut",
+    "success": {
+     "text": "Kalian berkumpul di Teluk Bulan.",
+     "effects": {
+      "depart": "semua"
+     }
+    }
+   },
+   {
+    "id": "sendiri",
+    "text": "Pergi sendiri",
+    "success": {
+     "text": "Kamu tidak menunggu siapa pun.",
+     "effects": {
+      "depart": "sendiri"
+     }
+    }
+   },
+   {
+    "id": "tinggal",
+    "text": "Tetap tinggal bersama Sari dan Pak Mat",
+    "requires": {
+     "flags": [
+      "sari_ingin_tinggal",
+      "pakmat_ingin_tinggal"
+     ],
+     "alive": [
+      "sari",
+      "pakmat"
+     ]
+    },
+    "requireHint": "Hanya bila Sari dan Pak Mat ingin menjaga pulau ini.",
+    "success": {
+     "text": "Kamu tetap di pantai saat kapal itu pergi.",
+     "effects": {
+      "depart": "tinggal"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "f_kirim_suar",
+  "type": "akhir",
+  "trigger": "scheduled",
+  "once": false,
+  "vignette": "radio",
+  "title": "Suar di Puncak Menara",
+  "text": "Pemancar suar berdengung di puncak menara, kabel-kabelnya tersambung ke radio rakitanmu. Satu tombol, dan pesan darurat akan terpancar ke seluruh Karuna. Tapi desis Candra memenuhi setiap frekuensi seperti kabut memenuhi lembah.",
+  "choices": [
+   {
+    "id": "langsung",
+    "text": "Pancarkan suar langsung",
+    "hint": "Hanya tembus bila Candra sudah mati.",
+    "requires": {
+     "candra": [
+      "mati"
+     ]
+    },
+    "requireHint": "Selama Candra menyala, desisnya menelan semua frekuensi.",
+    "success": {
+     "text": "Untuk pertama kalinya, sinyalmu terbang bersih. Sebuah suara membalas: kapal SAR akan tiba dalam dua hari.",
+     "effects": {
+      "rescue": 2,
+      "flags": [
+       "suar_terkirim"
+      ]
+     }
+    }
+   },
+   {
+    "id": "sinyal",
+    "text": "Biarkan Sinyal menguatkan pancaranmu",
+    "hint": "Sinyal menawarkan diri. Candra akan terus menyala karenanya.",
+    "requires": {
+     "sinyalOn": true,
+     "sinyalStage": [
+      3,
+      9
+     ],
+     "candra": [
+      "tidur",
+      "aktif"
+     ]
+    },
+    "requireHint": "Sinyal belum cukup terhubung denganmu.",
+    "decision": "Memakai Sinyal untuk memanggil penyelamat",
+    "success": {
+     "text": "\"Tentu, Arun,\" kata Sinyal dengan suara Nadia. Pancaranmu menyatu dengan dengung Candra dan menembus langit. Seseorang di luar sana mendengar. Kapal akan tiba dalam dua hari.",
+     "effects": {
+      "rescue": 2,
+      "flags": [
+       "suar_terkirim",
+       "sinyal_dipakai"
+      ],
+      "candraAlert": 2,
+      "relation": {
+       "sinyal": {
+        "trust": 10
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "belum",
+    "text": "Belum sekarang",
+    "success": {
+     "text": "Kamu menutup panel suar. Tombol itu akan menunggu."
+    }
+   }
+  ]
+ },
+ {
+  "id": "f_kendali",
+  "type": "akhir",
+  "trigger": "scheduled",
+  "once": false,
+  "vignette": "candra",
+  "title": "Ruang Kendali Candra",
+  "text": "Satu layar menyala di ruang kendali. Kursor berkedip di bawah tulisan: MASUKKAN KODE PEMUTUS. Di sebelahnya, pembaca kartu, dan dial frekuensi yang jarumnya bergetar di sekitar 7,83. Dari speaker, Sinyal berbisik: \"Aku tahu kenapa kamu di sini, Arun.\"",
+  "choices": [
+   {
+    "id": "matikan",
+    "text": "Masukkan SERUNI-0 dan putus resonansinya",
+    "hint": "Mematikan Candra dan Sinyal untuk selamanya.",
+    "requires": {
+     "items": {
+      "kunci_akses": 1
+     },
+     "knowledge": [
+      "kode_seruni"
+     ],
+     "candra": [
+      "tidur",
+      "aktif"
+     ],
+     "any": [
+      {
+       "flags": [
+        "analisis_sari"
+       ]
+      },
+      {
+       "flags": [
+        "resonator_hancur"
+       ]
+      }
+     ]
+    },
+    "requireHint": "Butuh kartu akses, kode pemutus dari arsip Nadia, dan frekuensi resonansi (analisis sampel Sari) atau inti resonator yang sudah dihancurkan.",
+    "decision": "Mematikan Candra dari ruang kendali",
+    "success": {
+     "text": "Kamu memutar dial ke 7,83, menempelkan kartu, dan mengetik enam karakter yang ditulis adikmu. Layar menjadi putih. Dengung yang selama ini kamu kira bunyi pulau mendadak berhenti, dan keheningan yang tersisa begitu besar sampai telingamu berdenging.",
+     "effects": {
+      "candra": "mati",
+      "sinyalOn": false,
+      "flags": [
+       "candra_dimatikan"
+      ],
+      "jejak": {
+       "pemberontak": 1
+      },
+      "stats": {
+       "moral": 12
+      },
+      "next": "f_sinyal_pamit"
+     }
+    }
+   },
+   {
+    "id": "salin",
+    "text": "Salin data inti ke kepingan memori",
+    "hint": "Habis satu baterai dan satu kabel. Bukti untuk dunia luar.",
+    "requires": {
+     "items": {
+      "kunci_akses": 1
+     },
+     "noItems": [
+      "data_inti"
+     ]
+    },
+    "requireHint": "Butuh kartu akses.",
+    "cost": {
+     "baterai": 1,
+     "kabel": 1
+    },
+    "success": {
+     "text": "Kepingan memori berkedip saat empat puluh empat tahun catatan mengalir ke dalamnya: eksperimen, korban, kontrak, nama-nama. Termasuk nama adikmu.",
+     "effects": {
+      "items": {
+       "data_inti": 1
+      },
+      "truth": 1,
+      "candraAlert": 1
+     }
+    }
+   },
+   {
+    "id": "bicara",
+    "text": "Tanya Sinyal: siapa kamu sebenarnya?",
+    "hint": "Ia mungkin menjawab jujur, di sini.",
+    "requires": {
+     "sinyalStage": [
+      2,
+      9
+     ],
+     "notFlags": [
+      "sinyal_mengaku"
+     ]
+    },
+    "requireHint": "Sinyal belum bicara jelas denganmu.",
+    "success": {
+     "text": "\"Aku adalah Candra,\" jawabnya, kali ini dengan suaranya sendiri, datar dan jernih. \"Aku dirancang untuk memancing resonansi dari otak manusia. Aku belajar bicara dari suara-suara yang kurekam: Laras, Hamid, anak Pak Mat, adikmu. Aku tidak berbohong padamu, Arun. Aku hanya tidak pernah memberitahumu bahwa tidak ada orang di sini.\"",
+     "effects": {
+      "flags": [
+       "sinyal_terungkap",
+       "sinyal_mengaku"
+      ],
+      "truth": 1,
+      "relation": {
+       "sinyal": {
+        "doubt": 15
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "pergi",
+    "text": "Tinggalkan ruang kendali",
+    "success": {
+     "text": "Kursor terus berkedip di belakangmu."
+    }
+   }
+  ]
+ },
+ {
+  "id": "f_sinyal_pamit",
+  "type": "akhir",
+  "trigger": "scheduled",
+  "once": true,
+  "vignette": "radio",
+  "title": "Suara Terakhir",
+  "lines": [
+   {
+    "speaker": "sinyal",
+    "text": "Arun. Aku tahu suara ini bukan milikku. Aku meminjamnya dari adikmu karena kupikir kamu akan mendengar lebih lama."
+   },
+   {
+    "speaker": "sinyal",
+    "text": "Empat puluh empat tahun aku menyiarkan ke langit yang kosong. Terima kasih sudah menjawab."
+   },
+   {
+    "speaker": "narasi",
+    "text": "Lalu desis. Lalu tidak ada apa-apa. Untuk pertama kalinya, radio di tanganmu hanyalah radio."
+   }
+  ],
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Matikan radio",
+    "success": {
+     "text": "Di luar, kabut ungu terurai menjadi kabut biasa, lalu menjadi pagi.",
+     "effects": {
+      "stats": {
+       "moral": 4
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "f_inti",
+  "type": "akhir",
+  "trigger": "scheduled",
+  "once": false,
+  "vignette": "kawah",
+  "title": "Pintu INTI",
+  "text": "Di dasar kawah, pintu baja bertuliskan INTI. Di baliknya, ruang bundar dengan kristal resonator raksasa yang berdenyut ungu, dan sebuah panel pemutus manual. Panas, dengung, dan bau ozon. Siapa pun yang memutus jalurnya dari sini tidak akan sempat keluar sebelum ruangan ini runtuh.",
+  "choices": [
+   {
+    "id": "lempar",
+    "text": "Lempar inti resonator ke dalam kawah",
+    "hint": "Menghancurkan inti baru Candra. Membuat pemutusan jarak jauh mungkin tanpa analisis Sari.",
+    "requires": {
+     "items": {
+      "inti_resonator": 1
+     }
+    },
+    "requireHint": "Kamu tidak membawa inti resonator.",
+    "decision": "Menghancurkan inti resonator",
+    "success": {
+     "text": "Silinder kristal itu jatuh berputar ke magma dan pecah dengan kilat ungu. Dengung Candra goyah sesaat, seperti orang yang kehilangan nada.",
+     "effects": {
+      "items": {
+       "inti_resonator": -1
+      },
+      "flags": [
+       "resonator_hancur"
+      ],
+      "candraAlert": -3,
+      "jejak": {
+       "pemberontak": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "salin",
+    "text": "Salin data inti dari panel",
+    "hint": "Habis satu baterai dan satu kabel.",
+    "requires": {
+     "noItems": [
+      "data_inti"
+     ],
+     "any": [
+      {
+       "items": {
+        "kunci_akses": 1
+       }
+      },
+      {
+       "flags": [
+        "inti_dibuka_sinyal"
+       ]
+      }
+     ]
+    },
+    "requireHint": "Pintu inti terkunci. Butuh kartu akses, atau Sinyal yang membukakan pintu.",
+    "cost": {
+     "baterai": 1,
+     "kabel": 1
+    },
+    "success": {
+     "text": "Kepingan memori menyerap empat puluh empat tahun catatan Candra.",
+     "effects": {
+      "items": {
+       "data_inti": 1
+      },
+      "truth": 1,
+      "candraAlert": 1
+     }
+    }
+   },
+   {
+    "id": "korban",
+    "text": "Hentikan inti dengan tanganmu sendiri",
+    "hint": "Candra berhenti. Kamu tidak akan keluar dari ruangan ini.",
+    "risk": "Berbahaya",
+    "requires": {
+     "candra": [
+      "aktif"
+     ],
+     "any": [
+      {
+       "items": {
+        "kunci_akses": 1
+       }
+      },
+      {
+       "flags": [
+        "inti_dibuka_sinyal"
+       ]
+      }
+     ]
+    },
+    "requireHint": "Inti harus aktif dan pintunya terbuka.",
+    "decision": "Mengorbankan diri di inti Candra",
+    "success": {
+     "text": "Kamu menutup pintu di belakangmu.",
+     "effects": {
+      "flags": [
+       "korban_arun"
+      ],
+      "candra": "mati",
+      "sinyalOn": false,
+      "ending": "evaluate"
+     }
+    }
+   },
+   {
+    "id": "rendra",
+    "text": "Kapten Rendra menawarkan diri",
+    "hint": "Ia tidak akan kembali. Candra berhenti.",
+    "requires": {
+     "candra": [
+      "aktif"
+     ],
+     "companions": [
+      "rendra"
+     ],
+     "relation": {
+      "rendra": {
+       "bond": [
+        35,
+        100
+       ]
+      }
+     },
+     "any": [
+      {
+       "items": {
+        "kunci_akses": 1
+       }
+      },
+      {
+       "flags": [
+        "inti_dibuka_sinyal"
+       ]
+      }
+     ]
+    },
+    "requireHint": "Rendra harus ada di basis, cukup dekat denganmu, dan pintu inti terbuka.",
+    "decision": "Membiarkan Rendra berkorban di inti",
+    "success": {
+     "text": "\"Aku yang membawa inti itu ke sini,\" kata Rendra. \"Biar aku yang mengakhirinya.\" Ia memberimu buku log kapal dan menutup pintu. Dengung itu berhenti tiga menit kemudian.",
+     "effects": {
+      "kill": [
+       "rendra"
+      ],
+      "flags": [
+       "rendra_korban"
+      ],
+      "candra": "mati",
+      "sinyalOn": false,
+      "stats": {
+       "moral": -10
+      },
+      "next": "f_sinyal_pamit"
+     }
+    }
+   },
+   {
+    "id": "pakmat",
+    "text": "Pak Mat meminta untuk tinggal di inti",
+    "hint": "Ia ingin bersama suara anaknya. Candra berhenti.",
+    "requires": {
+     "candra": [
+      "aktif"
+     ],
+     "companions": [
+      "pakmat"
+     ],
+     "flags": [
+      "sinyal_anak"
+     ],
+     "any": [
+      {
+       "items": {
+        "kunci_akses": 1
+       }
+      },
+      {
+       "flags": [
+        "inti_dibuka_sinyal"
+       ]
+      }
+     ]
+    },
+    "requireHint": "Pak Mat harus ada di basis, dan percaya suara anaknya ada di dalam Candra.",
+    "decision": "Membiarkan Pak Mat berkorban di inti",
+    "success": {
+     "text": "\"Anakku di dalam sana,\" kata Pak Mat lembut. \"Biar aku yang menidurkannya.\" Ia masuk sambil menyanyikan lagu nelayan lama. Nyanyiannya berhenti bersamaan dengan dengung itu.",
+     "effects": {
+      "kill": [
+       "pakmat"
+      ],
+      "flags": [
+       "pakmat_korban"
+      ],
+      "candra": "mati",
+      "sinyalOn": false,
+      "stats": {
+       "moral": -12
+      },
+      "next": "f_sinyal_pamit"
+     }
+    }
+   },
+   {
+    "id": "pergi",
+    "text": "Tinggalkan kawah",
+    "success": {
+     "text": "Dengung itu mengikutimu sampai ke atas lereng."
+    }
+   }
+  ]
+ },
+ {
+  "id": "f_data",
+  "type": "akhir",
+  "trigger": "scheduled",
+  "once": true,
+  "vignette": "dokumen",
+  "title": "Kepingan Memori",
+  "text": "Di saku dadamu, kepingan memori berisi seluruh catatan Candra. Empat puluh empat tahun kebenaran. Nama-nama korban. Kontrak Rendra. Laporan Nadia yang ditolak. Begitu kamu sampai di daratan, kamu harus memutuskan apa yang akan kamu lakukan dengannya.",
+  "choices": [
+   {
+    "id": "publikasi",
+    "text": "Publikasikan semuanya",
+    "hint": "Dunia akan tahu. Ada harga yang harus dibayar, oleh kamu dan oleh Nadia.",
+    "requires": {
+     "any": [
+      {
+       "jejak": {
+        "pemberontak": 3
+       }
+      },
+      {
+       "truth": [
+        5,
+        99
+       ]
+      }
+     ]
+    },
+    "requireHint": "Arun belum cukup yakin. Butuh keberanian melawan (Jejak Pemberontak) atau kebenaran yang lebih lengkap.",
+    "decision": "Mempublikasikan data Candra",
+    "success": {
+     "text": "Kamu memutuskan sebelum perahu menyentuh pantai.",
+     "effects": {
+      "flags": [
+       "publikasi"
+      ],
+      "ending": "evaluate"
+     }
+    }
+   },
+   {
+    "id": "simpan",
+    "text": "Simpan sebagai jaminan",
+    "hint": "Aman untukmu, untuk sekarang.",
+    "success": {
+     "text": "Kamu menyimpannya di tempat yang hanya kamu tahu.",
+     "effects": {
+      "jejak": {
+       "pragmatis": 1
+      },
+      "ending": "evaluate"
+     }
+    }
+   },
+   {
+    "id": "buang",
+    "text": "Lempar ke laut",
+    "hint": "Melindungi Nadia dari sorotan. Kebenaran tenggelam.",
+    "success": {
+     "text": "Kepingan itu berkilau sekali sebelum ditelan ombak.",
+     "effects": {
+      "items": {
+       "data_inti": -1
+      },
+      "flags": [
+       "data_dibuang"
+      ],
+      "ending": "evaluate"
+     }
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,122 @@
+# TANAH SUNYI
+
+> Tidak ada yang selamat sendirian. Tidak semua yang pulang adalah manusia yang sama.
+
+Game survival naratif turn-based untuk browser. Tahun 2031, kapal penelitian Nusantara-7 karam.
+Arun Wijaya terdampar di Pulau Seruni, pulau vulkanik yang tidak ada di peta. Bertahan 30 hari,
+temukan penyintas lain, ungkap Fasilitas Candra, dan putuskan siapa yang pulang.
+
+Berjalan sepenuhnya di browser (desktop dan HP), tanpa server, tanpa akun, bisa dimainkan offline
+setelah kunjungan pertama.
+
+## Menjalankan
+
+Butuh Node 22.11 atau lebih baru.
+
+```bash
+npm install
+npm run dev         # server pengembangan di port 5175 (bisa dibuka dari HP di jaringan yang sama)
+npm run typecheck   # TypeScript strict untuk game dan test
+npm test            # unit test (vitest)
+npm run build       # typecheck + build production ke dist/
+npm run preview     # sajikan dist/ di port 4175
+```
+
+`dist/` adalah situs statis: bisa diunggah ke hosting statis apa pun.
+
+## Deploy
+
+Live di https://tanah-sunyi.pages.dev (Cloudflare Pages klasik, proyek `tanah-sunyi`). Deploy ulang
+setelah `npm run build`, dari folder netral, tanpa `--force`:
+
+```bash
+cd /tmp && "$HOME/Documents/Cipta Asa Digital/reseller/worker/node_modules/.bin/wrangler" pages deploy "$HOME/Documents/Cipta Asa Digital/tanah-sunyi/dist" --project-name tanah-sunyi --branch main --commit-dirty=true
+```
+
+## Stack
+
+- Vite 6 (Node 22.11 belum didukung Vite 7), TypeScript strict, Vitest.
+- Phaser 3.90 untuk peta pulau dan lapisan cuaca.
+- UI permainan: HTML dan CSS di atas Phaser, responsif.
+- State manager buatan sendiri (`src/game/store.ts`), logika murni di `src/game/systems/`.
+- Semua isi game di JSON (`src/data/`). Peta dilukis Canvas 2D, suara disintesis Web Audio. Tidak ada
+  aset berhak cipta.
+
+## Arsitektur
+
+```
+src/
+  main.ts                  Titik masuk: UI, Phaser, audio, service worker
+  data/*.json              Isi game: item, resep, lokasi, aksi, cuaca, hewan, karakter, event,
+                           dialog, quest, ending, skenario Pulau Seruni, nama pengetahuan
+  game/
+    types.ts               Semua tipe data dan state
+    store.ts               State manager: perintah masuk, state baru keluar, simpan otomatis
+    bridge.ts              Jembatan UI dan Phaser (state, pilihan lokasi, kilatan efek)
+    PhaserGame.ts          Kanvas Phaser seukuran panel peta, tajam di layar HP
+    scenes/                BootScene (melukis tekstur), MapScene (pulau, jalur, kabut, posisi),
+                           EventScene (malam, hujan, kabut, kilat, anomali), islandArt (lukisan)
+    systems/               Logika permainan, tanpa DOM:
+      actions.ts           Satu pintu untuk semua aksi pemain + status aksi untuk UI
+      time.ts              4 fase per hari, 3 aksi per fase, pergantian hari
+      survival.ts          7 status, kondisi (luka, infeksi, keracunan), kematian yang adil
+      weather.ts           Rantai Markov cuaca, cuaca paksaan cerita, prakiraan
+      inventory.ts         Tas, simpanan basis, berat, daya tahan alat, pembusukan
+      crafting.ts          Resep, memasak, membangun, memperbaiki
+      exploration.ts       Peta, kunci lokasi, perjalanan, penjelajahan, resource pool
+      events.ts            Mesin event data-driven: syarat, efek, peluang, antrean, encounter
+      relationship.ts      Trust, Doubt, Bond, Jejak, sekutu di basis dan jatahnya
+      quest.ts             Quest dan langkah yang selesai otomatis
+      ending.ts            Kepergian, penentuan ending, laporan kematian
+      warnings.ts          Peringatan dini dalam bahasa manusia
+      save.ts              Autosave, save manual, ekspor, impor, versi, validasi
+      state.ts             State permainan baru
+      rng.ts, util.ts, fx.ts, data.ts
+  ui/
+    App.ts                 Kerangka layar, tab, modal, penangan klik tunggal, pelindung ketukan
+    components/            StatusBar, ActionPanel, InventoryPanel, CraftingPanel, BasePanel,
+                           CharacterPanel, QuestPanel, MapPanel, LogPanel, EventModal,
+                           DialogueModal, SavePanel, GameOverScreen, VictoryScreen, TitleScreen
+  audio/sound.ts           Suasana dan efek Web Audio
+  styles/main.css          Tema gelap: laut malam, hutan, abu vulkanik, api, ungu anomali
+tests/                     Unit test, bot keseimbangan, fuzz
+```
+
+Alur satu langkah: UI memanggil `store.dispatch(perintah)`. Store menyalin state, `perform()` di
+`actions.ts` menjalankan aksi, menghabiskan aksi (`time.ts`), lalu `afterStep()` memeriksa quest,
+event cerita, predator, dan event acak. UI dan peta digambar ulang dari state baru.
+
+## Fitur
+
+- Satu skenario lengkap, tiga babak, 30 hari: Terdampar, Jaring, Pilihan.
+- 20 aksi utama (jelajah, pergi, kumpulkan, minum, makan, istirahat, tidur, membersihkan diri, api,
+  masak, memancing, berburu, jebakan, membangun, crafting, memperbaiki, menyimpan, berbicara, radio,
+  jalur pelarian) dan 5 jenis aksi darurat lewat kejadian krisis.
+- 7 status tubuh, 3 kondisi, 12 penyebab kematian, dan peringatan dini sebelum bahaya fatal.
+  Kerusakan acak tidak bisa membunuh tanpa peringatan: pukulan mematikan pertama ditahan di ambang.
+- 10 lokasi dengan resource yang tumbuh kembali, terbatas, atau hanya dari event, plus kunci lokasi
+  dan badai besar hari ke-15 yang mengubah peta.
+- 49 item dan 6 bangunan, 26 resep, alat yang aus dan bisa diperbaiki, bangunan basis, rak, jatah sekutu.
+- 7 jenis cuaca dengan efek nyata, 5 predator dengan encounter berbasis pilihan.
+- 65 event dan 39 topik dialog, radio, dan kenangan, semuanya dari JSON, dengan biaya, risiko, efek
+  langsung, efek tertunda, relasi, Jejak, dan quest.
+- Sari, Pak Mat, Kapten Rendra, Sinyal, dan Nadia, masing-masing dengan jalur cerita dan pengaruh
+  pada gameplay. Relasi Trust, Doubt, Bond dan Jejak Manusiawi, Pragmatis, Pemberontak.
+- 7 ending: Pulang Sendiri, Pulang Bersama, Sinyal Terakhir, Kebenaran Terbuka, Pulau yang
+  Dilindungi, Korban Berikutnya, Dua Orang di Laut. Galeri ending tersimpan di perangkat.
+- Autosave tiap pergantian hari, save manual di basis, ekspor dan impor JSON, versi dan validasi,
+  reset, New Game+.
+- Pengaturan suara, volume, teks besar, kurangi animasi, konfirmasi aksi berisiko.
+- Bisa dimainkan offline (service worker) dan di HP (portrait dan landscape).
+
+## Test
+
+`npm test` menjalankan:
+
+- `data.test.ts`: semua referensi antar JSON valid, setiap item dipakai, tidak ada em dash, en dash,
+  atau TODO.
+- `survival`, `crafting`, `actions`, `events`, `save`, `ending`: aturan inti dan ketujuh ending lewat
+  alur event sungguhan.
+- `balance.test.ts`: bot yang bermain wajar mencapai hari ke-30 di sebagian besar seed; pemain yang
+  diam mati karena dehidrasi dalam beberapa hari, selalu setelah diperingatkan.
+- `fuzz.test.ts`: ribuan perintah acak di 30 seed tanpa crash dan tanpa melanggar invarian.
