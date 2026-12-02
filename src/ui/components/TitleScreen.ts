@@ -5,6 +5,7 @@ import { endingGallery } from './VictoryScreen';
 import { esc } from '../dom';
 import { L } from '../../i18n/lang';
 import { languageSwitch } from './SavePanel';
+import { barisPemain } from '../../jumlahPemain';
 
 export function renderTitle(meta: Meta, auto: { day: number; ended: boolean } | null, manual: boolean): string {
   const cont = auto && !auto.ended ? `<button class="btn btn-accent btn-wide" data-ui="continue">${L(`Lanjutkan (hari ${auto.day})`, `Continue (day ${auto.day})`)}</button>` : '';
@@ -13,6 +14,7 @@ export function renderTitle(meta: Meta, auto: { day: number; ended: boolean } | 
       <div class="title-top"><div class="eyebrow">${L('Pulau Seruni, Kepulauan Karuna, 2031', 'Seruni Island, the Karuna Islands, 2031')}</div>${languageSwitch(true)}</div>
       <h1 class="logo">TANAH SUNYI</h1>
       <p class="tagline">${esc(SCENARIO.tagline)}</p>
+      ${barisPemain()}
       <div class="premise">${SCENARIO.premise.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
       <div class="title-btns">
         ${cont}

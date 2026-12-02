@@ -57,6 +57,15 @@ perangkat: kiriman berikutnya mengganti yang lama. Alamat IP tidak disimpan. Rev
 berhasil disimpan di perangkat (`ts:review`) untuk mengisi ulang formulir. Laporan hanya menerima
 kiriman dari situs live, jadi dari localhost hasilnya selalu "gagal dikirim".
 
+## Jumlah pemain
+
+Permintaan pemilik 2 Des 2026 (1.4.0): layar judul menampilkan "Sudah dimainkan 400+ orang" ("Played
+by 400+ people"). Angkanya bulat (100+, 200+ ... 900+, 1.000+, 2.000+ ...) dan baru tampil setelah
+game punya 100 pemain. `src/jumlahPemain.ts` membacanya sekali per halaman dari
+`https://laporan-game.pages.dev/api/pemain?game=tanah-sunyi` (GET biasa, tidak mengirim data
+perangkat), menyimpannya di `ts:pemain` supaya langsung tampil dan tetap ada saat offline, dan tidak
+pernah menurunkannya. Laporan menghitung ulang paling sering sekali per jam.
+
 ## Stack
 
 - Vite 6 (Node 22.11 belum didukung Vite 7), TypeScript strict, Vitest.
@@ -73,6 +82,7 @@ src/
   main.ts                  Titik masuk: UI, Phaser, audio, service worker
   kunjungan.ts             Catatan kunjungan untuk laporan pemilik
   review.ts                Review pemain: isi kiriman, kode jawaban, review tersimpan (tanpa DOM)
+  jumlahPemain.ts          Jumlah pemain bulat di layar judul, dari laporan pemilik
   data/*.json              Isi game: item, resep, lokasi, aksi, cuaca, hewan, karakter, event,
                            dialog, quest, ending, skenario Pulau Seruni, nama pengetahuan
   game/
@@ -142,6 +152,7 @@ event cerita, predator, dan event acak. UI dan peta digambar ulang dari state ba
   "Traktir di Trakteer" ke https://trakteer.id/fikarsuwardi/tip (tab baru).
 - Sejak 1.2.0 (permintaan pemilik 2 Des 2026): bagian "Review" di Menu setelah pernah main, review
   pemain hanya untuk pemilik.
+- Sejak 1.4.0 (permintaan pemilik 2 Des 2026): jumlah pemain bulat di layar judul.
 - Bisa dimainkan offline (service worker) dan di HP (portrait dan landscape).
 
 ## Test
@@ -155,5 +166,5 @@ event cerita, predator, dan event acak. UI dan peta digambar ulang dari state ba
 - `balance.test.ts`: bot yang bermain wajar mencapai hari ke-30 di sebagian besar seed; pemain yang
   diam mati karena dehidrasi dalam beberapa hari, selalu setelah diperingatkan.
 - `fuzz.test.ts`: ribuan perintah acak di 30 seed tanpa crash dan tanpa melanggar invarian.
-- `kunjungan.test.ts`, `review.test.ts`: isi catatan kunjungan dan review, pemangkasan, anonim, skor,
+- `kunjungan.test.ts`, `review.test.ts`, `jumlahPemain.test.ts`: isi catatan kunjungan dan review, pemangkasan, anonim, skor,
   kode jawaban, dan review tersimpan.

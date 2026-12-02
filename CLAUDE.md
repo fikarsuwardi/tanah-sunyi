@@ -26,6 +26,10 @@
   `../laporan-game`); hanya pemilik yang membaca, tidak pernah tampil publik. Satu review per
   perangkat (id `ts:perangkat`), kirim lagi mengganti. Tanpa IP. Review terakhir yang terkirim
   disimpan di `ts:review`.
+- Jumlah pemain (permintaan pemilik 2 Des 2026): layar judul menampilkan angka bulat "Sudah
+  dimainkan 400+ orang" dari `https://laporan-game.pages.dev/api/pemain?game=tanah-sunyi`
+  (`src/jumlahPemain.ts`, simpanan `ts:pemain`). Baru tampil mulai 100 pemain, tidak pernah turun,
+  dan tidak pernah menampilkan angka pasti (angka pasti hanya untuk pemilik di laporan).
 - Dua bahasa (permintaan pemilik 2 Des 2026): Bahasa Indonesia adalah sumber, bahasa Inggris
   lapisan terjemahan. Isi game ada di `src/data/en/*.json` (bentuk sama dengan sumber, hanya teks;
   kerangka dibuat `npx vite-node tools/i18n-skeleton.ts <folder>`), teks di kode lewat `L('id', 'en')`

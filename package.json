@@ -1,7 +1,7 @@
 {
   "name": "tanah-sunyi",
   "private": true,
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "TANAH SUNYI: survival naratif turn-based di Pulau Seruni.",
   "type": "module",
   "engines": {

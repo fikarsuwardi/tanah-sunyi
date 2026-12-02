@@ -249,6 +249,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; colo
 .eyebrow { text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.75em; color: var(--muted); }
 .logo { font-size: clamp(2.4em, 9vw, 4.2em); letter-spacing: 0.22em; margin: 0.15em 0 0.1em; color: #f3e4c8; text-shadow: 0 0 30px rgba(255, 138, 61, 0.35), 0 0 60px rgba(155, 111, 209, 0.25); }
 .tagline { font-family: var(--display); font-style: italic; color: var(--accent); font-size: 1.1em; }
+.title-pemain { color: var(--muted); font-size: 0.86em; letter-spacing: 0.04em; margin: 0.35em 0 0; }
 .premise { color: #cfc6b3; margin: 0.8em 0; }
 .title-btns { display: flex; flex-direction: column; gap: 0.2em; margin: 1em 0; }
 .lead { font-size: 1.05em; color: #e9dfc9; }
