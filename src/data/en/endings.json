@@ -180,6 +180,11 @@
    "title": "Drowned",
    "text": "The current of Wreck Strait wraps around your boat, then drags you under. The sea never gives back what it takes.",
    "tip": "Launch the boat only in calm weather, with a boat that is truly ready and a route you understand."
+  },
+  {
+   "title": "Volcanic eruption",
+   "text": "The mountain gave no second chance. Hot rock and ash swallowed you on the slopes of the Eternal Crater.",
+   "tip": "Ground tremors and gray smoke over the crater warn of an eruption within a day or two. Stay away from the Eternal Crater and the land around it until the ash settles, or shelter in the cave."
   }
  ]
 }

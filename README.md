@@ -137,7 +137,7 @@ event cerita, predator, dan event acak. UI dan peta digambar ulang dari state ba
   dan badai besar hari ke-15 yang mengubah peta.
 - 49 item dan 6 bangunan, 26 resep, alat yang aus dan bisa diperbaiki, bangunan basis, rak, jatah sekutu.
 - 7 jenis cuaca dengan efek nyata, 5 predator dengan encounter berbasis pilihan.
-- 65 event dan 39 topik dialog, radio, dan kenangan, semuanya dari JSON, dengan biaya, risiko, efek
+- 73 event dan 39 topik dialog, radio, dan kenangan, semuanya dari JSON, dengan biaya, risiko, efek
   langsung, efek tertunda, relasi, Jejak, dan quest.
 - Sari, Pak Mat, Kapten Rendra, Sinyal, dan Nadia, masing-masing dengan jalur cerita dan pengaruh
   pada gameplay. Relasi Trust, Doubt, Bond dan Jejak Manusiawi, Pragmatis, Pemberontak.
@@ -153,6 +153,9 @@ event cerita, predator, dan event acak. UI dan peta digambar ulang dari state ba
 - Sejak 1.2.0 (permintaan pemilik 2 Des 2026): bagian "Review" di Menu setelah pernah main, review
   pemain hanya untuk pemilik.
 - Sejak 1.4.0 (permintaan pemilik 2 Des 2026): jumlah pemain bulat di layar judul.
+- Sejak 1.5.0 (masukan pemain 2 Des 2026): aksi Ambil air dan Rebus air (ember 4 sekaligus), energi
+  aksi lebih hemat dan tampil di tombol, bencana (letusan Kawah Abadi dengan tanda gempa, hujan abu,
+  longsor, angin badai, petir), serta komodo dan kawanan monyet.
 - Bisa dimainkan offline (service worker) dan di HP (portrait dan landscape).
 
 ## Test

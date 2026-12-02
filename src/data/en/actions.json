@@ -98,5 +98,9 @@
  "d_moral": {
   "name": "Moral choice",
   "desc": "Appears when a decision cannot wait."
+ },
+ "ambil_air": {
+  "name": "Fetch water",
+  "desc": "Fetch fresh water from a stream, well, or swamp. A bucket lets you carry four at once. Boil it on the campfire before drinking."
  }
 }

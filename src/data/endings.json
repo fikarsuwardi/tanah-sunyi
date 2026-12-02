@@ -1,142 +1,210 @@
 {
-  "endings": [
-    {
-      "id": "pulang_sendiri", "title": "Pulang Sendiri", "tone": "Penuh rasa bersalah",
-      "text": [
-        "Laut terbuka menyambutmu dengan sunyi. Seruni mengecil di belakang, lalu menjadi garis, lalu hilang.",
-        "Tiga hari kemudian sebuah kapal patroli menemukanmu. Mereka bertanya apakah ada orang lain. Kamu membuka mulut, dan untuk sesaat tidak ada suara yang keluar.",
-        "Nadia memelukmu di pelabuhan Makassar. Di dalam pelukan itu, kamu masih mendengar ombak Seruni, dan nama-nama yang tidak kamu bawa pulang."
-      ],
-      "variants": {
-        "ditinggal": "Kamu tahu mereka masih di sana, menunggu di dekat api yang perlahan padam. Kamu memilih alat dan jalan keluar lebih dulu. Lagi.",
-        "semua_mati": "Tidak ada lagi yang bisa kamu bawa. Pulau itu mengambil mereka satu per satu, dan kamu yang tersisa harus menanggung sisanya.",
-        "tak_bertemu": "Kamu tidak pernah benar-benar mencari mereka. Kadang, di malam hari, kamu bertanya-tanya siapa yang masih hidup di sana."
-      },
-      "howTo": "Tinggalkan pulau tanpa sekutu, setelah cukup tahu kebenaran tentang Candra."
-    },
-    {
-      "id": "pulang_bersama", "title": "Pulang Bersama", "tone": "Hangat, tidak sempurna",
-      "text": [
-        "Perahu kecil itu terlalu penuh dan terlalu lambat, tapi tidak ada yang mengeluh. {sekutu} duduk berdempetan denganmu, berbagi air terakhir seperti berbagi doa.",
-        "Kalian bergantian mendayung dan berjaga. Saat lampu kapal nelayan terlihat di cakrawala hari kedua, tidak ada yang bersorak. Kalian hanya saling menatap, dan tertawa seperti orang bodoh.",
-        "Tidak semua luka sembuh. Tidak semua pertanyaan terjawab. Tapi kamu tidak pulang sendirian, dan kali ini kamu memilih orang lebih dulu."
-      ],
-      "variants": {
-        "candra_mati": "Di belakang kalian, langit di atas Seruni kembali biru. Untuk pertama kalinya sejak 1987, malam di pulau itu akan penuh bintang.",
-        "candra_aktif": "Di belakang kalian, cahaya ungu masih berdenyut di atas kawah. Kalian selamat. Pulau itu belum."
-      },
-      "howTo": "Tinggalkan pulau bersama minimal dua sekutu yang masih hidup dan percaya padamu."
-    },
-    {
-      "id": "sinyal_terakhir", "title": "Sinyal Terakhir", "tone": "Heroik dan tragis",
-      "text": [
-        "Pintu INTI menutup di belakangmu. Di dalam, kristal resonator berdengung seperti paduan suara yang tidak punya mulut.",
-        "Kamu tahu urutannya. Kamu teknisi. Kamu selalu tahu urutannya. Satu per satu kamu putus jalurnya, sementara Sinyal berbicara dengan suara Nadia, lalu suaramu sendiri, lalu tidak dengan suara siapa pun.",
-        "Di luar, badai anomali runtuh menjadi hujan biasa. Untuk pertama kalinya dalam empat puluh empat tahun, langit di atas Seruni penuh bintang. Kamu tidak melihatnya. Tapi kamu memilih orang, bukan alat. Akhirnya."
-      ],
-      "variants": {
-        "ada_sekutu": "Bertahun-tahun kemudian, sebuah buku terbit dengan judul nama pulau itu. Halaman persembahannya hanya berisi satu kalimat: untuk Arun, yang tetap tinggal agar kami bisa pulang.",
-        "sendiri": "Tidak ada yang menyaksikan. Tapi di Makassar, Nadia terbangun tengah malam dengan suara kakaknya di kepala, mengucapkan selamat tinggal."
-      },
-      "howTo": "Hentikan Candra dengan tanganmu sendiri di inti Kawah Abadi, saat tidak ada cara lain."
-    },
-    {
-      "id": "kebenaran_terbuka", "title": "Kebenaran Terbuka", "tone": "Politis dan berisiko",
-      "text": [
-        "Data inti Candra menyebar dalam empat puluh delapan jam: laporan 1987, nama-nama penduduk desa, kontrak pengiriman inti resonator baru dengan Nusantara-7.",
-        "Ada sidang. Ada bantahan. Ada orang-orang berjas yang mengetuk pintu rumahmu pada jam yang salah. Nadia ikut bersaksi, suaranya bergetar tapi tidak berhenti.",
-        "Kebenaran tidak mengembalikan siapa pun. Tapi Pulau Seruni kini ada di peta, dan namanya diucapkan di gedung-gedung yang dulu memilih melupakannya."
-      ],
-      "variants": {
-        "rendra_bersaksi": "Kapten Rendra bersaksi di hari ketiga sidang. Ia kehilangan lisensinya, dan mendapatkan kembali tidurnya.",
-        "rendra_tidak": "Nama Kapten Rendra muncul di setiap halaman kontrak. Ia tidak pernah ada di ruang sidang untuk membela diri."
-      },
-      "howTo": "Bawa Data inti Candra keluar dari pulau dan pilih untuk mempublikasikannya."
-    },
-    {
-      "id": "pulau_dilindungi", "title": "Pulau yang Dilindungi", "tone": "Melankolis dan ekologis",
-      "text": [
-        "Candra diam. Air rawa berhenti berpendar dalam seminggu. Kupu-kupu kembali ke langit-langit gua dalam jumlah yang belum pernah Sari lihat.",
-        "Sari dan Pak Mat memilih tinggal. Seseorang harus menjaga pulau ini dari kapal berikutnya yang datang membawa kontrak, kata Pak Mat. Seseorang harus mencatat bagaimana alam menyembuhkan diri, kata Sari.",
-        "Seruni tidak membutuhkan penyelamat. Ia hanya membutuhkan saksi."
-      ],
-      "variants": {
-        "arun_tinggal": "Kamu tetap tinggal. Kamu memperbaiki menara tua menjadi stasiun cuaca dan mengirim satu pesan ke Makassar setiap bulan purnama. Nadia selalu membalas.",
-        "arun_pergi": "Kamu pergi dengan perahu kecil itu, membawa surat-surat mereka untuk dunia luar. Setiap tahun, di hari yang sama, kamu kembali membawa garam, obat, dan kabar."
-      },
-      "howTo": "Hentikan Candra dari ruang kendali, jaga Sari dan Pak Mat tetap hidup, dan dengarkan keinginan mereka untuk tinggal."
-    },
-    {
-      "id": "korban_berikutnya", "title": "Korban Berikutnya", "tone": "Gelap dan menggantung",
-      "text": [
-        "Kamu selamat. Itu yang mereka katakan di berita: satu penyintas dari Nusantara-7, kecelakaan akibat badai magnetik, tragedi alam.",
-        "Kamu tidak membantahnya. Kamu tidak cukup tahu untuk membantahnya, atau kamu memilih untuk tidak tahu.",
-        "Enam bulan kemudian, kapal lain berlayar ke Kepulauan Karuna membawa kargo tersegel. Di Seruni, cahaya ungu berdenyut pelan di atas kawah, menunggu."
-      ],
-      "variants": {
-        "sinyal_dipakai": "Kadang, saat radio di rumahmu berdesis, kamu mendengar suaramu sendiri memanggil nama seseorang. Sinyal menyimpan semua yang pernah ia dengar.",
-        "biasa": "Kadang kamu bermimpi tentang langit tanpa bintang, dan terbangun dengan perasaan bahwa seseorang di sana sedang menghitung hari di batang pohon."
-      },
-      "howTo": "Tinggalkan pulau tanpa membongkar kebenaran, sementara Candra tetap aktif."
-    },
-    {
-      "id": "berdua", "title": "Dua Orang di Laut", "tone": "Sunyi dan tabah",
-      "text": [
-        "Hanya kalian berdua di perahu itu: kamu dan {sekutu}. Cukup ruang untuk diam, cukup ruang untuk kenangan tentang yang tidak ikut.",
-        "Kalian bergantian tidur. Saat malam terlalu panjang, kalian bercerita. Tentang rumah, tentang orang-orang yang menunggu, tentang pulau yang perlahan menjadi mimpi.",
-        "Kalian selamat. Setengah dari sesuatu, kata {sekutu} saat kapal penyelamat menarik kalian naik. Kamu mengangguk. Setengah lebih baik daripada tidak sama sekali."
-      ],
-      "variants": {
-        "candra_mati": "Langit di belakang kalian bersih. Apa pun yang kalian tinggalkan di Seruni, setidaknya Candra tidak lagi menunggu korban.",
-        "candra_aktif": "Di belakang kalian, cahaya ungu masih berdenyut. Kalian berdua tahu ceritanya. Pertanyaannya, apakah dunia mau mendengar."
-      },
-      "howTo": "Tinggalkan pulau bersama tepat satu sekutu."
-    }
-  ],
-  "epilog": {
-    "sari_ikut": "Sari kembali ke laboratoriumnya dan menerbitkan penelitian tentang air Seruni. Ia mengirimimu satu foto setiap tahun: terumbu karang yang tumbuh kembali.",
-    "sari_tinggal": "Sari tinggal di Seruni dengan buku catatan dan stasiun cuaca kecil. Ia menamai satu spesies kupu-kupu baru dengan namamu.",
-    "sari_mati": "Sari dimakamkan di bawah pohon tua di Hutan Seruni, di samping goresan hitungan hari yang tidak pernah selesai.",
-    "sari_ditinggal": "Tidak ada yang tahu apa yang terjadi pada Sari setelah perahu itu pergi. Kamu juga tidak berani mencari tahu.",
-    "sari_tak_bertemu": "Seorang biolog bernama Sari Rahmadani tercatat hilang bersama Nusantara-7. Kamu tidak pernah tahu bahwa ia sempat hidup tiga minggu di rawa.",
-    "pakmat_ikut": "Pak Mat melihat kota untuk pertama kalinya dalam empat puluh tahun. Ia membenci semuanya, kecuali kopi dan cucu-cucu tetangga yang memanggilnya Atok.",
-    "pakmat_tinggal": "Pak Mat tetap di desanya, menyanyikan lagu lama untuk laut setiap senja. Ia akhirnya meninggal dengan tenang, di rumah yang jendelanya selalu bersih.",
-    "pakmat_mati": "Pak Mat dikuburkan di surau tua, di bawah nama-nama tahun 1987. Namanya kini ada di sana juga.",
-    "pakmat_ditinggal": "Pak Mat berdiri di dermaga desa saat perahu itu menjauh. Ia tidak melambai.",
-    "pakmat_tak_bertemu": "Di desa terlantar, satu lampu minyak terus menyala, menunggu seseorang yang tidak pernah datang.",
-    "rendra_ikut": "Kapten Rendra menyerahkan diri ke otoritas pelayaran seminggu setelah kembali. Ia menyebutnya membayar utang.",
-    "rendra_mati": "Kapten Rendra tidak pernah meninggalkan Seruni. Pulau itu menyimpan rahasianya bersama rahasia Candra.",
-    "rendra_ditinggal": "Kapten Rendra menunggu di menara Tebing Angin, menatap laut, menunggu kapal yang ia tahu tidak akan datang untuknya.",
-    "rendra_tak_bertemu": "Jejak sepatu bot di Pantai Karam tidak pernah kamu ikuti sampai ujungnya.",
-    "nadia_tahu": "Nadia mengakui segalanya: ia pernah menganalisis data Candra, ia tahu risikonya, dan pesan terakhirnya di arsip itu adalah caranya meminta maaf.",
-    "nadia_tidak": "Kamu tidak pernah tahu bahwa nama adikmu tersimpan di arsip Candra. Mungkin itu lebih baik. Mungkin juga tidak.",
-    "sinyal_mati": "Sinyal diam. Kadang kamu merindukan suaranya, dan itu membuatmu takut.",
-    "sinyal_aktif": "Sinyal masih menyiarkan di frekuensi yang sama, meniru suara-suara yang pernah ia dengar. Termasuk suaramu."
+ "endings": [
+  {
+   "id": "pulang_sendiri",
+   "title": "Pulang Sendiri",
+   "tone": "Penuh rasa bersalah",
+   "text": [
+    "Laut terbuka menyambutmu dengan sunyi. Seruni mengecil di belakang, lalu menjadi garis, lalu hilang.",
+    "Tiga hari kemudian sebuah kapal patroli menemukanmu. Mereka bertanya apakah ada orang lain. Kamu membuka mulut, dan untuk sesaat tidak ada suara yang keluar.",
+    "Nadia memelukmu di pelabuhan Makassar. Di dalam pelukan itu, kamu masih mendengar ombak Seruni, dan nama-nama yang tidak kamu bawa pulang."
+   ],
+   "variants": {
+    "ditinggal": "Kamu tahu mereka masih di sana, menunggu di dekat api yang perlahan padam. Kamu memilih alat dan jalan keluar lebih dulu. Lagi.",
+    "semua_mati": "Tidak ada lagi yang bisa kamu bawa. Pulau itu mengambil mereka satu per satu, dan kamu yang tersisa harus menanggung sisanya.",
+    "tak_bertemu": "Kamu tidak pernah benar-benar mencari mereka. Kadang, di malam hari, kamu bertanya-tanya siapa yang masih hidup di sana."
+   },
+   "howTo": "Tinggalkan pulau tanpa sekutu, setelah cukup tahu kebenaran tentang Candra."
   },
-  "deaths": [
-    { "cause": "dehidrasi", "title": "Dehidrasi", "text": "Tubuhmu berhenti berkeringat lebih dulu, lalu berhenti berpikir jernih. Kamu jatuh di pasir hitam dan tidak bangun lagi.",
-      "tip": "Air lebih penting dari makanan. Bangun penampung hujan sejak hari pertama dan jangan pernah bepergian jauh tanpa cadangan air. Kelapa di pantai adalah penyelamat di hari-hari awal." },
-    { "cause": "kelaparan", "title": "Kelaparan", "text": "Tenagamu habis sebelum harimu. Setiap langkah terasa seperti mendaki, sampai kamu tidak bisa melangkah lagi.",
-      "tip": "Buat kail dan tombak sejak awal. Ikan di Teluk Bulan pulih setiap hari. Masak makanan agar lebih mengenyangkan, dan asapi daging agar tidak busuk." },
-    { "cause": "hipotermia", "title": "Hipotermia", "text": "Dingin masuk pelan-pelan, sampai menggigil pun berhenti. Kamu tertidur di bawah hujan dan tidak merasakan apa-apa lagi.",
-      "tip": "Shelter dan api unggun adalah perbedaan antara malam yang dingin dan malam yang mematikan. Tambal pakaian dan jangan tidur di luar saat hujan deras atau badai." },
-    { "cause": "heatstroke", "title": "Heatstroke", "text": "Panas menekan kepalamu seperti tangan. Dunia berputar, lalu putih, lalu tidak ada.",
-      "tip": "Kawah Abadi dan siang yang cerah sangat panas. Datang di pagi atau sore hari, bawa air, dan jangan berlama-lama." },
-    { "cause": "infeksi", "title": "Infeksi", "text": "Luka kecil itu membengkak, memerah, lalu meracuni darahmu. Demam membawamu pergi dalam diam.",
-      "tip": "Rawat luka segera dengan obat atau herbal. Jaga kebersihan: mandi di air bersih dan hindari berlama-lama di rawa saat terluka. Sari bisa mengajarkan ramuan herbal." },
-    { "cause": "keracunan", "title": "Keracunan", "text": "Perutmu terbakar, lalu tubuhmu menolak segalanya, termasuk air. Racun menang.",
-      "tip": "Rebus air sebelum diminum dan masak makanan sebelum dimakan. Beri hutan aman hanya bila kamu tahu jenisnya." },
-    { "cause": "predator", "title": "Diserang predator", "text": "Pulau ini punya pemburu yang lebih sabar darimu. Pertarungan terakhir terlalu cepat untuk diingat.",
-      "tip": "Bawa obor saat bepergian sore dan malam. Tombak membuka pilihan melawan. Bila tubuhmu sudah lemah, pilih jalan aman: lempar makanan atau menghindar." },
-    { "cause": "luka", "title": "Luka parah", "text": "Darah yang hilang tidak pernah kembali. Kamu terlalu lemah untuk merawat dirimu sendiri.",
-      "tip": "Luka terbuka menguras kesehatan setiap fase. Obati secepatnya, dan istirahat sampai pulih sebelum perjalanan jauh." },
-    { "cause": "gas", "title": "Gas vulkanik", "text": "Udara kawah terasa manis sesaat, lalu paru-parumu menolak bernapas.",
-      "tip": "Buat masker kain sebelum ke Kawah Abadi, dan tinggalkan kawah begitu napas terasa berat." },
-    { "cause": "badai", "title": "Ditelan badai", "text": "Angin dan air tidak membedakan manusia dan ranting. Badai membawamu pergi.",
-      "tip": "Jangan bepergian jauh saat badai atau gelombang ekstrem. Tunggu di shelter. Badai besar selalu didahului peringatan." },
-    { "cause": "anomali", "title": "Malam Tanpa Bintang", "text": "Langit menjadi hitam pekat. Bintang padam satu per satu, lalu kesadaranmu. Badai anomali menelan Seruni, dan kamu masih di sana.",
-      "tip": "Badai anomali datang di akhir hari ke-30. Perbaiki perahu, pasang suar, atau hentikan Candra sebelum waktunya habis." },
-    { "cause": "tenggelam", "title": "Tenggelam", "text": "Arus Selat Karam memeluk perahumu, lalu menarikmu ke bawah. Laut tidak pernah mengembalikan apa yang ia ambil.",
-      "tip": "Turunkan perahu hanya saat cuaca tenang, dengan perahu yang benar-benar siap dan jalur yang kamu pahami." }
-  ]
+  {
+   "id": "pulang_bersama",
+   "title": "Pulang Bersama",
+   "tone": "Hangat, tidak sempurna",
+   "text": [
+    "Perahu kecil itu terlalu penuh dan terlalu lambat, tapi tidak ada yang mengeluh. {sekutu} duduk berdempetan denganmu, berbagi air terakhir seperti berbagi doa.",
+    "Kalian bergantian mendayung dan berjaga. Saat lampu kapal nelayan terlihat di cakrawala hari kedua, tidak ada yang bersorak. Kalian hanya saling menatap, dan tertawa seperti orang bodoh.",
+    "Tidak semua luka sembuh. Tidak semua pertanyaan terjawab. Tapi kamu tidak pulang sendirian, dan kali ini kamu memilih orang lebih dulu."
+   ],
+   "variants": {
+    "candra_mati": "Di belakang kalian, langit di atas Seruni kembali biru. Untuk pertama kalinya sejak 1987, malam di pulau itu akan penuh bintang.",
+    "candra_aktif": "Di belakang kalian, cahaya ungu masih berdenyut di atas kawah. Kalian selamat. Pulau itu belum."
+   },
+   "howTo": "Tinggalkan pulau bersama minimal dua sekutu yang masih hidup dan percaya padamu."
+  },
+  {
+   "id": "sinyal_terakhir",
+   "title": "Sinyal Terakhir",
+   "tone": "Heroik dan tragis",
+   "text": [
+    "Pintu INTI menutup di belakangmu. Di dalam, kristal resonator berdengung seperti paduan suara yang tidak punya mulut.",
+    "Kamu tahu urutannya. Kamu teknisi. Kamu selalu tahu urutannya. Satu per satu kamu putus jalurnya, sementara Sinyal berbicara dengan suara Nadia, lalu suaramu sendiri, lalu tidak dengan suara siapa pun.",
+    "Di luar, badai anomali runtuh menjadi hujan biasa. Untuk pertama kalinya dalam empat puluh empat tahun, langit di atas Seruni penuh bintang. Kamu tidak melihatnya. Tapi kamu memilih orang, bukan alat. Akhirnya."
+   ],
+   "variants": {
+    "ada_sekutu": "Bertahun-tahun kemudian, sebuah buku terbit dengan judul nama pulau itu. Halaman persembahannya hanya berisi satu kalimat: untuk Arun, yang tetap tinggal agar kami bisa pulang.",
+    "sendiri": "Tidak ada yang menyaksikan. Tapi di Makassar, Nadia terbangun tengah malam dengan suara kakaknya di kepala, mengucapkan selamat tinggal."
+   },
+   "howTo": "Hentikan Candra dengan tanganmu sendiri di inti Kawah Abadi, saat tidak ada cara lain."
+  },
+  {
+   "id": "kebenaran_terbuka",
+   "title": "Kebenaran Terbuka",
+   "tone": "Politis dan berisiko",
+   "text": [
+    "Data inti Candra menyebar dalam empat puluh delapan jam: laporan 1987, nama-nama penduduk desa, kontrak pengiriman inti resonator baru dengan Nusantara-7.",
+    "Ada sidang. Ada bantahan. Ada orang-orang berjas yang mengetuk pintu rumahmu pada jam yang salah. Nadia ikut bersaksi, suaranya bergetar tapi tidak berhenti.",
+    "Kebenaran tidak mengembalikan siapa pun. Tapi Pulau Seruni kini ada di peta, dan namanya diucapkan di gedung-gedung yang dulu memilih melupakannya."
+   ],
+   "variants": {
+    "rendra_bersaksi": "Kapten Rendra bersaksi di hari ketiga sidang. Ia kehilangan lisensinya, dan mendapatkan kembali tidurnya.",
+    "rendra_tidak": "Nama Kapten Rendra muncul di setiap halaman kontrak. Ia tidak pernah ada di ruang sidang untuk membela diri."
+   },
+   "howTo": "Bawa Data inti Candra keluar dari pulau dan pilih untuk mempublikasikannya."
+  },
+  {
+   "id": "pulau_dilindungi",
+   "title": "Pulau yang Dilindungi",
+   "tone": "Melankolis dan ekologis",
+   "text": [
+    "Candra diam. Air rawa berhenti berpendar dalam seminggu. Kupu-kupu kembali ke langit-langit gua dalam jumlah yang belum pernah Sari lihat.",
+    "Sari dan Pak Mat memilih tinggal. Seseorang harus menjaga pulau ini dari kapal berikutnya yang datang membawa kontrak, kata Pak Mat. Seseorang harus mencatat bagaimana alam menyembuhkan diri, kata Sari.",
+    "Seruni tidak membutuhkan penyelamat. Ia hanya membutuhkan saksi."
+   ],
+   "variants": {
+    "arun_tinggal": "Kamu tetap tinggal. Kamu memperbaiki menara tua menjadi stasiun cuaca dan mengirim satu pesan ke Makassar setiap bulan purnama. Nadia selalu membalas.",
+    "arun_pergi": "Kamu pergi dengan perahu kecil itu, membawa surat-surat mereka untuk dunia luar. Setiap tahun, di hari yang sama, kamu kembali membawa garam, obat, dan kabar."
+   },
+   "howTo": "Hentikan Candra dari ruang kendali, jaga Sari dan Pak Mat tetap hidup, dan dengarkan keinginan mereka untuk tinggal."
+  },
+  {
+   "id": "korban_berikutnya",
+   "title": "Korban Berikutnya",
+   "tone": "Gelap dan menggantung",
+   "text": [
+    "Kamu selamat. Itu yang mereka katakan di berita: satu penyintas dari Nusantara-7, kecelakaan akibat badai magnetik, tragedi alam.",
+    "Kamu tidak membantahnya. Kamu tidak cukup tahu untuk membantahnya, atau kamu memilih untuk tidak tahu.",
+    "Enam bulan kemudian, kapal lain berlayar ke Kepulauan Karuna membawa kargo tersegel. Di Seruni, cahaya ungu berdenyut pelan di atas kawah, menunggu."
+   ],
+   "variants": {
+    "sinyal_dipakai": "Kadang, saat radio di rumahmu berdesis, kamu mendengar suaramu sendiri memanggil nama seseorang. Sinyal menyimpan semua yang pernah ia dengar.",
+    "biasa": "Kadang kamu bermimpi tentang langit tanpa bintang, dan terbangun dengan perasaan bahwa seseorang di sana sedang menghitung hari di batang pohon."
+   },
+   "howTo": "Tinggalkan pulau tanpa membongkar kebenaran, sementara Candra tetap aktif."
+  },
+  {
+   "id": "berdua",
+   "title": "Dua Orang di Laut",
+   "tone": "Sunyi dan tabah",
+   "text": [
+    "Hanya kalian berdua di perahu itu: kamu dan {sekutu}. Cukup ruang untuk diam, cukup ruang untuk kenangan tentang yang tidak ikut.",
+    "Kalian bergantian tidur. Saat malam terlalu panjang, kalian bercerita. Tentang rumah, tentang orang-orang yang menunggu, tentang pulau yang perlahan menjadi mimpi.",
+    "Kalian selamat. Setengah dari sesuatu, kata {sekutu} saat kapal penyelamat menarik kalian naik. Kamu mengangguk. Setengah lebih baik daripada tidak sama sekali."
+   ],
+   "variants": {
+    "candra_mati": "Langit di belakang kalian bersih. Apa pun yang kalian tinggalkan di Seruni, setidaknya Candra tidak lagi menunggu korban.",
+    "candra_aktif": "Di belakang kalian, cahaya ungu masih berdenyut. Kalian berdua tahu ceritanya. Pertanyaannya, apakah dunia mau mendengar."
+   },
+   "howTo": "Tinggalkan pulau bersama tepat satu sekutu."
+  }
+ ],
+ "epilog": {
+  "sari_ikut": "Sari kembali ke laboratoriumnya dan menerbitkan penelitian tentang air Seruni. Ia mengirimimu satu foto setiap tahun: terumbu karang yang tumbuh kembali.",
+  "sari_tinggal": "Sari tinggal di Seruni dengan buku catatan dan stasiun cuaca kecil. Ia menamai satu spesies kupu-kupu baru dengan namamu.",
+  "sari_mati": "Sari dimakamkan di bawah pohon tua di Hutan Seruni, di samping goresan hitungan hari yang tidak pernah selesai.",
+  "sari_ditinggal": "Tidak ada yang tahu apa yang terjadi pada Sari setelah perahu itu pergi. Kamu juga tidak berani mencari tahu.",
+  "sari_tak_bertemu": "Seorang biolog bernama Sari Rahmadani tercatat hilang bersama Nusantara-7. Kamu tidak pernah tahu bahwa ia sempat hidup tiga minggu di rawa.",
+  "pakmat_ikut": "Pak Mat melihat kota untuk pertama kalinya dalam empat puluh tahun. Ia membenci semuanya, kecuali kopi dan cucu-cucu tetangga yang memanggilnya Atok.",
+  "pakmat_tinggal": "Pak Mat tetap di desanya, menyanyikan lagu lama untuk laut setiap senja. Ia akhirnya meninggal dengan tenang, di rumah yang jendelanya selalu bersih.",
+  "pakmat_mati": "Pak Mat dikuburkan di surau tua, di bawah nama-nama tahun 1987. Namanya kini ada di sana juga.",
+  "pakmat_ditinggal": "Pak Mat berdiri di dermaga desa saat perahu itu menjauh. Ia tidak melambai.",
+  "pakmat_tak_bertemu": "Di desa terlantar, satu lampu minyak terus menyala, menunggu seseorang yang tidak pernah datang.",
+  "rendra_ikut": "Kapten Rendra menyerahkan diri ke otoritas pelayaran seminggu setelah kembali. Ia menyebutnya membayar utang.",
+  "rendra_mati": "Kapten Rendra tidak pernah meninggalkan Seruni. Pulau itu menyimpan rahasianya bersama rahasia Candra.",
+  "rendra_ditinggal": "Kapten Rendra menunggu di menara Tebing Angin, menatap laut, menunggu kapal yang ia tahu tidak akan datang untuknya.",
+  "rendra_tak_bertemu": "Jejak sepatu bot di Pantai Karam tidak pernah kamu ikuti sampai ujungnya.",
+  "nadia_tahu": "Nadia mengakui segalanya: ia pernah menganalisis data Candra, ia tahu risikonya, dan pesan terakhirnya di arsip itu adalah caranya meminta maaf.",
+  "nadia_tidak": "Kamu tidak pernah tahu bahwa nama adikmu tersimpan di arsip Candra. Mungkin itu lebih baik. Mungkin juga tidak.",
+  "sinyal_mati": "Sinyal diam. Kadang kamu merindukan suaranya, dan itu membuatmu takut.",
+  "sinyal_aktif": "Sinyal masih menyiarkan di frekuensi yang sama, meniru suara-suara yang pernah ia dengar. Termasuk suaramu."
+ },
+ "deaths": [
+  {
+   "cause": "dehidrasi",
+   "title": "Dehidrasi",
+   "text": "Tubuhmu berhenti berkeringat lebih dulu, lalu berhenti berpikir jernih. Kamu jatuh di pasir hitam dan tidak bangun lagi.",
+   "tip": "Air lebih penting dari makanan. Bangun penampung hujan sejak hari pertama dan jangan pernah bepergian jauh tanpa cadangan air. Kelapa di pantai adalah penyelamat di hari-hari awal."
+  },
+  {
+   "cause": "kelaparan",
+   "title": "Kelaparan",
+   "text": "Tenagamu habis sebelum harimu. Setiap langkah terasa seperti mendaki, sampai kamu tidak bisa melangkah lagi.",
+   "tip": "Buat kail dan tombak sejak awal. Ikan di Teluk Bulan pulih setiap hari. Masak makanan agar lebih mengenyangkan, dan asapi daging agar tidak busuk."
+  },
+  {
+   "cause": "hipotermia",
+   "title": "Hipotermia",
+   "text": "Dingin masuk pelan-pelan, sampai menggigil pun berhenti. Kamu tertidur di bawah hujan dan tidak merasakan apa-apa lagi.",
+   "tip": "Shelter dan api unggun adalah perbedaan antara malam yang dingin dan malam yang mematikan. Tambal pakaian dan jangan tidur di luar saat hujan deras atau badai."
+  },
+  {
+   "cause": "heatstroke",
+   "title": "Heatstroke",
+   "text": "Panas menekan kepalamu seperti tangan. Dunia berputar, lalu putih, lalu tidak ada.",
+   "tip": "Kawah Abadi dan siang yang cerah sangat panas. Datang di pagi atau sore hari, bawa air, dan jangan berlama-lama."
+  },
+  {
+   "cause": "infeksi",
+   "title": "Infeksi",
+   "text": "Luka kecil itu membengkak, memerah, lalu meracuni darahmu. Demam membawamu pergi dalam diam.",
+   "tip": "Rawat luka segera dengan obat atau herbal. Jaga kebersihan: mandi di air bersih dan hindari berlama-lama di rawa saat terluka. Sari bisa mengajarkan ramuan herbal."
+  },
+  {
+   "cause": "keracunan",
+   "title": "Keracunan",
+   "text": "Perutmu terbakar, lalu tubuhmu menolak segalanya, termasuk air. Racun menang.",
+   "tip": "Rebus air sebelum diminum dan masak makanan sebelum dimakan. Beri hutan aman hanya bila kamu tahu jenisnya."
+  },
+  {
+   "cause": "predator",
+   "title": "Diserang predator",
+   "text": "Pulau ini punya pemburu yang lebih sabar darimu. Pertarungan terakhir terlalu cepat untuk diingat.",
+   "tip": "Bawa obor saat bepergian sore dan malam. Tombak membuka pilihan melawan. Bila tubuhmu sudah lemah, pilih jalan aman: lempar makanan atau menghindar."
+  },
+  {
+   "cause": "luka",
+   "title": "Luka parah",
+   "text": "Darah yang hilang tidak pernah kembali. Kamu terlalu lemah untuk merawat dirimu sendiri.",
+   "tip": "Luka terbuka menguras kesehatan setiap fase. Obati secepatnya, dan istirahat sampai pulih sebelum perjalanan jauh."
+  },
+  {
+   "cause": "gas",
+   "title": "Gas vulkanik",
+   "text": "Udara kawah terasa manis sesaat, lalu paru-parumu menolak bernapas.",
+   "tip": "Buat masker kain sebelum ke Kawah Abadi, dan tinggalkan kawah begitu napas terasa berat."
+  },
+  {
+   "cause": "badai",
+   "title": "Ditelan badai",
+   "text": "Angin dan air tidak membedakan manusia dan ranting. Badai membawamu pergi.",
+   "tip": "Jangan bepergian jauh saat badai atau gelombang ekstrem. Tunggu di shelter. Badai besar selalu didahului peringatan."
+  },
+  {
+   "cause": "anomali",
+   "title": "Malam Tanpa Bintang",
+   "text": "Langit menjadi hitam pekat. Bintang padam satu per satu, lalu kesadaranmu. Badai anomali menelan Seruni, dan kamu masih di sana.",
+   "tip": "Badai anomali datang di akhir hari ke-30. Perbaiki perahu, pasang suar, atau hentikan Candra sebelum waktunya habis."
+  },
+  {
+   "cause": "tenggelam",
+   "title": "Tenggelam",
+   "text": "Arus Selat Karam memeluk perahumu, lalu menarikmu ke bawah. Laut tidak pernah mengembalikan apa yang ia ambil.",
+   "tip": "Turunkan perahu hanya saat cuaca tenang, dengan perahu yang benar-benar siap dan jalur yang kamu pahami."
+  },
+  {
+   "cause": "letusan",
+   "title": "Letusan gunung",
+   "text": "Gunung itu tidak memberi kesempatan kedua. Batu dan abu panas menelanmu di lereng Kawah Abadi.",
+   "tip": "Getaran tanah dan asap kelabu di kawah adalah tanda letusan dalam satu atau dua hari. Jauhi Kawah Abadi dan sekitarnya sampai abunya reda, atau berlindung di gua."
+  }
+ ]
 }

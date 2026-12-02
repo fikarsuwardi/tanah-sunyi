@@ -33,7 +33,8 @@ export type DeathCause =
   | 'gas'
   | 'badai'
   | 'anomali'
-  | 'tenggelam';
+  | 'tenggelam'
+  | 'letusan';
 
 export type ItemCategory =
   | 'makanan'

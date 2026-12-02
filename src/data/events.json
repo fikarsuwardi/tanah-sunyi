@@ -5433,5 +5433,613 @@
     }
    }
   ]
+ },
+ {
+  "id": "h_gempa",
+  "type": "lingkungan",
+  "trigger": "phase",
+  "once": true,
+  "weight": 14,
+  "vignette": "kawah",
+  "title": "Tanah Bergetar",
+  "conditions": {
+   "day": [
+    9,
+    25
+   ],
+   "notFlags": [
+    "letusan_terjadi"
+   ]
+  },
+  "text": "Gelas kelapa di dekatmu bergetar sendiri. Lalu tanah ikut bergoyang, pelan dan panjang. Asap di puncak Kawah Abadi berubah dari putih menjadi kelabu pekat, dan burung-burung terbang menjauh dari gunung dalam satu gelombang besar.\n\nGunung ini bangun. Dalam satu atau dua hari, sesuatu akan terjadi.",
+  "choices": [
+   {
+    "id": "siapkan",
+    "text": "Tutup penampung dan persediaan dengan kain",
+    "hint": "Habis satu kain. Air dan simpanan terlindung dari hujan abu.",
+    "cost": {
+     "kain": 1
+    },
+    "success": {
+     "text": "Kamu menutup penampung hujan dan tumpukan persediaan dengan kain yang diikat rapat. Kalau abu turun, setidaknya airmu aman.",
+     "effects": {
+      "flags": [
+       "gempa_kawah",
+       "abu_terlindung"
+      ],
+      "schedule": [
+       {
+        "event": "e_letusan",
+        "days": 2,
+        "phase": "siang"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "catat",
+    "text": "Catat tandanya dan lanjutkan",
+    "hint": "Tanpa persiapan. Jauhi kawah dalam dua hari ke depan.",
+    "success": {
+     "text": "Kamu mengingat arah asap dan menghitung hari. Dua hari. Mungkin kurang.",
+     "effects": {
+      "flags": [
+       "gempa_kawah"
+      ],
+      "schedule": [
+       {
+        "event": "e_letusan",
+        "days": 2,
+        "phase": "siang"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_letusan",
+  "type": "krisis",
+  "trigger": "scheduled",
+  "once": true,
+  "emergency": true,
+  "vignette": "kawah",
+  "title": "Kawah Abadi Meletus",
+  "text": "Ledakan pertama terasa di dada sebelum terdengar di telinga. Tiang asap hitam menjulang dari Kawah Abadi, menyala oranye dari dalam. Batu-batu panas jatuh di lereng, dan di langit, awan abu mulai menutupi matahari.\n\nKamu punya beberapa detik untuk memutuskan.",
+  "effects": {
+   "flags": [
+    "letusan_terjadi",
+    "kawah_tertutup"
+   ],
+   "clearFlags": [
+    "gempa_kawah"
+   ],
+   "structure": {
+    "shelter": -12
+   },
+   "candraAlert": 1,
+   "pool": [
+    {
+     "loc": "hutan_seruni",
+     "item": "kayu",
+     "amount": -6
+    },
+    {
+     "loc": "hutan_seruni",
+     "item": "beri",
+     "amount": -4
+    },
+    {
+     "loc": "kawah_abadi",
+     "item": "belerang",
+     "amount": 4
+    }
+   ],
+   "schedule": [
+    {
+     "event": "e_abu_turun",
+     "days": 0,
+     "phase": "sore"
+    },
+    {
+     "event": "e_abu_reda",
+     "days": 3,
+     "phase": "pagi"
+    }
+   ],
+   "decision": "Terjebak letusan Kawah Abadi"
+  },
+  "choices": [
+   {
+    "id": "lari",
+    "text": "Lari menjauh dari kawah sekuat tenaga",
+    "hint": "Kamu dekat dengan kawah. Gagal berarti terkena batu dan abu panas.",
+    "requires": {
+     "locations": [
+      "kawah_abadi",
+      "fasilitas_candra",
+      "gua_kupu",
+      "tebing_angin"
+     ]
+    },
+    "requireHint": "Kamu sudah cukup jauh dari kawah.",
+    "check": {
+     "base": 0.6,
+     "lowEnergy": -0.2
+    },
+    "success": {
+     "text": "Kamu berlari menuruni lereng sementara batu panas berjatuhan di belakangmu. Napasmu terbakar, tapi kamu selamat.",
+     "effects": {
+      "stats": {
+       "energi": -15
+      },
+      "damage": {
+       "amount": 4,
+       "cause": "letusan"
+      }
+     }
+    },
+    "fail": {
+     "text": "Sebongkah batu panas menghantam bahumu dan abu membakar kulitmu. Kamu terus merangkak sampai udara bisa dihirup lagi.",
+     "effects": {
+      "stats": {
+       "energi": -15
+      },
+      "damage": {
+       "amount": 18,
+       "cause": "letusan"
+      },
+      "addCondition": [
+       "luka"
+      ]
+     }
+    }
+   },
+   {
+    "id": "gua",
+    "text": "Berlindung jauh di dalam gua",
+    "hint": "Gua tebal melindungi dari batu dan abu.",
+    "requires": {
+     "locations": [
+      "gua_kupu"
+     ]
+    },
+    "requireHint": "Kamu tidak sedang di Gua Kupu-Kupu.",
+    "success": {
+     "text": "Kamu meringkuk di ceruk terdalam sementara gunung mengamuk. Kupu-kupu beterbangan panik di atas kepalamu. Gua itu bertahan.",
+     "effects": {
+      "stats": {
+       "energi": -4,
+       "moral": -2
+      }
+     }
+    }
+   },
+   {
+    "id": "kain",
+    "text": "Tutup wajah dengan kain basah dan berlindung",
+    "hint": "Habis satu kain. Menyaring abu panas.",
+    "cost": {
+     "kain": 1
+    },
+    "check": {
+     "base": 0.85
+    },
+    "success": {
+     "text": "Kain basah menyaring abu yang berjatuhan. Matamu perih, tapi paru-parumu selamat.",
+     "effects": {
+      "damage": {
+       "amount": 2,
+       "cause": "letusan"
+      }
+     }
+    },
+    "fail": {
+     "text": "Abu menembus kain. Kamu batuk sampai pandanganmu berkunang.",
+     "effects": {
+      "damage": {
+       "amount": 8,
+       "cause": "letusan"
+      }
+     }
+    }
+   },
+   {
+    "id": "jauh",
+    "text": "Tetap di tempat, jauh dari kawah",
+    "hint": "Kamu cukup jauh. Hanya abu yang akan sampai.",
+    "requires": {
+     "locations": [
+      "pantai_karam",
+      "teluk_bulan",
+      "hutan_seruni",
+      "rawa_hitam",
+      "desa_terlantar",
+      "selat_karam"
+     ]
+    },
+    "requireHint": "Kamu terlalu dekat dengan kawah untuk tetap diam.",
+    "success": {
+     "text": "Dari kejauhan kamu menyaksikan gunung itu memuntahkan api ke langit. Abu kelabu mulai turun seperti salju yang salah.",
+     "effects": {
+      "stats": {
+       "moral": -3,
+       "kebersihan": -8
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_abu_turun",
+  "type": "lingkungan",
+  "trigger": "scheduled",
+  "once": true,
+  "vignette": "kawah",
+  "title": "Hujan Abu",
+  "conditions": {
+   "notFlags": [
+    "abu_terlindung"
+   ]
+  },
+  "text": "Abu halus turun sepanjang sore, menutupi pasir, daun, dan atap basismu. Air di penampung hujan berubah kelabu dan pahit. Semua yang tidak tertutup kini berlapis debu gunung.",
+  "choices": [
+   {
+    "id": "buang",
+    "text": "Buang air yang tercemar abu",
+    "hint": "Air hujan di simpanan hilang, tapi tubuhmu aman.",
+    "success": {
+     "text": "Kamu menuang air kelabu itu ke pasir. Besok kamu harus mencari air lagi.",
+     "effects": {
+      "storage": {
+       "air_hujan": -6
+      },
+      "stats": {
+       "kebersihan": -6
+      }
+     }
+    }
+   },
+   {
+    "id": "saring",
+    "text": "Saring dengan kain dan rebus nanti",
+    "hint": "Habis satu kain. Sebagian air bisa diselamatkan.",
+    "cost": {
+     "kain": 1
+    },
+    "success": {
+     "text": "Kamu menyaring air itu berkali-kali lewat kain. Sebagian masih layak, setelah direbus.",
+     "effects": {
+      "storage": {
+       "air_hujan": -6,
+       "air_kotor": 3
+      },
+      "stats": {
+       "kebersihan": -4
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_abu_reda",
+  "type": "lingkungan",
+  "trigger": "scheduled",
+  "once": true,
+  "vignette": "kawah",
+  "title": "Abu Mereda",
+  "text": "Pagi ini langit kembali biru di atas kawah. Abu sudah dingin dan keras, jalan ke Kawah Abadi bisa dilalui lagi. Di hutan, tanah yang tertutup abu mulai menumbuhkan tunas baru, dan di bibir kawah kristal belerang tumbuh lebih banyak dari sebelumnya.",
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Lanjutkan",
+    "success": {
+     "text": "Gunung itu tidur lagi. Untuk sekarang.",
+     "effects": {
+      "clearFlags": [
+       "kawah_tertutup",
+       "abu_terlindung"
+      ],
+      "pool": [
+       {
+        "loc": "hutan_seruni",
+        "item": "beri",
+        "amount": 6
+       },
+       {
+        "loc": "kawah_abadi",
+        "item": "batu",
+        "amount": 6
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "h_angin_kencang",
+  "type": "lingkungan",
+  "trigger": "travel",
+  "cooldown": 2,
+  "weight": 14,
+  "vignette": "badai",
+  "title": "Angin Kencang",
+  "conditions": {
+   "weather": [
+    "badai"
+   ]
+  },
+  "text": "Angin badai menampar dari samping dan pohon-pohon melengkung seperti busur. Sebatang pohon kelapa tumbang dengan suara seperti tembakan, beberapa langkah di depanmu.",
+  "choices": [
+   {
+    "id": "lindung",
+    "text": "Berlindung di balik batu besar sampai angin reda",
+    "hint": "Aman, tapi menguras tenaga dan membuatmu basah.",
+    "success": {
+     "text": "Kamu menempel di balik batu sampai angin melemah. Basah kuyup dan menggigil, tapi utuh.",
+     "effects": {
+      "stats": {
+       "energi": -6,
+       "suhu": -6
+      }
+     }
+    }
+   },
+   {
+    "id": "terus",
+    "text": "Terus berjalan menembus angin",
+    "hint": "Lebih cepat sampai. Dahan dan pohon tumbang bisa melukai.",
+    "check": {
+     "base": 0.55,
+     "lowEnergy": -0.15
+    },
+    "success": {
+     "text": "Kamu menunduk dan terus melangkah. Ranting beterbangan di sekitarmu, tapi tidak ada yang mengenai.",
+     "effects": {
+      "stats": {
+       "energi": -3
+      }
+     }
+    },
+    "fail": {
+     "text": "Dahan patah menghantam punggungmu dan kamu tersungkur ke lumpur.",
+     "effects": {
+      "damage": {
+       "amount": 10,
+       "cause": "badai"
+      },
+      "addCondition": [
+       "luka"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "h_petir",
+  "type": "lingkungan",
+  "trigger": "action",
+  "cooldown": 3,
+  "weight": 12,
+  "vignette": "badai",
+  "title": "Petir",
+  "conditions": {
+   "weather": [
+    "badai"
+   ],
+   "locations": [
+    "tebing_angin",
+    "pantai_karam",
+    "selat_karam",
+    "kawah_abadi",
+    "teluk_bulan"
+   ]
+  },
+  "text": "Rambut di lenganmu berdiri. Udara berbau logam. Sepersekian detik kemudian petir menyambar tanah terbuka tak jauh darimu, dan dunia menjadi putih.",
+  "choices": [
+   {
+    "id": "tiarap",
+    "text": "Jongkok rendah, jauhi benda tinggi",
+    "hint": "Cara paling aman di tempat terbuka.",
+    "check": {
+     "base": 0.85
+    },
+    "success": {
+     "text": "Kamu jongkok rapat dengan kaki menempel. Petir berikutnya menyambar menara dan batu, bukan kamu.",
+     "effects": {
+      "stats": {
+       "energi": -3
+      }
+     }
+    },
+    "fail": {
+     "text": "Sambaran kedua cukup dekat untuk melemparkanmu ke tanah. Telingamu berdenging lama sekali.",
+     "effects": {
+      "damage": {
+       "amount": 12,
+       "cause": "badai"
+      }
+     }
+    }
+   },
+   {
+    "id": "lari",
+    "text": "Lari mencari perlindungan",
+    "hint": "Lebih cepat keluar dari bahaya, tapi berlari di tempat terbuka berisiko.",
+    "check": {
+     "base": 0.6
+    },
+    "success": {
+     "text": "Kamu berlari ke bawah tebing yang menjorok. Petir menyambar tempat kamu berdiri tadi.",
+     "effects": {
+      "stats": {
+       "energi": -6
+      }
+     }
+    },
+    "fail": {
+     "text": "Petir menyambar pohon di sebelahmu. Serpihan kayu dan sengatan listrik menjatuhkanmu.",
+     "effects": {
+      "damage": {
+       "amount": 14,
+       "cause": "badai"
+      },
+      "addCondition": [
+       "luka"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_longsor_jalan",
+  "type": "krisis",
+  "trigger": "travel",
+  "cooldown": 8,
+  "weight": 12,
+  "emergency": true,
+  "vignette": "badai",
+  "title": "Longsor Menutup Jalan",
+  "conditions": {
+   "weather": [
+    "hujan_deras",
+    "badai"
+   ],
+   "locations": [
+    "hutan_seruni",
+    "rawa_hitam"
+   ],
+   "day": [
+    4,
+    30
+   ]
+  },
+  "text": "Gemuruh panjang dari lereng. Saat kamu menoleh, separuh bukit sudah meluncur menutup jalan setapak antara Hutan Seruni dan Rawa Hitam. Lumpur, batu, dan pohon tumbang menumpuk setinggi dada.",
+  "choices": [
+   {
+    "id": "kapak",
+    "text": "Bersihkan jalan dengan kapak",
+    "hint": "Butuh kapak batu. Melelahkan, tapi jalan tetap terbuka.",
+    "requires": {
+     "items": {
+      "kapak_batu": 1
+     }
+    },
+    "requireHint": "Kamu tidak membawa kapak.",
+    "success": {
+     "text": "Kamu memotong batang-batang yang tumbang dan menyingkirkan batu satu per satu. Jalan setapak terbuka lagi menjelang gelap.",
+     "effects": {
+      "stats": {
+       "energi": -14
+      },
+      "items": {
+       "kayu": 3
+      }
+     }
+    }
+   },
+   {
+    "id": "gali",
+    "text": "Gali dengan tangan",
+    "hint": "Tanpa alat. Sangat melelahkan dan belum tentu berhasil.",
+    "check": {
+     "base": 0.5,
+     "lowEnergy": -0.2
+    },
+    "success": {
+     "text": "Dengan tangan dan dahan, kamu membuka celah yang cukup untuk lewat. Kukumu patah, tapi jalan terbuka.",
+     "effects": {
+      "stats": {
+       "energi": -20,
+       "kebersihan": -10
+      }
+     }
+    },
+    "fail": {
+     "text": "Tanah terus turun lebih cepat dari yang bisa kamu gali. Kamu menyerah dengan tangan berdarah. Jalan itu harus memutar sekarang.",
+     "effects": {
+      "stats": {
+       "energi": -18
+      },
+      "damage": {
+       "amount": 4,
+       "cause": "luka"
+      },
+      "connection": [
+       {
+        "from": "hutan_seruni",
+        "to": "rawa_hitam",
+        "cost": 3
+       }
+      ],
+      "schedule": [
+       {
+        "event": "e_jalan_dibuka",
+        "days": 3,
+        "phase": "pagi"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "memutar",
+    "text": "Biarkan, ambil jalan memutar",
+    "hint": "Hemat tenaga. Perjalanan Hutan Seruni ke Rawa Hitam jadi tiga aksi selama beberapa hari.",
+    "success": {
+     "text": "Kamu meninggalkan tumpukan lumpur itu. Untuk beberapa hari, jalan ke rawa harus memutar lewat punggung bukit.",
+     "effects": {
+      "connection": [
+       {
+        "from": "hutan_seruni",
+        "to": "rawa_hitam",
+        "cost": 3
+       }
+      ],
+      "schedule": [
+       {
+        "event": "e_jalan_dibuka",
+        "days": 3,
+        "phase": "pagi"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e_jalan_dibuka",
+  "type": "lingkungan",
+  "trigger": "scheduled",
+  "once": false,
+  "vignette": "hutan",
+  "title": "Jalan Terbuka Lagi",
+  "text": "Hujan berhenti beberapa hari, dan lumpur longsoran mengeras. Hewan-hewan sudah membuat jalan setapak baru di atasnya. Jalan antara Hutan Seruni dan Rawa Hitam bisa dilalui seperti biasa.",
+  "choices": [
+   {
+    "id": "ok",
+    "text": "Lanjutkan",
+    "success": {
+     "text": "Satu jalan lagi kembali milikmu.",
+     "effects": {
+      "connection": [
+       {
+        "from": "hutan_seruni",
+        "to": "rawa_hitam",
+        "cost": 1
+       }
+      ]
+     }
+    }
+   }
+  ]
  }
 ]

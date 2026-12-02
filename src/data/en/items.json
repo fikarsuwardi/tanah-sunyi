@@ -117,7 +117,7 @@
  },
  "ember": {
   "name": "Bucket",
-  "desc": "A plastic bucket with a rope handle. Carries more water and boils water in large batches."
+  "desc": "A plastic bucket with a rope handle. Used automatically: Fetch water brings four, and Boil water on the campfire boils four at once."
  },
  "obor": {
   "name": "Torch",

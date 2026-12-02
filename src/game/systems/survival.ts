@@ -77,8 +77,8 @@ export function removeCondition(s: GameState, c: ConditionId): void {
 
 /** Aksi efektif per fase turun saat energi rendah. */
 export function actionsForEnergy(energi: number): number {
-  if (energi >= 30) return 3;
-  if (energi >= 12) return 2;
+  if (energi >= 25) return 3;
+  if (energi >= 10) return 2;
   return 1;
 }
 

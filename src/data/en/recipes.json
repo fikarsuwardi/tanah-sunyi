@@ -70,8 +70,8 @@
   "knowledgeHint": "Requires the proper smoking method. An old fisherman knows how."
  },
  "r_air_matang": {
-  "name": "Boiled water",
-  "desc": "Boil dirty water until it is safe. One container per batch, four if you have a bucket."
+  "name": "Boil water",
+  "desc": "Boil dirty water on the campfire until it is safe to drink. Without a bucket, one container at a time; with a bucket, four at once."
  },
  "r_ramuan": {
   "name": "Herbal remedy",

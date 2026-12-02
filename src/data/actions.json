@@ -4,7 +4,7 @@
   "name": "Jelajah lokasi",
   "icon": "🧭",
   "cost": 1,
-  "energy": 7,
+  "energy": 5,
   "group": "utama",
   "desc": "Telusuri sekitar untuk menemukan jalur, rahasia, dan lokasi baru."
  },
@@ -13,7 +13,7 @@
   "name": "Pergi",
   "icon": "🥾",
   "cost": 1,
-  "energy": 6,
+  "energy": 4,
   "group": "utama",
   "desc": "Berjalan ke lokasi yang terhubung. Jalur jauh memakan lebih banyak aksi."
  },
@@ -22,9 +22,18 @@
   "name": "Kumpulkan resource",
   "icon": "🪵",
   "cost": 1,
-  "energy": 6,
+  "energy": 4,
   "group": "utama",
   "desc": "Ambil bahan dari lokasi ini. Alat yang tepat menambah hasil."
+ },
+ {
+  "id": "ambil_air",
+  "name": "Ambil air",
+  "icon": "🪣",
+  "cost": 1,
+  "energy": 3,
+  "group": "utama",
+  "desc": "Ambil air tawar dari sungai, sumur, atau rawa. Ember membuatmu membawa empat sekaligus. Rebus di api unggun sebelum diminum."
  },
  {
   "id": "minum",
@@ -49,7 +58,7 @@
   "name": "Istirahat",
   "icon": "🌿",
   "cost": 1,
-  "energy": -12,
+  "energy": -15,
   "group": "utama",
   "desc": "Duduk dan atur napas. Memulihkan sedikit tenaga."
  },
@@ -58,7 +67,7 @@
   "name": "Membersihkan diri",
   "icon": "🫧",
   "cost": 1,
-  "energy": 2,
+  "energy": 1,
   "group": "utama",
   "desc": "Mandi dan cuci pakaian di air. Air tawar membersihkan lebih baik daripada air laut."
  },
@@ -76,7 +85,7 @@
   "name": "Membuat api",
   "icon": "🔥",
   "cost": 1,
-  "energy": 5,
+  "energy": 3,
   "group": "utama",
   "desc": "Nyalakan atau tambah kayu di api unggun basis. Hujan membuatnya sulit."
  },
@@ -94,7 +103,7 @@
   "name": "Memancing",
   "icon": "🎣",
   "cost": 1,
-  "energy": 6,
+  "energy": 4,
   "group": "utama",
   "desc": "Tangkap ikan dengan kail, jaring, atau tombak."
  },
@@ -103,7 +112,7 @@
   "name": "Berburu",
   "icon": "🏹",
   "cost": 1,
-  "energy": 12,
+  "energy": 9,
   "group": "utama",
   "desc": "Buru hewan dengan tombak. Hasil besar, risiko besar."
  },
@@ -112,7 +121,7 @@
   "name": "Pasang atau periksa jebakan",
   "icon": "🪤",
   "cost": 1,
-  "energy": 4,
+  "energy": 3,
   "group": "utama",
   "desc": "Pasang perangkap, lalu periksa kemudian. Bekerja saat kamu tidak ada."
  },
@@ -121,7 +130,7 @@
   "name": "Membangun",
   "icon": "🛖",
   "cost": 1,
-  "energy": 8,
+  "energy": 6,
   "group": "utama",
   "desc": "Dirikan bangunan di basis: shelter, api unggun, penampung, rak."
  },
@@ -130,7 +139,7 @@
   "name": "Crafting",
   "icon": "🛠",
   "cost": 1,
-  "energy": 4,
+  "energy": 3,
   "group": "utama",
   "desc": "Buat alat dan bahan dari persediaan."
  },
@@ -139,7 +148,7 @@
   "name": "Memperbaiki",
   "icon": "🔧",
   "cost": 1,
-  "energy": 4,
+  "energy": 3,
   "group": "utama",
   "desc": "Perbaiki alat, pakaian, shelter, menara, atau perahu."
  },
@@ -175,7 +184,7 @@
   "name": "Menyusuri jalur pelarian",
   "icon": "⛵",
   "cost": 1,
-  "energy": 6,
+  "energy": 4,
   "group": "utama",
   "desc": "Periksa jalan keluar dari pulau: perahu, suar, atau inti Candra."
  },

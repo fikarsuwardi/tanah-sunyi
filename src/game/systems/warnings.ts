@@ -53,6 +53,9 @@ export function getWarnings(s: GameState): Warning[] {
     if (canForecast(s) || s.flags.badai_diramal) w.push({ id: 'badai', level: 'bahaya', text: L(`Badai besar akan datang ${storm.day === s.day ? 'hari ini' : 'besok'} ${phaseLabel(storm.phase).toLowerCase()}. Kuatkan shelter dan simpan persediaan.`, `A great storm is coming ${storm.day === s.day ? 'today' : 'tomorrow'}, ${phaseLabel(storm.phase).toLowerCase()}. Reinforce the shelter and store your supplies.`) });
     else w.push({ id: 'badai', level: 'waspada', text: L('Udara terasa berat dan burung-burung terbang rendah. Cuaca buruk mungkin datang.', 'The air feels heavy and the birds fly low. Bad weather may be coming.') });
   }
+  if (s.flags.gempa_kawah && !s.flags.letusan_terjadi)
+    w.push({ id: 'letusan', level: 'bahaya', text: L('Kawah Abadi bisa meletus dalam satu atau dua hari. Jauhi kawah, Fasilitas Candra, dan Tebing Angin, atau berlindung di gua.', 'The Eternal Crater could erupt within a day or two. Stay away from the crater, the Candra Facility, and Wind Cliff, or shelter in the cave.') });
+  if (s.flags.kawah_tertutup) w.push({ id: 'abu', level: 'waspada', text: L('Abu letusan menutup jalan ke Kawah Abadi sampai reda.', 'Volcanic ash blocks the way to the Eternal Crater until it settles.') });
   if (s.weather === 'badai') w.push({ id: 'cuaca', level: 'waspada', text: L('Badai: perjalanan berbahaya dan shelter bisa rusak.', 'Storm: travel is dangerous and the shelter can be damaged.') });
   if (s.weather === 'gelombang_ekstrem') w.push({ id: 'cuaca', level: 'waspada', text: L('Gelombang ekstrem: pantai, teluk, dan selat berbahaya.', 'Extreme waves: the beach, the bay, and the strait are dangerous.') });
 

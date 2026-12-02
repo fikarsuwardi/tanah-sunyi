@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { act, fresh } from './helpers';
+import { act, fresh, settle } from './helpers';
+import { perform } from '../src/game/systems/actions';
+import { activateNext, enqueue, resolveChoice } from '../src/game/systems/events';
+import { getWarnings } from '../src/game/systems/warnings';
 import { addItem, have } from '../src/game/systems/inventory';
-import { LOCATION_LIST, LOCATIONS } from '../src/game/systems/data';
-import { isUnlocked } from '../src/game/systems/exploration';
+import { ACTIONS, LOCATION_LIST, LOCATIONS } from '../src/game/systems/data';
+import { isUnlocked, travelOptions } from '../src/game/systems/exploration';
 import { checkConditions } from '../src/game/systems/events';
 import type { GameState } from '../src/game/types';
 
@@ -91,5 +94,80 @@ describe('aksi', () => {
       }
     }
     expect([...seen].sort()).toEqual(LOCATION_LIST.map((l) => l.id).sort());
+  });
+});
+
+describe('masukan pemain 2 Des 2026', () => {
+  it('Ambil air memberi air kotor, empat sekaligus dengan ember', () => {
+    const s = fresh();
+    at(s, 'teluk_bulan');
+    expect(act(s, { type: 'fetch' }).ok).toBe(true);
+    expect(have(s, 'air_kotor')).toBe(2);
+    addItem(s, 'ember', 1);
+    act(s, { type: 'fetch' });
+    expect(have(s, 'air_kotor')).toBe(6);
+    const p = fresh();
+    expect(act(p, { type: 'fetch' }).ok).toBe(false);
+  });
+
+  it('Rebus air memakai ember untuk empat sekaligus', () => {
+    const s = fresh();
+    s.structures.api_unggun = { durability: 100 };
+    s.fire = 3;
+    addItem(s, 'air_kotor', 4);
+    addItem(s, 'ember', 1);
+    act(s, { type: 'craft', recipe: 'r_air_matang' });
+    expect(have(s, 'air_matang')).toBeGreaterThanOrEqual(4);
+  });
+
+  it('gempa memberi tanda, letusan menutup jalan kawah, lalu abu reda', () => {
+    const s = fresh();
+    s.day = 12;
+    s.location = 'fasilitas_candra';
+    s.discovered.push('fasilitas_candra', 'kawah_abadi');
+    s.unlocked.push('fasilitas_candra', 'kawah_abadi');
+    enqueue(s, 'h_gempa', true);
+    activateNext(s);
+    resolveChoice(s, 'catat');
+    expect(s.flags.gempa_kawah).toBe(1);
+    expect(getWarnings(s).some((w) => w.id === 'letusan')).toBe(true);
+    expect(s.scheduled.some((x) => x.event === 'e_letusan')).toBe(true);
+    perform(s, { type: 'dismiss' });
+    settle(s);
+    enqueue(s, 'e_letusan', true);
+    activateNext(s);
+    expect(resolveChoice(s, 'lari')).toBe(true);
+    expect(s.flags.kawah_tertutup).toBe(1);
+    expect(travelOptions(s).find((o) => o.to === 'kawah_abadi')!.ok).toBe(false);
+    perform(s, { type: 'dismiss' });
+    settle(s);
+    enqueue(s, 'e_abu_reda', true);
+    activateNext(s);
+    resolveChoice(s, 'ok');
+    expect(s.flags.kawah_tertutup).toBeUndefined();
+  });
+
+  it('komodo dan monyet muncul sebagai encounter yang bisa diselesaikan', () => {
+    for (const animal of ['komodo', 'monyet']) {
+      const s = fresh();
+      enqueue(s, `enc_${animal}`, true);
+      activateNext(s);
+      expect(s.active?.kind).toBe('encounter');
+      expect(resolveChoice(s, animal === 'komodo' ? 'sembunyi' : 'lindungi')).toBe(true);
+    }
+  });
+
+  it('aksi dasar lebih hemat energi', () => {
+    expect(ACTIONS.kumpulkan.energy).toBeLessThanOrEqual(4);
+    expect(ACTIONS.jelajah.energy).toBeLessThanOrEqual(5);
+    expect(ACTIONS.ambil_air.energy).toBeLessThanOrEqual(3);
+    expect(ACTIONS.istirahat.energy).toBeLessThanOrEqual(-15);
+    const s = fresh();
+    at(s, 'hutan_seruni');
+    s.stats.energi = 50;
+    s.actionsLeft = 3;
+    s.randomThisPhase = 1; // tanpa event acak atau predator
+    perform(s, { type: 'gather', item: 'kayu' });
+    expect(s.stats.energi).toBe(46);
   });
 });

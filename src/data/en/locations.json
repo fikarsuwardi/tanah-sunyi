@@ -70,7 +70,7 @@
   "connections": [
    null,
    {
-    "lockedText": "The lava tunnel is pitch dark and partly blocked by rubble. You need a torch, and the way has to be cleared first."
+    "lockedText": "The lava tunnel is pitch dark and partly blocked by fallen rock. You need a torch, and the way has to be opened first. After an eruption, hot ash fills it until it settles."
    }
   ],
   "explore": [
@@ -138,6 +138,13 @@
    {
     "text": "The main control room. Every screen is dead except one. A cursor blinks slowly, as if waiting for someone who knows the password."
    }
+  ],
+  "connections": [
+   null,
+   null,
+   {
+    "lockedText": "Hot ash and volcanic rock still block the service road. Wait for the ash to settle."
+   }
   ]
  },
  "kawah_abadi": {
@@ -147,9 +154,11 @@
   "desc": "Slopes of ash and steaming cracks. The air smells of sulfur and hot metal. At the bottom of the crater, a concrete service road leads to a steel door.",
   "descNight": "The crater glows orange from within. Above it, the sky is a shade of purple that has no name.",
   "connections": [
-   null,
    {
-    "lockedText": "A dark lava tunnel. You need a torch."
+    "lockedText": "Hot ash and volcanic rock still block the service road. Wait for the ash to settle."
+   },
+   {
+    "lockedText": "The lava tunnel is dark. You need a torch. After an eruption, hot ash fills it until it settles."
    }
   ],
   "explore": [

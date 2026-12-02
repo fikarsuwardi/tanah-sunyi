@@ -308,5 +308,112 @@
     }
    }
   }
+ },
+ "komodo": {
+  "name": "Komodo dragon",
+  "desc": "A giant lizard as long as two grown men. Slow at rest, fast when it strikes. Its bite carries venom and germs that turn wounds septic.",
+  "intro": [
+   "Something the color of earth moves through the brush. A Komodo dragon, forked tongue flicking in and out, tastes your scent from far away.",
+   "The smell of carrion, then a heavy hiss. A huge Komodo dragon steps out of the tree shadows, its eyes never leaving you."
+  ],
+  "tactics": {
+   "hindar": {
+    "text": "Back away slowly into the open",
+    "hint": "Komodos are fast over short distances. Failing means a bite that easily gets infected.",
+    "success": {
+     "text": "You back off without running. The Komodo loses interest and goes back to sniffing a carcass in the brush."
+    },
+    "fail": {
+     "text": "It lunges faster than you expected. Its teeth tear your calf, and the wound burns at once."
+    }
+   },
+   "sembunyi": {
+    "text": "Climb the nearest tree",
+    "hint": "Adult Komodos cannot climb. It drains your energy.",
+    "success": {
+     "text": "You climb as fast as you can. The Komodo circles under the tree, then leaves."
+    },
+    "fail": {
+     "text": "Your hands slip on the wet bark. Its tail slams your leg before you get up."
+    }
+   },
+   "obor": {
+    "text": "Swing the torch at its head",
+    "hint": "Needs a torch.",
+    "requireHint": "You are not carrying a torch.",
+    "success": {
+     "text": "The fire in front of its eyes makes the Komodo hiss and retreat into the brush."
+    },
+    "fail": {
+     "text": "It ignores the fire and bites your arm."
+    }
+   },
+   "tombak": {
+    "text": "Face it with the spear",
+    "hint": "Needs a spear. Very dangerous, but there is a lot of meat.",
+    "requireHint": "You are not carrying a spear.",
+    "success": {
+     "text": "Your spear goes through the Komodo's neck. It is a long, exhausting fight, but you win. The meat will last for days."
+    },
+    "fail": {
+     "text": "Its hide is too thick. Your spear glances off, and its jaws close on your thigh."
+    }
+   },
+   "umpan": {
+    "text": "Throw food and leave",
+    "hint": "Lose one food. Komodos prefer food that does not fight back.",
+    "success": {
+     "text": "The Komodo snaps up the food you threw. You walk away without looking back."
+    },
+    "fail": {
+     "text": "It swallows your bait and still chases you a few steps."
+    }
+   }
+  }
+ },
+ "monyet": {
+  "name": "Monkey troop",
+  "desc": "Bold, clever long-tailed macaques. No danger to your life, but a great danger to your supplies.",
+  "intro": [
+   "Branches crack above you. A dozen long-tailed macaques drop down and surround you, eyes fixed on your bag.",
+   "A big monkey sits in your path and grins. Behind it, the troop is already pulling at the straps of your bag."
+  ],
+  "tactics": {
+   "usir": {
+    "text": "Shout and wave your arms",
+    "hint": "Often works. Failing means your food gets stolen.",
+    "success": {
+     "text": "You shout as loud as you can. The troop scatters into the trees, chattering angrily."
+    },
+    "fail": {
+     "text": "They are not afraid. Two of them yank your bag and run off with your food."
+    }
+   },
+   "batu": {
+    "text": "Throw a stone toward the leader",
+    "hint": "Needs a stone. Almost always works.",
+    "requireHint": "You are not carrying any stones.",
+    "success": {
+     "text": "Your stone lands near the troop leader. It shrieks and every monkey runs after it."
+    },
+    "fail": {
+     "text": "Your stone misses. The troop gets angry instead and snatches your food."
+    }
+   },
+   "lindungi": {
+    "text": "Hug your bag tight",
+    "hint": "Nothing gets stolen, but small claws can hurt.",
+    "success": {
+     "text": "You curl around your bag. Little claws scratch your arms, then the troop gives up."
+    }
+   },
+   "relakan": {
+    "text": "Throw them one food and let them fight over it",
+    "hint": "Lose one food, safe.",
+    "success": {
+     "text": "The troop fights over the food you threw. You slip away while they are busy."
+    }
+   }
+  }
  }
 }

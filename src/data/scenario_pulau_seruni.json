@@ -87,9 +87,10 @@
  "help": [
   "Setiap hari punya empat fase: Pagi, Siang, Sore, Malam. Setiap fase kamu punya tiga aksi. Saat aksi habis, waktu berjalan. Energi yang rendah mengurangi jumlah aksi.",
   "Jaga tujuh status: Energi, Kenyang, Hidrasi, Suhu, Kesehatan, Moral, Kebersihan. Haus lebih berbahaya daripada lapar. Peringatan di bawah status bar selalu muncul sebelum bahaya menjadi fatal.",
-  "Hari pertama: buka kotak darurat, jelajahi pantai, kumpulkan kelapa dan kayu. Bangun api unggun, lalu shelter dan penampung hujan di basis. Kail dan tombak membuka sumber makanan.",
+  "Hari pertama: buka kotak darurat, jelajahi pantai, kumpulkan kelapa dan kayu. Air tawar: pakai aksi Ambil air di sungai, sumur, atau rawa (Teluk Bulan, Hutan Seruni, Desa), lalu Rebus air lewat Memasak di api unggun basis. Ember membuat keduanya empat sekaligus. Penampung hujan mengisi air bersih sendiri saat hujan.",
   "Ketuk lokasi di peta untuk melihat dan berjalan ke sana. Jelajah membuka jalur dan rahasia baru. Beberapa lokasi terkunci sampai kamu punya alat, pengetahuan, atau orang yang tepat.",
   "Kejadian datang dengan pilihan. Label Aman, Berisiko, dan Berbahaya menunjukkan peluang, petunjuk di bawahnya menunjukkan konsekuensi. Kejadian darurat tidak memakan aksi utama.",
+  "Pulau ini tidak ramah. Badai, petir, longsor, dan letusan Kawah Abadi selalu didahului tanda: perhatikan peringatan di bawah status bar. Komodo dan kawanan monyet juga berkeliaran di hutan.",
   "Orang yang kamu temui punya Kepercayaan, Keraguan, dan Kedekatan. Mereka mengajarimu hal-hal penting dan ikut menentukan siapa yang pulang. Pilihanmu meninggalkan Jejak: Manusiawi, Pragmatis, atau Pemberontak.",
   "Badai anomali datang di akhir hari ke-30. Keluar dengan perahu, panggil penyelamat dengan suar, atau hentikan Candra. Permainan tersimpan otomatis setiap pergantian hari, dan bisa disimpan manual di basis."
  ]

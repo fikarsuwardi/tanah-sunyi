@@ -1685,5 +1685,195 @@
     }
    }
   }
+ },
+ "h_gempa": {
+  "title": "The Ground Shakes",
+  "text": "A coconut cup beside you trembles on its own. Then the ground sways, slow and long. The smoke on top of the Eternal Crater turns from white to a thick gray, and the birds leave the mountain in one great wave.\n\nThe mountain is waking up. Within a day or two, something will happen.",
+  "choices": {
+   "siapkan": {
+    "text": "Cover the rain catcher and supplies with cloth",
+    "hint": "Costs one cloth. Water and storage are protected from falling ash.",
+    "success": {
+     "text": "You cover the rain catcher and the supply pile with cloth and tie it down tight. If ash falls, at least your water is safe."
+    }
+   },
+   "catat": {
+    "text": "Note the signs and carry on",
+    "hint": "No preparation. Stay away from the crater for the next two days.",
+    "success": {
+     "text": "You remember the direction of the smoke and count the days. Two days. Maybe less."
+    }
+   }
+  }
+ },
+ "e_letusan": {
+  "title": "The Eternal Crater Erupts",
+  "text": "You feel the first blast in your chest before you hear it. A black column of smoke rises from the Eternal Crater, glowing orange from within. Hot rocks rain down the slopes, and a cloud of ash starts to cover the sun.\n\nYou have a few seconds to decide.",
+  "effects": {
+   "decision": "Caught in the eruption of the Eternal Crater"
+  },
+  "choices": {
+   "lari": {
+    "text": "Run away from the crater as hard as you can",
+    "hint": "You are close to the crater. Failing means falling rock and hot ash.",
+    "requireHint": "You are already far enough from the crater.",
+    "success": {
+     "text": "You run down the slope while hot rocks fall behind you. Your lungs burn, but you make it."
+    },
+    "fail": {
+     "text": "A hot rock slams into your shoulder and the ash scorches your skin. You keep crawling until the air is breathable again."
+    }
+   },
+   "gua": {
+    "text": "Shelter deep inside the cave",
+    "hint": "Thick rock protects you from stones and ash.",
+    "requireHint": "You are not in Butterfly Cave.",
+    "success": {
+     "text": "You curl up in the deepest hollow while the mountain rages. Butterflies whirl in panic above your head. The cave holds."
+    }
+   },
+   "kain": {
+    "text": "Cover your face with wet cloth and take cover",
+    "hint": "Costs one cloth. It filters the hot ash.",
+    "success": {
+     "text": "The wet cloth filters the falling ash. Your eyes sting, but your lungs are safe."
+    },
+    "fail": {
+     "text": "The ash gets through the cloth. You cough until your vision swims."
+    }
+   },
+   "jauh": {
+    "text": "Stay where you are, far from the crater",
+    "hint": "You are far enough. Only the ash will reach you.",
+    "requireHint": "You are too close to the crater to stay put.",
+    "success": {
+     "text": "From a distance you watch the mountain spit fire into the sky. Gray ash starts to fall like the wrong kind of snow."
+    }
+   }
+  }
+ },
+ "e_abu_turun": {
+  "title": "Ashfall",
+  "text": "Fine ash falls all afternoon, covering the sand, the leaves, and the roof of your base. The water in the rain catcher turns gray and bitter. Everything left uncovered now wears a coat of mountain dust.",
+  "choices": {
+   "buang": {
+    "text": "Pour out the ash-fouled water",
+    "hint": "You lose the stored rainwater, but your body stays safe.",
+    "success": {
+     "text": "You pour the gray water onto the sand. Tomorrow you will have to find water again."
+    }
+   },
+   "saring": {
+    "text": "Strain it through cloth and boil it later",
+    "hint": "Costs one cloth. Some of the water can be saved.",
+    "success": {
+     "text": "You strain the water through cloth again and again. Some of it is still usable, once boiled."
+    }
+   }
+  }
+ },
+ "e_abu_reda": {
+  "title": "The Ash Settles",
+  "text": "This morning the sky is blue again above the crater. The ash has cooled and hardened, and the way to the Eternal Crater is open again. In the forest, the ash-covered soil is already sprouting new shoots, and sulfur crystals grow thicker than ever on the crater rim.",
+  "choices": {
+   "ok": {
+    "text": "Continue",
+    "success": {
+     "text": "The mountain sleeps again. For now."
+    }
+   }
+  }
+ },
+ "h_angin_kencang": {
+  "title": "Gale",
+  "text": "The storm wind slaps you from the side and the trees bend like bows. A coconut palm snaps with a sound like a gunshot, a few steps ahead of you.",
+  "choices": {
+   "lindung": {
+    "text": "Shelter behind a big rock until the wind drops",
+    "hint": "Safe, but it drains your energy and leaves you soaked.",
+    "success": {
+     "text": "You press yourself behind the rock until the wind weakens. Soaked and shivering, but whole."
+    }
+   },
+   "terus": {
+    "text": "Keep walking through the wind",
+    "hint": "You get there sooner. Branches and falling trees can hurt you.",
+    "success": {
+     "text": "You keep your head down and keep going. Twigs fly around you, but nothing hits."
+    },
+    "fail": {
+     "text": "A snapped branch hits your back and you fall face first into the mud."
+    }
+   }
+  }
+ },
+ "h_petir": {
+  "title": "Lightning",
+  "text": "The hair on your arms stands up. The air smells of metal. A split second later, lightning strikes open ground not far from you, and the world goes white.",
+  "choices": {
+   "tiarap": {
+    "text": "Crouch low, away from tall things",
+    "hint": "The safest way in the open.",
+    "success": {
+     "text": "You crouch with your feet together. The next strikes hit the tower and the rocks, not you."
+    },
+    "fail": {
+     "text": "The second strike is close enough to throw you to the ground. Your ears ring for a long time."
+    }
+   },
+   "lari": {
+    "text": "Run for cover",
+    "hint": "Gets you out of danger faster, but running in the open is risky.",
+    "success": {
+     "text": "You run under an overhanging cliff. Lightning strikes the spot where you stood."
+    },
+    "fail": {
+     "text": "Lightning hits the tree beside you. Splinters and a jolt of current knock you down."
+    }
+   }
+  }
+ },
+ "e_longsor_jalan": {
+  "title": "Landslide Blocks the Path",
+  "text": "A long rumble from the slope. When you turn, half the hill has already slid down over the trail between Seruni Forest and the Black Swamp. Mud, rocks, and fallen trees are piled chest high.",
+  "choices": {
+   "kapak": {
+    "text": "Clear the path with the axe",
+    "hint": "Needs a stone axe. Tiring, but the path stays open.",
+    "requireHint": "You are not carrying an axe.",
+    "success": {
+     "text": "You chop through the fallen trunks and move the rocks one by one. The trail is open again by dusk."
+    }
+   },
+   "gali": {
+    "text": "Dig with your hands",
+    "hint": "No tools. Exhausting, and it may not work.",
+    "success": {
+     "text": "With your hands and a branch, you open a gap wide enough to pass. Your nails are broken, but the way is open."
+    },
+    "fail": {
+     "text": "The ground keeps sliding faster than you can dig. You give up with bleeding hands. The path takes the long way now."
+    }
+   },
+   "memutar": {
+    "text": "Leave it and take the long way",
+    "hint": "Saves energy. Seruni Forest to the Black Swamp takes three actions for a few days.",
+    "success": {
+     "text": "You leave the mud pile behind. For a few days, the way to the swamp loops around the ridge."
+    }
+   }
+  }
+ },
+ "e_jalan_dibuka": {
+  "title": "The Path Opens Again",
+  "text": "The rain has stopped for a few days, and the landslide mud has hardened. Animals have already worn a new trail across it. The path between Seruni Forest and the Black Swamp is passable as usual.",
+  "choices": {
+   "ok": {
+    "text": "Continue",
+    "success": {
+     "text": "One more path is yours again."
+    }
+   }
+  }
  }
 }

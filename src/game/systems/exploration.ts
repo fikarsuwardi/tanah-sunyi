@@ -69,7 +69,7 @@ export function travel(s: GameState, to: string): { ok: boolean; text: string; c
   const danger = travelDanger(s, conn);
   const dest = LOCATIONS[to];
   const parts: string[] = [];
-  s.stats.energi = Math.max(0, s.stats.energi - (5 * opt.cost + (overloaded(s) ? 4 : 0)));
+  s.stats.energi = Math.max(0, s.stats.energi - (4 * opt.cost + (overloaded(s) ? 4 : 0)));
   s.stats.hidrasi = Math.max(0, s.stats.hidrasi - 2 * opt.cost);
   if (chance(s, danger)) {
     const storm = s.weather === 'badai' || s.weather === 'hujan_deras' || s.weather === 'gelombang_ekstrem';

@@ -34,6 +34,7 @@ export type Command =
   | { type: 'explore' }
   | { type: 'travel'; to: string }
   | { type: 'gather'; item: string }
+  | { type: 'fetch' }
   | { type: 'use'; item: string }
   | { type: 'rest' }
   | { type: 'bathe' }
@@ -124,12 +125,21 @@ export function perform(s: GameState, cmd: Command): CmdResult {
       afterStep(s, 'action', 1);
       return { ok: true, text: r.text };
     }
+    case 'fetch': {
+      if (!LOCATIONS[s.location].resources.some((r) => r.item === 'air_kotor')) return fail(L('Tidak ada sumber air tawar di sini. Coba Teluk Bulan, Hutan Seruni, Gua Kupu-Kupu, Rawa Hitam, atau Desa Terlantar.', 'There is no fresh water here. Try Moon Bay, Seruni Forest, Butterfly Cave, the Black Swamp, or the Abandoned Village.'));
+      const r = gather(s, 'air_kotor');
+      if (!r.ok) return fail(r.text);
+      energyCost(s, 'ambil_air');
+      spend(s, 1);
+      afterStep(s, 'action', 0.8);
+      return { ok: true, text: `${r.text} ${L('Rebus dulu di api unggun basis lewat Memasak agar aman diminum.', 'Boil it on your base campfire through Cook to make it safe to drink.')}` };
+    }
     case 'use':
       return useItem(s, cmd.item);
     case 'rest': {
       if (s.phase === 'malam') return fail(L('Sudah malam. Tidurlah.', 'It is night. Go to sleep.'));
       const roof = LOCATIONS[s.location]?.tags.includes('shelter_alami') || (atBase(s) && !!s.structures.shelter);
-      changeStat(s, 'energi', roof ? 16 : 12);
+      changeStat(s, 'energi', roof ? 20 : 15);
       changeStat(s, 'moral', 2);
       const text = roof ? L('Kamu beristirahat di tempat teduh. Napasmu kembali teratur.', 'You rest in the shade. Your breathing steadies.') : L('Kamu duduk dan mengatur napas.', 'You sit and catch your breath.');
       spend(s, 1);
@@ -532,7 +542,14 @@ export function actionStates(s: GameState): ActionState[] {
   const gatherable = loc.resources.some((r) => r.item !== 'ikan' && (pool[r.item] ?? 0) > 0);
   add('kumpulkan', gatherable, L('Bahan di sini sudah habis untuk sementara.', 'Resources here have run out for now.'));
   const water = Object.keys({ ...s.inventory, ...(base ? s.storage : {}) }).some((id) => (isWater(id) || id === 'kelapa') && have(s, id) > 0);
-  add('minum', water, L('Tidak ada air. Cari kelapa, air sungai, atau tadah hujan.', 'No water. Find coconuts, stream water, or catch rain.'));
+  add('minum', water, L('Tidak ada air. Cari kelapa, pakai Ambil air di sungai, atau tadah hujan.', 'No water. Find coconuts, use Fetch water at a stream, or catch rain.'));
+  const waterHere = loc.resources.some((r) => r.item === 'air_kotor');
+  add(
+    'ambil_air',
+    waterHere && (pool.air_kotor ?? 0) > 0,
+    waterHere ? L('Sumber air di sini sedang kering. Coba lagi besok.', 'The water source here has run dry. Try again tomorrow.') : L('Tidak ada sumber air tawar di sini.', 'There is no fresh water here.'),
+    toolReady(s, 'ember') ? L('Ember: 4 air sekaligus', 'Bucket: 4 water at once') : undefined,
+  );
   const food = Object.keys({ ...s.inventory, ...(base ? s.storage : {}) }).some((id) => isFood(id) && have(s, id) > 0);
   add('makan', food, L('Tidak ada makanan.', 'No food.'));
   if (s.phase === 'malam') add('tidur', true, undefined, base ? L('Di basis', 'At base') : L('Jauh dari basis', 'Away from base'));
@@ -540,7 +557,7 @@ export function actionStates(s: GameState): ActionState[] {
   const canBathe = loc.tags.includes('air') || loc.tags.includes('kotor') || ['pantai', 'selat', 'teluk'].includes(loc.terrain);
   add('mandi', canBathe, L('Tidak ada air untuk membersihkan diri di sini.', 'There is no water to wash in here.'));
   add('api', base && !!s.structures.api_unggun && have(s, 'kayu') >= 2, !base ? L('Api unggun ada di basis.', 'The campfire is at your base.') : !s.structures.api_unggun ? L('Bangun api unggun dulu.', 'Build a campfire first.') : L('Butuh 2 kayu.', 'Needs 2 wood.'), s.fire > 0 ? L(`Menyala (${s.fire} fase)`, `Burning (${s.fire} phases)`) : L('Padam', 'Out'));
-  add('masak', base && s.fire > 0, L('Butuh api menyala di basis.', 'Needs a lit fire at your base.'));
+  add('masak', base && s.fire > 0, L('Butuh api menyala di basis. Di sini juga tempat merebus air.', 'Needs a lit fire at your base. This is also where you boil water.'), L('Masak makanan, rebus air', 'Cook food, boil water'));
   const fishTool = ['jaring', 'kail', 'tombak'].some((t) => toolReady(s, t));
   add('mancing', loc.tags.includes('mancing') && fishTool, !loc.tags.includes('mancing') ? L('Tidak ada tempat memancing di sini.', 'There is nowhere to fish here.') : L('Butuh kail, jaring, atau tombak.', 'Needs a fishhook, net, or spear.'));
   const huntTool = toolReady(s, 'tombak') || toolReady(s, 'pisau');

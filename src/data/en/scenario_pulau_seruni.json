@@ -23,9 +23,10 @@
  "help": [
   "Each day has four phases: Morning, Midday, Afternoon, Night. In each phase you have three actions. When your actions run out, time moves on. Low Energy reduces the number of actions.",
   "Watch your seven stats: Energy, Fullness, Hydration, Body temperature, Health, Morale, Hygiene. Thirst is more dangerous than hunger. A warning always appears below the status bar before a danger turns fatal.",
-  "Day one: open the emergency kit, explore the beach, gather coconuts and wood. Build a campfire, then a shelter and a rain catcher at the base. A fishhook and a spear open up new sources of food.",
+  "Day one: open the emergency case, explore the beach, gather coconuts and wood. Fresh water: use Fetch water at a stream, well, or swamp (Moon Bay, Seruni Forest, the Village), then Boil water through Cook on your base campfire. A bucket makes both four at a time. A rain catcher fills itself with clean water when it rains.",
   "Tap a location on the map to view it and walk there. Exploring reveals new paths and secrets. Some locations stay locked until you have the right tools, knowledge, or people.",
   "Events come with choices. The labels Safe, Risky, and Dangerous show your odds, and the hint below each one shows the consequences. Emergency events do not use up your main actions.",
+  "This island is not kind. Storms, lightning, landslides, and eruptions of the Eternal Crater always come with signs first: watch the warnings under the status bar. Komodo dragons and monkey troops also roam the forest.",
   "The people you meet have Trust, Doubt, and Bond. They teach you important things and help decide who goes home. Your choices leave a Mark: Humane, Pragmatic, or Rebel.",
   "The anomaly storm arrives at the end of day 30. Escape by boat, call for rescue with the beacon, or shut down Candra. The game saves automatically at the start of each new day, and you can save manually at the base."
  ]

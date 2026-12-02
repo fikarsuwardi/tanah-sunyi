@@ -1,287 +1,1173 @@
 [
-  {
-    "id": "pantai_karam", "name": "Pantai Karam", "short": "Pantai", "terrain": "pantai", "x": 300, "y": 575, "temp": 0,
-    "risk": "Aman di siang hari. Pasang naik bisa menyeret barang dan orang.",
-    "desc": "Pasir hitam vulkanik, buih kelabu, dan bangkai Nusantara-7 yang miring seperti paus mati. Setiap ombak membawa sesuatu dari perut kapal.",
-    "descNight": "Lambung kapal berderit di kegelapan. Ombak terdengar lebih dekat dari seharusnya.",
-    "tags": ["camp", "mancing", "jebakan", "bangkai_kapal"],
-    "connections": [
-      { "to": "teluk_bulan", "cost": 1, "danger": 0.03 },
-      { "to": "hutan_seruni", "cost": 1, "danger": 0.05 }
-    ],
-    "resources": [
-      { "item": "kayu", "start": 8, "max": 8, "regen": 2, "weather": { "badai": 2, "gelombang_ekstrem": 1 } },
-      { "item": "plastik", "start": 6, "max": 8, "regen": 1, "weather": { "badai": 2 } },
-      { "item": "kain", "start": 4, "max": 5, "regen": 0, "weather": { "badai": 1 } },
-      { "item": "logam", "start": 5, "max": 5, "regen": 0 },
-      { "item": "kabel", "start": 1, "max": 1, "regen": 0 },
-      { "item": "bahan_bakar", "start": 1, "max": 1, "regen": 0 },
-      { "item": "batu", "start": 8, "max": 10, "regen": 1 },
-      { "item": "kelapa", "start": 5, "max": 6, "regen": 1 },
-      { "item": "ikan", "start": 3, "max": 4, "regen": 1 }
-    ],
-    "hazards": [ { "animal": "burung_pantai", "chance": 0.04 } ],
-    "explore": [
-      { "text": "Kamu menyusuri garis pantai. Di timur, sebuah teluk berbentuk bulan sabit. Di utara, hutan lebat menanjak ke lereng gunung yang puncaknya selalu berasap.",
-        "effects": { "discover": ["teluk_bulan", "hutan_seruni"] } },
-      { "text": "Di balik lambung kapal, anjungan setengah terendam. Kompas kuningan masih tergantung di tempatnya, jarumnya bergetar pelan.",
-        "effects": { "items": { "kompas": 1, "kain": 1 } } },
-      { "text": "Air surut membuka palka belakang. Di lumpur, jejak sepatu bot yang bukan milikmu mengarah ke hutan. Seseorang selamat lebih dulu darimu.",
-        "effects": { "flags": ["jejak_sepatu"], "items": { "logam": 1 } } }
-    ]
+ {
+  "id": "pantai_karam",
+  "name": "Pantai Karam",
+  "short": "Pantai",
+  "terrain": "pantai",
+  "x": 300,
+  "y": 575,
+  "temp": 0,
+  "risk": "Aman di siang hari. Pasang naik bisa menyeret barang dan orang.",
+  "desc": "Pasir hitam vulkanik, buih kelabu, dan bangkai Nusantara-7 yang miring seperti paus mati. Setiap ombak membawa sesuatu dari perut kapal.",
+  "descNight": "Lambung kapal berderit di kegelapan. Ombak terdengar lebih dekat dari seharusnya.",
+  "tags": [
+   "camp",
+   "mancing",
+   "jebakan",
+   "bangkai_kapal"
+  ],
+  "connections": [
+   {
+    "to": "teluk_bulan",
+    "cost": 1,
+    "danger": 0.03
+   },
+   {
+    "to": "hutan_seruni",
+    "cost": 1,
+    "danger": 0.05
+   }
+  ],
+  "resources": [
+   {
+    "item": "kayu",
+    "start": 8,
+    "max": 8,
+    "regen": 2,
+    "weather": {
+     "badai": 2,
+     "gelombang_ekstrem": 1
+    }
+   },
+   {
+    "item": "plastik",
+    "start": 6,
+    "max": 8,
+    "regen": 1,
+    "weather": {
+     "badai": 2
+    }
+   },
+   {
+    "item": "kain",
+    "start": 4,
+    "max": 5,
+    "regen": 0,
+    "weather": {
+     "badai": 1
+    }
+   },
+   {
+    "item": "logam",
+    "start": 5,
+    "max": 5,
+    "regen": 0
+   },
+   {
+    "item": "kabel",
+    "start": 1,
+    "max": 1,
+    "regen": 0
+   },
+   {
+    "item": "bahan_bakar",
+    "start": 1,
+    "max": 1,
+    "regen": 0
+   },
+   {
+    "item": "batu",
+    "start": 8,
+    "max": 10,
+    "regen": 1
+   },
+   {
+    "item": "kelapa",
+    "start": 5,
+    "max": 6,
+    "regen": 1
+   },
+   {
+    "item": "ikan",
+    "start": 3,
+    "max": 4,
+    "regen": 1
+   }
+  ],
+  "hazards": [
+   {
+    "animal": "burung_pantai",
+    "chance": 0.04
+   },
+   {
+    "animal": "monyet",
+    "chance": 0.03
+   }
+  ],
+  "explore": [
+   {
+    "text": "Kamu menyusuri garis pantai. Di timur, sebuah teluk berbentuk bulan sabit. Di utara, hutan lebat menanjak ke lereng gunung yang puncaknya selalu berasap.",
+    "effects": {
+     "discover": [
+      "teluk_bulan",
+      "hutan_seruni"
+     ]
+    }
+   },
+   {
+    "text": "Di balik lambung kapal, anjungan setengah terendam. Kompas kuningan masih tergantung di tempatnya, jarumnya bergetar pelan.",
+    "effects": {
+     "items": {
+      "kompas": 1,
+      "kain": 1
+     }
+    }
+   },
+   {
+    "text": "Air surut membuka palka belakang. Di lumpur, jejak sepatu bot yang bukan milikmu mengarah ke hutan. Seseorang selamat lebih dulu darimu.",
+    "effects": {
+     "flags": [
+      "jejak_sepatu"
+     ],
+     "items": {
+      "logam": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "teluk_bulan",
+  "name": "Teluk Bulan",
+  "short": "Teluk",
+  "terrain": "teluk",
+  "x": 610,
+  "y": 595,
+  "temp": 0,
+  "risk": "Cukup aman. Burung pantai galak di musim bertelur, buaya kadang tersesat dari muara.",
+  "desc": "Teluk bulan sabit dengan air sebening kaca. Ikan berkilat di antara karang, dan sungai kecil bermuara di ujung timur.",
+  "descNight": "Bulan memantul utuh di permukaan teluk. Sesuatu besar bergerak pelan di dekat muara.",
+  "tags": [
+   "camp",
+   "mancing",
+   "air",
+   "perahu"
+  ],
+  "connections": [
+   {
+    "to": "pantai_karam",
+    "cost": 1,
+    "danger": 0.03
+   },
+   {
+    "to": "desa_terlantar",
+    "cost": 1,
+    "danger": 0.05
+   },
+   {
+    "to": "selat_karam",
+    "cost": 2,
+    "danger": 0.12
+   }
+  ],
+  "resources": [
+   {
+    "item": "ikan",
+    "start": 8,
+    "max": 10,
+    "regen": 3
+   },
+   {
+    "item": "air_kotor",
+    "start": 6,
+    "max": 8,
+    "regen": 2,
+    "weather": {
+     "hujan_ringan": 1,
+     "hujan_deras": 2
+    }
+   },
+   {
+    "item": "batu",
+    "start": 6,
+    "max": 8,
+    "regen": 1
+   },
+   {
+    "item": "kayu",
+    "start": 4,
+    "max": 6,
+    "regen": 1
+   },
+   {
+    "item": "serat",
+    "start": 4,
+    "max": 5,
+    "regen": 1
+   },
+   {
+    "item": "kelapa",
+    "start": 2,
+    "max": 3,
+    "regen": 1
+   }
+  ],
+  "hazards": [
+   {
+    "animal": "burung_pantai",
+    "chance": 0.03
+   },
+   {
+    "animal": "buaya",
+    "chance": 0.02
+   }
+  ],
+  "explore": [
+   {
+    "text": "Dari bukit kecil di ujung teluk, kamu melihat asap tipis naik dari timur. Asap dapur, bukan asap gunung.",
+    "effects": {
+     "discover": [
+      "desa_terlantar"
+     ],
+     "flags": [
+      "asap_desa"
+     ]
+    }
+   },
+   {
+    "text": "Di balik semak pandan, sebuah perahu cadik tertutup daun kering. Lambungnya retak, tapi rangkanya masih kuat. Di haluannya terukir nama: SERUNI KECIL.",
+    "effects": {
+     "flags": [
+      "perahu_ditemukan"
+     ],
+     "boat": 10,
+     "quest": {
+      "q_jalan_pulang": "active"
+     }
+    }
+   },
+   {
+    "text": "Dari karang tertinggi, kamu melihat buih putih di timur laut, tempat arus bertabrakan. Celah di antara karang itu, bila ada, adalah jalan keluar.",
+    "effects": {
+     "discover": [
+      "selat_karam"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "hutan_seruni",
+  "name": "Hutan Seruni",
+  "short": "Hutan",
+  "terrain": "hutan",
+  "x": 430,
+  "y": 440,
+  "temp": -2,
+  "risk": "Berisiko. Ular di semak, babi hutan di siang hari, jaguar saat gelap.",
+  "desc": "Pohon-pohon raksasa menyaring cahaya menjadi hijau tua. Kayu, beri, dan tanaman obat melimpah, begitu juga hal-hal yang mengintai di antaranya.",
+  "descNight": "Hutan bernapas di kegelapan. Sepasang mata memantulkan cahaya, lalu hilang.",
+  "tags": [
+   "camp",
+   "berburu",
+   "jebakan",
+   "air"
+  ],
+  "connections": [
+   {
+    "to": "pantai_karam",
+    "cost": 1,
+    "danger": 0.05
+   },
+   {
+    "to": "gua_kupu",
+    "cost": 1,
+    "danger": 0.06
+   },
+   {
+    "to": "rawa_hitam",
+    "cost": 1,
+    "danger": 0.08
+   },
+   {
+    "to": "tebing_angin",
+    "cost": 1,
+    "danger": 0.12,
+    "requires": {
+     "items": {
+      "tali": 1
+     }
+    },
+    "lockedText": "Tebing terlalu curam untuk dipanjat tanpa tali."
+   }
+  ],
+  "resources": [
+   {
+    "item": "kayu",
+    "start": 12,
+    "max": 14,
+    "regen": 3
+   },
+   {
+    "item": "serat",
+    "start": 8,
+    "max": 10,
+    "regen": 2
+   },
+   {
+    "item": "beri",
+    "start": 6,
+    "max": 8,
+    "regen": 2
+   },
+   {
+    "item": "herbal",
+    "start": 4,
+    "max": 5,
+    "regen": 1
+   },
+   {
+    "item": "air_kotor",
+    "start": 4,
+    "max": 4,
+    "regen": 1,
+    "weather": {
+     "hujan_deras": 1
+    }
+   },
+   {
+    "item": "batu",
+    "start": 4,
+    "max": 6,
+    "regen": 1
+   }
+  ],
+  "hazards": [
+   {
+    "animal": "babi_hutan",
+    "chance": 0.05
+   },
+   {
+    "animal": "ular",
+    "chance": 0.05
+   },
+   {
+    "animal": "jaguar",
+    "chance": 0.03
+   },
+   {
+    "animal": "komodo",
+    "chance": 0.03
+   },
+   {
+    "animal": "monyet",
+    "chance": 0.04
+   }
+  ],
+  "explore": [
+   {
+    "text": "Jalan setapak tua mengarah ke barat, ke celah tebing yang dikerumuni kupu-kupu. Dari timur tercium bau lumpur dan bakau.",
+    "effects": {
+     "discover": [
+      "gua_kupu",
+      "rawa_hitam"
+     ]
+    }
+   },
+   {
+    "text": "Dari sebuah punggungan, tebing batu terlihat di barat laut. Di puncaknya berdiri menara besi berkarat, antenanya patah seperti jari.",
+    "effects": {
+     "discover": [
+      "tebing_angin"
+     ]
+    }
+   },
+   {
+    "text": "Sebuah pohon tua penuh goresan: tanda hitung hari, puluhan baris. Barisan terakhir tidak selesai. Seseorang pernah menghitung di sini, sampai berhenti.",
+    "effects": {
+     "flags": [
+      "goresan_pohon"
+     ],
+     "stats": {
+      "moral": -3
+     },
+     "items": {
+      "herbal": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "gua_kupu",
+  "name": "Gua Kupu-Kupu",
+  "short": "Gua",
+  "terrain": "gua",
+  "x": 215,
+  "y": 360,
+  "temp": 6,
+  "risk": "Relatif aman. Gua menahan badai dan dingin. Ular kadang bersarang di celah.",
+  "desc": "Gua kapur di kaki tebing, langit-langitnya bergetar oleh ribuan kupu-kupu yang tidur. Kering, hangat, dan terlindung dari angin.",
+  "descNight": "Kupu-kupu bangun dan beterbangan di sekitar cahayamu. Di dinding, lukisan kuno seperti bergerak.",
+  "tags": [
+   "camp",
+   "shelter_alami",
+   "air"
+  ],
+  "connections": [
+   {
+    "to": "hutan_seruni",
+    "cost": 1,
+    "danger": 0.06
+   },
+   {
+    "to": "kawah_abadi",
+    "cost": 1,
+    "danger": 0.15,
+    "requires": {
+     "flags": [
+      "lorong_terbuka"
+     ],
+     "items": {
+      "obor": 1
+     },
+     "notFlags": [
+      "kawah_tertutup"
+     ]
+    },
+    "lockedText": "Lorong lava gelap gulita dan sebagian tertutup reruntuhan. Butuh obor, dan jalannya harus terbuka dulu. Setelah letusan, lorong ini tertutup abu panas sampai reda."
+   }
+  ],
+  "resources": [
+   {
+    "item": "batu",
+    "start": 8,
+    "max": 10,
+    "regen": 1
+   },
+   {
+    "item": "air_kotor",
+    "start": 3,
+    "max": 3,
+    "regen": 1
+   },
+   {
+    "item": "herbal",
+    "start": 2,
+    "max": 2,
+    "regen": 0
+   }
+  ],
+  "hazards": [
+   {
+    "animal": "ular",
+    "chance": 0.04
+   },
+   {
+    "animal": "monyet",
+    "chance": 0.02
+   }
+  ],
+  "explore": [
+   {
+    "text": "Di dinding gua, lukisan kuno dari oker dan arang: orang-orang menatap langit, dan sebuah lingkaran hitam menelan bintang-bintang satu per satu.",
+    "effects": {
+     "flags": [
+      "lukisan_gua"
+     ]
+    }
+   },
+   {
+    "text": "Di ceruk paling dalam, abu api unggun lama, kaleng kosong, dan sebuah tas kanvas. Seseorang pernah tinggal di sini lama sekali.",
+    "effects": {
+     "flags": [
+      "ceruk_penyintas"
+     ]
+    }
+   },
+   {
+    "text": "Lorong sempit di ujung gua mengalirkan udara hangat berbau belerang. Lorong lava menuju perut gunung, tapi tertutup batu runtuh.",
+    "effects": {
+     "flags": [
+      "lorong_lava"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "rawa_hitam",
+  "name": "Rawa Hitam",
+  "short": "Rawa",
+  "terrain": "rawa",
+  "x": 660,
+  "y": 420,
+  "temp": 2,
+  "risk": "Berbahaya. Buaya muara, ular air, dan air yang membuat luka cepat membusuk.",
+  "desc": "Hutan bakau di atas air hitam yang diam. Ikan dan serat melimpah, tapi kebersihanmu dan kewaspadaanmu diuji setiap langkah.",
+  "descNight": "Rawa berpendar biru pucat di sela akar bakau. Itu bukan cahaya bulan.",
+  "tags": [
+   "mancing",
+   "berburu",
+   "jebakan",
+   "air",
+   "kotor"
+  ],
+  "connections": [
+   {
+    "to": "hutan_seruni",
+    "cost": 1,
+    "danger": 0.08
+   },
+   {
+    "to": "desa_terlantar",
+    "cost": 1,
+    "danger": 0.07
+   },
+   {
+    "to": "fasilitas_candra",
+    "cost": 1,
+    "danger": 0.1
+   }
+  ],
+  "resources": [
+   {
+    "item": "ikan",
+    "start": 10,
+    "max": 12,
+    "regen": 3
+   },
+   {
+    "item": "serat",
+    "start": 10,
+    "max": 12,
+    "regen": 3
+   },
+   {
+    "item": "air_kotor",
+    "start": 8,
+    "max": 10,
+    "regen": 2
+   },
+   {
+    "item": "herbal",
+    "start": 3,
+    "max": 4,
+    "regen": 1
+   },
+   {
+    "item": "kayu",
+    "start": 3,
+    "max": 4,
+    "regen": 1
+   }
+  ],
+  "hazards": [
+   {
+    "animal": "buaya",
+    "chance": 0.06
+   },
+   {
+    "animal": "ular",
+    "chance": 0.05
+   },
+   {
+    "animal": "komodo",
+    "chance": 0.02
+   }
+  ],
+  "explore": [
+   {
+    "text": "Di utara rawa, pagar kawat berduri menghilang ke dalam kabut. Papan karatan tergantung miring: AREA TERBATAS. CANDRA.",
+    "effects": {
+     "discover": [
+      "fasilitas_candra"
+     ]
+    }
+   },
+   {
+    "text": "Di antara akar bakau, air berpendar biru pucat saat kamu menyentuhnya. Ikan-ikan di sini bermata keruh. Ada yang salah dengan air ini.",
+    "effects": {
+     "flags": [
+      "air_berpendar"
+     ]
+    }
+   },
+   {
+    "text": "Sebuah gorong-gorong beton besar mengalirkan air dari arah pagar. Terlalu gelap dan dalam untuk dimasuki tanpa tahu jalannya.",
+    "effects": {
+     "flags": [
+      "gorong_gorong"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "tebing_angin",
+  "name": "Tebing Angin",
+  "short": "Tebing",
+  "terrain": "tebing",
+  "x": 250,
+  "y": 180,
+  "temp": -8,
+  "risk": "Berisiko. Angin dingin, burung yang menjaga sarang, dan jurang di setiap sisi.",
+  "desc": "Dataran batu di puncak tebing, ditampar angin dari tiga arah. Menara radio tua berdiri miring, dan seluruh pulau terlihat dari sini.",
+  "descNight": "Angin menjerit di rangka menara. Di timur laut, lampu kecil berkedip di tempat yang seharusnya gelap.",
+  "tags": [
+   "menara",
+   "pemandangan"
+  ],
+  "connections": [
+   {
+    "to": "hutan_seruni",
+    "cost": 1,
+    "danger": 0.12
+   },
+   {
+    "to": "fasilitas_candra",
+    "cost": 1,
+    "danger": 0.08
+   }
+  ],
+  "resources": [
+   {
+    "item": "batu",
+    "start": 6,
+    "max": 8,
+    "regen": 1
+   },
+   {
+    "item": "logam",
+    "start": 3,
+    "max": 3,
+    "regen": 0
+   },
+   {
+    "item": "kabel",
+    "start": 2,
+    "max": 2,
+    "regen": 0
+   },
+   {
+    "item": "komponen",
+    "start": 2,
+    "max": 2,
+    "regen": 0
+   },
+   {
+    "item": "baterai",
+    "start": 1,
+    "max": 1,
+    "regen": 0
+   },
+   {
+    "item": "serat",
+    "start": 2,
+    "max": 3,
+    "regen": 1
+   }
+  ],
+  "hazards": [
+   {
+    "animal": "burung_pantai",
+    "chance": 0.05
+   },
+   {
+    "animal": "jaguar",
+    "chance": 0.02
+   },
+   {
+    "animal": "komodo",
+    "chance": 0.02
+   }
+  ],
+  "explore": [
+   {
+    "text": "Menara radio berdiri miring. Kabelnya menjuntai seperti akar gantung, panel di kakinya masih bertuliskan: STASIUN RELAI KARUNA, 1986.",
+    "effects": {
+     "flags": [
+      "lihat_menara"
+     ]
+    }
+   },
+   {
+    "text": "Dari puncak, seluruh pulau terhampar. Di timur laut, kompleks beton dengan kubah retak. Lampunya berkedip, padahal tidak ada listrik di pulau ini. Di tengah pulau, kawah berasap ungu.",
+    "effects": {
+     "discover": [
+      "fasilitas_candra",
+      "kawah_abadi"
+     ]
+    }
+   },
+   {
+    "text": "Di kaki menara, kotak sambungan yang terkunci karat. Kamu mencongkelnya dan menemukan papan sirkuit yang masih utuh.",
+    "effects": {
+     "items": {
+      "komponen": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fasilitas_candra",
+  "name": "Fasilitas Candra",
+  "short": "Candra",
+  "terrain": "fasilitas",
+  "x": 640,
+  "y": 215,
+  "temp": 0,
+  "risk": "Berbahaya. Sistem keamanan tua, anomali, dan pertanyaan yang lebih baik tidak dijawab.",
+  "desc": "Kompleks beton di bawah kubah retak, setengah ditelan akar. Lorong-lorongnya berbau oli dan ozon. Sesuatu di dalamnya masih menyala.",
+  "descNight": "Lampu darurat merah berdenyut sendiri. Speaker di langit-langit berdesis seperti menarik napas.",
+  "tags": [
+   "candra"
+  ],
+  "unlock": {
+   "any": [
+    {
+     "items": {
+      "kunci_akses": 1
+     }
+    },
+    {
+     "flags": [
+      "kode_gerbang"
+     ]
+    },
+    {
+     "knowledge": [
+      "jalur_air"
+     ]
+    }
+   ]
   },
-  {
-    "id": "teluk_bulan", "name": "Teluk Bulan", "short": "Teluk", "terrain": "teluk", "x": 610, "y": 595, "temp": 0,
-    "risk": "Cukup aman. Burung pantai galak di musim bertelur, buaya kadang tersesat dari muara.",
-    "desc": "Teluk bulan sabit dengan air sebening kaca. Ikan berkilat di antara karang, dan sungai kecil bermuara di ujung timur.",
-    "descNight": "Bulan memantul utuh di permukaan teluk. Sesuatu besar bergerak pelan di dekat muara.",
-    "tags": ["camp", "mancing", "air", "perahu"],
-    "connections": [
-      { "to": "pantai_karam", "cost": 1, "danger": 0.03 },
-      { "to": "desa_terlantar", "cost": 1, "danger": 0.05 },
-      { "to": "selat_karam", "cost": 2, "danger": 0.12 }
-    ],
-    "resources": [
-      { "item": "ikan", "start": 8, "max": 10, "regen": 3 },
-      { "item": "air_kotor", "start": 6, "max": 8, "regen": 2, "weather": { "hujan_ringan": 1, "hujan_deras": 2 } },
-      { "item": "batu", "start": 6, "max": 8, "regen": 1 },
-      { "item": "kayu", "start": 4, "max": 6, "regen": 1 },
-      { "item": "serat", "start": 4, "max": 5, "regen": 1 },
-      { "item": "kelapa", "start": 2, "max": 3, "regen": 1 }
-    ],
-    "hazards": [ { "animal": "burung_pantai", "chance": 0.03 }, { "animal": "buaya", "chance": 0.02 } ],
-    "explore": [
-      { "text": "Dari bukit kecil di ujung teluk, kamu melihat asap tipis naik dari timur. Asap dapur, bukan asap gunung.",
-        "effects": { "discover": ["desa_terlantar"], "flags": ["asap_desa"] } },
-      { "text": "Di balik semak pandan, sebuah perahu cadik tertutup daun kering. Lambungnya retak, tapi rangkanya masih kuat. Di haluannya terukir nama: SERUNI KECIL.",
-        "effects": { "flags": ["perahu_ditemukan"], "boat": 10, "quest": { "q_jalan_pulang": "active" } } },
-      { "text": "Dari karang tertinggi, kamu melihat buih putih di timur laut, tempat arus bertabrakan. Celah di antara karang itu, bila ada, adalah jalan keluar.",
-        "effects": { "discover": ["selat_karam"] } }
-    ]
+  "lockedText": "Pagar kawat dan pintu baja terkunci. Kamu butuh kartu akses, kode gerbang, atau jalan lain ke dalam.",
+  "connections": [
+   {
+    "to": "tebing_angin",
+    "cost": 1,
+    "danger": 0.08
+   },
+   {
+    "to": "rawa_hitam",
+    "cost": 1,
+    "danger": 0.1
+   },
+   {
+    "to": "kawah_abadi",
+    "cost": 1,
+    "danger": 0.1,
+    "requires": {
+     "notFlags": [
+      "kawah_tertutup"
+     ]
+    },
+    "lockedText": "Abu panas dan batu letusan masih menutup jalan servis. Tunggu sampai abunya reda."
+   }
+  ],
+  "resources": [
+   {
+    "item": "kabel",
+    "start": 4,
+    "max": 4,
+    "regen": 0
+   },
+   {
+    "item": "komponen",
+    "start": 4,
+    "max": 4,
+    "regen": 0
+   },
+   {
+    "item": "baterai",
+    "start": 2,
+    "max": 2,
+    "regen": 0
+   },
+   {
+    "item": "obat",
+    "start": 3,
+    "max": 3,
+    "regen": 0
+   },
+   {
+    "item": "logam",
+    "start": 4,
+    "max": 4,
+    "regen": 0
+   },
+   {
+    "item": "bahan_bakar",
+    "start": 2,
+    "max": 2,
+    "regen": 0
+   },
+   {
+    "item": "kain",
+    "start": 2,
+    "max": 2,
+    "regen": 0
+   },
+   {
+    "item": "plastik",
+    "start": 3,
+    "max": 3,
+    "regen": 0
+   }
+  ],
+  "hazards": [
+   {
+    "animal": "jaguar",
+    "chance": 0.03
+   }
+  ],
+  "explore": [
+   {
+    "text": "Poster keselamatan yang pudar: PROYEK CANDRA, RESONANSI GEOMAGNETIK, 1987. Di bawahnya, laporan insiden yang tercecer di lantai.",
+    "effects": {
+     "items": {
+      "dokumen_candra": 1
+     },
+     "truth": 1,
+     "flags": [
+      "masuk_candra"
+     ]
+    }
+   },
+   {
+    "text": "Ruang arsip. Laci-laci berkarat, sebagian masih terkunci. Satu map tergeletak di meja dengan cap merah: MALAM TANPA BINTANG, LAPORAN AKHIR.",
+    "effects": {
+     "items": {
+      "dokumen_candra": 1
+     },
+     "truth": 1,
+     "flags": [
+      "laporan_malam"
+     ]
+    }
+   },
+   {
+    "text": "Ruang kendali utama. Layar-layar mati, kecuali satu. Kursor berkedip pelan, seolah menunggu seseorang yang tahu kata sandinya.",
+    "effects": {
+     "flags": [
+      "ruang_kendali"
+     ],
+     "discover": [
+      "kawah_abadi"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "kawah_abadi",
+  "name": "Kawah Abadi",
+  "short": "Kawah",
+  "terrain": "kawah",
+  "x": 450,
+  "y": 235,
+  "temp": 18,
+  "risk": "Berbahaya. Gas vulkanik, panas menyengat, dan pintu INTI Candra.",
+  "desc": "Lereng abu dan retakan beruap. Udara berbau belerang dan logam panas. Di dasar kawah, jalan servis beton menuju pintu baja.",
+  "descNight": "Kawah menyala oranye dari dalam. Di atasnya, langit berwarna ungu yang tidak punya nama.",
+  "tags": [
+   "kawah",
+   "gas"
+  ],
+  "connections": [
+   {
+    "to": "fasilitas_candra",
+    "cost": 1,
+    "danger": 0.1,
+    "requires": {
+     "notFlags": [
+      "kawah_tertutup"
+     ]
+    },
+    "lockedText": "Abu panas dan batu letusan masih menutup jalan servis. Tunggu sampai abunya reda."
+   },
+   {
+    "to": "gua_kupu",
+    "cost": 1,
+    "danger": 0.15,
+    "requires": {
+     "flags": [
+      "lorong_terbuka"
+     ],
+     "items": {
+      "obor": 1
+     },
+     "notFlags": [
+      "kawah_tertutup"
+     ]
+    },
+    "lockedText": "Lorong lava gelap. Butuh obor. Setelah letusan, lorong ini tertutup abu panas sampai reda."
+   }
+  ],
+  "resources": [
+   {
+    "item": "batu",
+    "start": 10,
+    "max": 12,
+    "regen": 2
+   },
+   {
+    "item": "belerang",
+    "start": 5,
+    "max": 6,
+    "regen": 1
+   }
+  ],
+  "hazards": [
+   {
+    "animal": "jaguar",
+    "chance": 0.01
+   }
+  ],
+  "explore": [
+   {
+    "text": "Tanah hangat di bawah kakimu. Uap naik dari retakan, dan kompasmu berputar pelan tanpa arah.",
+    "effects": {
+     "flags": [
+      "kompas_gila"
+     ]
+    }
+   },
+   {
+    "text": "Jalan servis beton menurun ke perut kawah. Di ujungnya, pintu baja bertuliskan INTI. Di sampingnya, pembaca kartu dengan lampu hijau redup.",
+    "effects": {
+     "flags": [
+      "pintu_inti"
+     ]
+    }
+   },
+   {
+    "text": "Kristal kuning tumbuh di bibir kawah seperti bunga. Kamu mengumpulkan beberapa dengan hati-hati.",
+    "effects": {
+     "items": {
+      "belerang": 2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "desa_terlantar",
+  "name": "Desa Terlantar",
+  "short": "Desa",
+  "terrain": "desa",
+  "x": 800,
+  "y": 480,
+  "temp": 2,
+  "risk": "Aman. Babi hutan kadang mengacak kebun yang ditinggalkan.",
+  "desc": "Rumah-rumah panggung miring, sebagian dimakan rayap. Hanya satu yang jendelanya bersih dan berasap dapur. Ada sumur tua dan gudang nelayan.",
+  "descNight": "Satu lampu minyak menyala di desa yang mati. Seseorang menyanyikan lagu lama dengan suara serak.",
+  "tags": [
+   "camp",
+   "desa",
+   "air"
+  ],
+  "connections": [
+   {
+    "to": "teluk_bulan",
+    "cost": 1,
+    "danger": 0.05
+   },
+   {
+    "to": "rawa_hitam",
+    "cost": 1,
+    "danger": 0.07
+   },
+   {
+    "to": "selat_karam",
+    "cost": 1,
+    "danger": 0.1
+   }
+  ],
+  "resources": [
+   {
+    "item": "air_kotor",
+    "start": 5,
+    "max": 6,
+    "regen": 2
+   },
+   {
+    "item": "kayu",
+    "start": 5,
+    "max": 6,
+    "regen": 1
+   },
+   {
+    "item": "kain",
+    "start": 3,
+    "max": 3,
+    "regen": 0
+   },
+   {
+    "item": "tali",
+    "start": 3,
+    "max": 3,
+    "regen": 0
+   },
+   {
+    "item": "logam",
+    "start": 2,
+    "max": 2,
+    "regen": 0
+   },
+   {
+    "item": "plastik",
+    "start": 2,
+    "max": 2,
+    "regen": 0
+   },
+   {
+    "item": "kelapa",
+    "start": 3,
+    "max": 4,
+    "regen": 1
+   }
+  ],
+  "hazards": [
+   {
+    "animal": "babi_hutan",
+    "chance": 0.03
+   },
+   {
+    "animal": "monyet",
+    "chance": 0.04
+   }
+  ],
+  "explore": [
+   {
+    "text": "Di surau tua, nama-nama diukir di tiang kayu. Tahun di bawah semua nama itu sama: 1987.",
+    "effects": {
+     "flags": [
+      "nama_1987"
+     ]
+    }
+   },
+   {
+    "text": "Gudang nelayan masih menyimpan peralatan: kail lama yang masih tajam dan gulungan tali rami.",
+    "effects": {
+     "items": {
+      "kail": 1,
+      "tali": 2
+     }
+    }
+   },
+   {
+    "text": "Di dinding rumah kosong, peta pulau digambar dengan kapur. Jalur-jalur aman ditandai panah, dan sebuah tanda silang besar di kawah.",
+    "effects": {
+     "flags": [
+      "peta_kapur"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "selat_karam",
+  "name": "Selat Karam",
+  "short": "Selat",
+  "terrain": "selat",
+  "x": 885,
+  "y": 300,
+  "temp": -4,
+  "risk": "Berbahaya. Arus memutar, karang tajam, buaya laut. Sangat bergantung cuaca.",
+  "desc": "Arus berputar di antara karang hitam. Di seberangnya, laut terbuka berwarna biru tua. Kalau ada jalan pulang, ia ada di sini.",
+  "descNight": "Ombak memecah karang dengan suara seperti tulang patah. Di kejauhan, satu titik cahaya kapal, atau bintang.",
+  "tags": [
+   "mancing",
+   "pelarian"
+  ],
+  "unlock": {
+   "any": [
+    {
+     "knowledge": [
+      "ilmu_jalur"
+     ]
+    },
+    {
+     "items": {
+      "peta_rusak": 1,
+      "kompas": 1
+     }
+    }
+   ]
   },
-  {
-    "id": "hutan_seruni", "name": "Hutan Seruni", "short": "Hutan", "terrain": "hutan", "x": 430, "y": 440, "temp": -2,
-    "risk": "Berisiko. Ular di semak, babi hutan di siang hari, jaguar saat gelap.",
-    "desc": "Pohon-pohon raksasa menyaring cahaya menjadi hijau tua. Kayu, beri, dan tanaman obat melimpah, begitu juga hal-hal yang mengintai di antaranya.",
-    "descNight": "Hutan bernapas di kegelapan. Sepasang mata memantulkan cahaya, lalu hilang.",
-    "tags": ["camp", "berburu", "jebakan", "air"],
-    "connections": [
-      { "to": "pantai_karam", "cost": 1, "danger": 0.05 },
-      { "to": "gua_kupu", "cost": 1, "danger": 0.06 },
-      { "to": "rawa_hitam", "cost": 1, "danger": 0.08 },
-      { "to": "tebing_angin", "cost": 1, "danger": 0.12, "requires": { "items": { "tali": 1 } }, "lockedText": "Tebing terlalu curam untuk dipanjat tanpa tali." }
-    ],
-    "resources": [
-      { "item": "kayu", "start": 12, "max": 14, "regen": 3 },
-      { "item": "serat", "start": 8, "max": 10, "regen": 2 },
-      { "item": "beri", "start": 6, "max": 8, "regen": 2 },
-      { "item": "herbal", "start": 4, "max": 5, "regen": 1 },
-      { "item": "air_kotor", "start": 4, "max": 4, "regen": 1, "weather": { "hujan_deras": 1 } },
-      { "item": "batu", "start": 4, "max": 6, "regen": 1 }
-    ],
-    "hazards": [ { "animal": "babi_hutan", "chance": 0.05 }, { "animal": "ular", "chance": 0.05 }, { "animal": "jaguar", "chance": 0.03 } ],
-    "explore": [
-      { "text": "Jalan setapak tua mengarah ke barat, ke celah tebing yang dikerumuni kupu-kupu. Dari timur tercium bau lumpur dan bakau.",
-        "effects": { "discover": ["gua_kupu", "rawa_hitam"] } },
-      { "text": "Dari sebuah punggungan, tebing batu terlihat di barat laut. Di puncaknya berdiri menara besi berkarat, antenanya patah seperti jari.",
-        "effects": { "discover": ["tebing_angin"] } },
-      { "text": "Sebuah pohon tua penuh goresan: tanda hitung hari, puluhan baris. Barisan terakhir tidak selesai. Seseorang pernah menghitung di sini, sampai berhenti.",
-        "effects": { "flags": ["goresan_pohon"], "stats": { "moral": -3 }, "items": { "herbal": 1 } } }
-    ]
-  },
-  {
-    "id": "gua_kupu", "name": "Gua Kupu-Kupu", "short": "Gua", "terrain": "gua", "x": 215, "y": 360, "temp": 6,
-    "risk": "Relatif aman. Gua menahan badai dan dingin. Ular kadang bersarang di celah.",
-    "desc": "Gua kapur di kaki tebing, langit-langitnya bergetar oleh ribuan kupu-kupu yang tidur. Kering, hangat, dan terlindung dari angin.",
-    "descNight": "Kupu-kupu bangun dan beterbangan di sekitar cahayamu. Di dinding, lukisan kuno seperti bergerak.",
-    "tags": ["camp", "shelter_alami", "air"],
-    "connections": [
-      { "to": "hutan_seruni", "cost": 1, "danger": 0.06 },
-      { "to": "kawah_abadi", "cost": 1, "danger": 0.15, "requires": { "flags": ["lorong_terbuka"], "items": { "obor": 1 } }, "lockedText": "Lorong lava gelap gulita dan sebagian tertutup reruntuhan. Butuh obor, dan jalannya harus terbuka dulu." }
-    ],
-    "resources": [
-      { "item": "batu", "start": 8, "max": 10, "regen": 1 },
-      { "item": "air_kotor", "start": 3, "max": 3, "regen": 1 },
-      { "item": "herbal", "start": 2, "max": 2, "regen": 0 }
-    ],
-    "hazards": [ { "animal": "ular", "chance": 0.04 } ],
-    "explore": [
-      { "text": "Di dinding gua, lukisan kuno dari oker dan arang: orang-orang menatap langit, dan sebuah lingkaran hitam menelan bintang-bintang satu per satu.",
-        "effects": { "flags": ["lukisan_gua"] } },
-      { "text": "Di ceruk paling dalam, abu api unggun lama, kaleng kosong, dan sebuah tas kanvas. Seseorang pernah tinggal di sini lama sekali.",
-        "effects": { "flags": ["ceruk_penyintas"] } },
-      { "text": "Lorong sempit di ujung gua mengalirkan udara hangat berbau belerang. Lorong lava menuju perut gunung, tapi tertutup batu runtuh.",
-        "effects": { "flags": ["lorong_lava"] } }
-    ]
-  },
-  {
-    "id": "rawa_hitam", "name": "Rawa Hitam", "short": "Rawa", "terrain": "rawa", "x": 660, "y": 420, "temp": 2,
-    "risk": "Berbahaya. Buaya muara, ular air, dan air yang membuat luka cepat membusuk.",
-    "desc": "Hutan bakau di atas air hitam yang diam. Ikan dan serat melimpah, tapi kebersihanmu dan kewaspadaanmu diuji setiap langkah.",
-    "descNight": "Rawa berpendar biru pucat di sela akar bakau. Itu bukan cahaya bulan.",
-    "tags": ["mancing", "berburu", "jebakan", "air", "kotor"],
-    "connections": [
-      { "to": "hutan_seruni", "cost": 1, "danger": 0.08 },
-      { "to": "desa_terlantar", "cost": 1, "danger": 0.07 },
-      { "to": "fasilitas_candra", "cost": 1, "danger": 0.1 }
-    ],
-    "resources": [
-      { "item": "ikan", "start": 10, "max": 12, "regen": 3 },
-      { "item": "serat", "start": 10, "max": 12, "regen": 3 },
-      { "item": "air_kotor", "start": 8, "max": 10, "regen": 2 },
-      { "item": "herbal", "start": 3, "max": 4, "regen": 1 },
-      { "item": "kayu", "start": 3, "max": 4, "regen": 1 }
-    ],
-    "hazards": [ { "animal": "buaya", "chance": 0.06 }, { "animal": "ular", "chance": 0.05 } ],
-    "explore": [
-      { "text": "Di utara rawa, pagar kawat berduri menghilang ke dalam kabut. Papan karatan tergantung miring: AREA TERBATAS. CANDRA.",
-        "effects": { "discover": ["fasilitas_candra"] } },
-      { "text": "Di antara akar bakau, air berpendar biru pucat saat kamu menyentuhnya. Ikan-ikan di sini bermata keruh. Ada yang salah dengan air ini.",
-        "effects": { "flags": ["air_berpendar"] } },
-      { "text": "Sebuah gorong-gorong beton besar mengalirkan air dari arah pagar. Terlalu gelap dan dalam untuk dimasuki tanpa tahu jalannya.",
-        "effects": { "flags": ["gorong_gorong"] } }
-    ]
-  },
-  {
-    "id": "tebing_angin", "name": "Tebing Angin", "short": "Tebing", "terrain": "tebing", "x": 250, "y": 180, "temp": -8,
-    "risk": "Berisiko. Angin dingin, burung yang menjaga sarang, dan jurang di setiap sisi.",
-    "desc": "Dataran batu di puncak tebing, ditampar angin dari tiga arah. Menara radio tua berdiri miring, dan seluruh pulau terlihat dari sini.",
-    "descNight": "Angin menjerit di rangka menara. Di timur laut, lampu kecil berkedip di tempat yang seharusnya gelap.",
-    "tags": ["menara", "pemandangan"],
-    "connections": [
-      { "to": "hutan_seruni", "cost": 1, "danger": 0.12 },
-      { "to": "fasilitas_candra", "cost": 1, "danger": 0.08 }
-    ],
-    "resources": [
-      { "item": "batu", "start": 6, "max": 8, "regen": 1 },
-      { "item": "logam", "start": 3, "max": 3, "regen": 0 },
-      { "item": "kabel", "start": 2, "max": 2, "regen": 0 },
-      { "item": "komponen", "start": 2, "max": 2, "regen": 0 },
-      { "item": "baterai", "start": 1, "max": 1, "regen": 0 },
-      { "item": "serat", "start": 2, "max": 3, "regen": 1 }
-    ],
-    "hazards": [ { "animal": "burung_pantai", "chance": 0.05 }, { "animal": "jaguar", "chance": 0.02 } ],
-    "explore": [
-      { "text": "Menara radio berdiri miring. Kabelnya menjuntai seperti akar gantung, panel di kakinya masih bertuliskan: STASIUN RELAI KARUNA, 1986.",
-        "effects": { "flags": ["lihat_menara"] } },
-      { "text": "Dari puncak, seluruh pulau terhampar. Di timur laut, kompleks beton dengan kubah retak. Lampunya berkedip, padahal tidak ada listrik di pulau ini. Di tengah pulau, kawah berasap ungu.",
-        "effects": { "discover": ["fasilitas_candra", "kawah_abadi"] } },
-      { "text": "Di kaki menara, kotak sambungan yang terkunci karat. Kamu mencongkelnya dan menemukan papan sirkuit yang masih utuh.",
-        "effects": { "items": { "komponen": 1 } } }
-    ]
-  },
-  {
-    "id": "fasilitas_candra", "name": "Fasilitas Candra", "short": "Candra", "terrain": "fasilitas", "x": 640, "y": 215, "temp": 0,
-    "risk": "Berbahaya. Sistem keamanan tua, anomali, dan pertanyaan yang lebih baik tidak dijawab.",
-    "desc": "Kompleks beton di bawah kubah retak, setengah ditelan akar. Lorong-lorongnya berbau oli dan ozon. Sesuatu di dalamnya masih menyala.",
-    "descNight": "Lampu darurat merah berdenyut sendiri. Speaker di langit-langit berdesis seperti menarik napas.",
-    "tags": ["candra"],
-    "unlock": { "any": [ { "items": { "kunci_akses": 1 } }, { "flags": ["kode_gerbang"] }, { "knowledge": ["jalur_air"] } ] },
-    "lockedText": "Pagar kawat dan pintu baja terkunci. Kamu butuh kartu akses, kode gerbang, atau jalan lain ke dalam.",
-    "connections": [
-      { "to": "tebing_angin", "cost": 1, "danger": 0.08 },
-      { "to": "rawa_hitam", "cost": 1, "danger": 0.1 },
-      { "to": "kawah_abadi", "cost": 1, "danger": 0.1 }
-    ],
-    "resources": [
-      { "item": "kabel", "start": 4, "max": 4, "regen": 0 },
-      { "item": "komponen", "start": 4, "max": 4, "regen": 0 },
-      { "item": "baterai", "start": 2, "max": 2, "regen": 0 },
-      { "item": "obat", "start": 3, "max": 3, "regen": 0 },
-      { "item": "logam", "start": 4, "max": 4, "regen": 0 },
-      { "item": "bahan_bakar", "start": 2, "max": 2, "regen": 0 },
-      { "item": "kain", "start": 2, "max": 2, "regen": 0 },
-      { "item": "plastik", "start": 3, "max": 3, "regen": 0 }
-    ],
-    "hazards": [ { "animal": "jaguar", "chance": 0.03 } ],
-    "explore": [
-      { "text": "Poster keselamatan yang pudar: PROYEK CANDRA, RESONANSI GEOMAGNETIK, 1987. Di bawahnya, laporan insiden yang tercecer di lantai.",
-        "effects": { "items": { "dokumen_candra": 1 }, "truth": 1, "flags": ["masuk_candra"] } },
-      { "text": "Ruang arsip. Laci-laci berkarat, sebagian masih terkunci. Satu map tergeletak di meja dengan cap merah: MALAM TANPA BINTANG, LAPORAN AKHIR.",
-        "effects": { "items": { "dokumen_candra": 1 }, "truth": 1, "flags": ["laporan_malam"] } },
-      { "text": "Ruang kendali utama. Layar-layar mati, kecuali satu. Kursor berkedip pelan, seolah menunggu seseorang yang tahu kata sandinya.",
-        "effects": { "flags": ["ruang_kendali"], "discover": ["kawah_abadi"] } }
-    ]
-  },
-  {
-    "id": "kawah_abadi", "name": "Kawah Abadi", "short": "Kawah", "terrain": "kawah", "x": 450, "y": 235, "temp": 18,
-    "risk": "Berbahaya. Gas vulkanik, panas menyengat, dan pintu INTI Candra.",
-    "desc": "Lereng abu dan retakan beruap. Udara berbau belerang dan logam panas. Di dasar kawah, jalan servis beton menuju pintu baja.",
-    "descNight": "Kawah menyala oranye dari dalam. Di atasnya, langit berwarna ungu yang tidak punya nama.",
-    "tags": ["kawah", "gas"],
-    "connections": [
-      { "to": "fasilitas_candra", "cost": 1, "danger": 0.1 },
-      { "to": "gua_kupu", "cost": 1, "danger": 0.15, "requires": { "flags": ["lorong_terbuka"], "items": { "obor": 1 } }, "lockedText": "Lorong lava gelap. Butuh obor." }
-    ],
-    "resources": [
-      { "item": "batu", "start": 10, "max": 12, "regen": 2 },
-      { "item": "belerang", "start": 5, "max": 6, "regen": 1 }
-    ],
-    "hazards": [ { "animal": "jaguar", "chance": 0.01 } ],
-    "explore": [
-      { "text": "Tanah hangat di bawah kakimu. Uap naik dari retakan, dan kompasmu berputar pelan tanpa arah.",
-        "effects": { "flags": ["kompas_gila"] } },
-      { "text": "Jalan servis beton menurun ke perut kawah. Di ujungnya, pintu baja bertuliskan INTI. Di sampingnya, pembaca kartu dengan lampu hijau redup.",
-        "effects": { "flags": ["pintu_inti"] } },
-      { "text": "Kristal kuning tumbuh di bibir kawah seperti bunga. Kamu mengumpulkan beberapa dengan hati-hati.",
-        "effects": { "items": { "belerang": 2 } } }
-    ]
-  },
-  {
-    "id": "desa_terlantar", "name": "Desa Terlantar", "short": "Desa", "terrain": "desa", "x": 800, "y": 480, "temp": 2,
-    "risk": "Aman. Babi hutan kadang mengacak kebun yang ditinggalkan.",
-    "desc": "Rumah-rumah panggung miring, sebagian dimakan rayap. Hanya satu yang jendelanya bersih dan berasap dapur. Ada sumur tua dan gudang nelayan.",
-    "descNight": "Satu lampu minyak menyala di desa yang mati. Seseorang menyanyikan lagu lama dengan suara serak.",
-    "tags": ["camp", "desa", "air"],
-    "connections": [
-      { "to": "teluk_bulan", "cost": 1, "danger": 0.05 },
-      { "to": "rawa_hitam", "cost": 1, "danger": 0.07 },
-      { "to": "selat_karam", "cost": 1, "danger": 0.1 }
-    ],
-    "resources": [
-      { "item": "air_kotor", "start": 5, "max": 6, "regen": 2 },
-      { "item": "kayu", "start": 5, "max": 6, "regen": 1 },
-      { "item": "kain", "start": 3, "max": 3, "regen": 0 },
-      { "item": "tali", "start": 3, "max": 3, "regen": 0 },
-      { "item": "logam", "start": 2, "max": 2, "regen": 0 },
-      { "item": "plastik", "start": 2, "max": 2, "regen": 0 },
-      { "item": "kelapa", "start": 3, "max": 4, "regen": 1 }
-    ],
-    "hazards": [ { "animal": "babi_hutan", "chance": 0.03 } ],
-    "explore": [
-      { "text": "Di surau tua, nama-nama diukir di tiang kayu. Tahun di bawah semua nama itu sama: 1987.",
-        "effects": { "flags": ["nama_1987"] } },
-      { "text": "Gudang nelayan masih menyimpan peralatan: kail lama yang masih tajam dan gulungan tali rami.",
-        "effects": { "items": { "kail": 1, "tali": 2 } } },
-      { "text": "Di dinding rumah kosong, peta pulau digambar dengan kapur. Jalur-jalur aman ditandai panah, dan sebuah tanda silang besar di kawah.",
-        "effects": { "flags": ["peta_kapur"] } }
-    ]
-  },
-  {
-    "id": "selat_karam", "name": "Selat Karam", "short": "Selat", "terrain": "selat", "x": 885, "y": 300, "temp": -4,
-    "risk": "Berbahaya. Arus memutar, karang tajam, buaya laut. Sangat bergantung cuaca.",
-    "desc": "Arus berputar di antara karang hitam. Di seberangnya, laut terbuka berwarna biru tua. Kalau ada jalan pulang, ia ada di sini.",
-    "descNight": "Ombak memecah karang dengan suara seperti tulang patah. Di kejauhan, satu titik cahaya kapal, atau bintang.",
-    "tags": ["mancing", "pelarian"],
-    "unlock": { "any": [ { "knowledge": ["ilmu_jalur"] }, { "items": { "peta_rusak": 1, "kompas": 1 } } ] },
-    "lockedText": "Arus terlalu liar untuk didekati tanpa tahu jalurnya. Kamu butuh petunjuk jalur aman, atau peta dan kompas.",
-    "connections": [
-      { "to": "teluk_bulan", "cost": 2, "danger": 0.12 },
-      { "to": "desa_terlantar", "cost": 1, "danger": 0.1 }
-    ],
-    "resources": [
-      { "item": "ikan", "start": 6, "max": 8, "regen": 2 },
-      { "item": "kayu", "start": 3, "max": 4, "regen": 1, "weather": { "badai": 2 } },
-      { "item": "batu", "start": 3, "max": 4, "regen": 1 }
-    ],
-    "hazards": [ { "animal": "buaya", "chance": 0.05 } ],
-    "explore": [
-      { "text": "Bangkai perahu-perahu kecil tersangkut di karang, kayunya memutih oleh garam. Tidak semua orang yang mencoba berhasil.",
-        "effects": { "flags": ["bangkai_selat"], "stats": { "moral": -2 } } },
-      { "text": "Saat surut, jalurnya terlihat: celah sempit berbentuk huruf S di antara karang, cukup untuk satu perahu kecil.",
-        "effects": { "flags": ["jalur_selat_terlihat"] } },
-      { "text": "Di batu karang, seseorang mengecat tanda panah putih yang hampir pudar, menunjuk ke timur. Arah pulang.",
-        "effects": { "stats": { "moral": 4 } } }
-    ]
-  }
+  "lockedText": "Arus terlalu liar untuk didekati tanpa tahu jalurnya. Kamu butuh petunjuk jalur aman, atau peta dan kompas.",
+  "connections": [
+   {
+    "to": "teluk_bulan",
+    "cost": 2,
+    "danger": 0.12
+   },
+   {
+    "to": "desa_terlantar",
+    "cost": 1,
+    "danger": 0.1
+   }
+  ],
+  "resources": [
+   {
+    "item": "ikan",
+    "start": 6,
+    "max": 8,
+    "regen": 2
+   },
+   {
+    "item": "kayu",
+    "start": 3,
+    "max": 4,
+    "regen": 1,
+    "weather": {
+     "badai": 2
+    }
+   },
+   {
+    "item": "batu",
+    "start": 3,
+    "max": 4,
+    "regen": 1
+   }
+  ],
+  "hazards": [
+   {
+    "animal": "buaya",
+    "chance": 0.05
+   }
+  ],
+  "explore": [
+   {
+    "text": "Bangkai perahu-perahu kecil tersangkut di karang, kayunya memutih oleh garam. Tidak semua orang yang mencoba berhasil.",
+    "effects": {
+     "flags": [
+      "bangkai_selat"
+     ],
+     "stats": {
+      "moral": -2
+     }
+    }
+   },
+   {
+    "text": "Saat surut, jalurnya terlihat: celah sempit berbentuk huruf S di antara karang, cukup untuk satu perahu kecil.",
+    "effects": {
+     "flags": [
+      "jalur_selat_terlihat"
+     ]
+    }
+   },
+   {
+    "text": "Di batu karang, seseorang mengecat tanda panah putih yang hampir pudar, menunjuk ke timur. Arah pulang.",
+    "effects": {
+     "stats": {
+      "moral": 4
+     }
+    }
+   }
+  ]
+ }
 ]

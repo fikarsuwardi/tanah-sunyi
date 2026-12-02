@@ -13,6 +13,7 @@ import { L } from '../../i18n/lang';
 /** Aksi yang langsung dijalankan, beserta perintahnya. */
 const DIRECT: Record<string, string> = {
   jelajah: 'explore',
+  ambil_air: 'fetch',
   istirahat: 'rest',
   tidur: 'sleep',
   mandi: 'bathe',
@@ -40,7 +41,8 @@ export function renderActions(s: GameState, sub: string | null): string {
       if (!def) return '';
       const attrs = DIRECT[st.id] ? `data-cmd="${DIRECT[st.id]}"` : `data-ui="sub:${st.id}"`;
       const confirm = confirmFor(s, st.id);
-      const cost = st.id === 'tidur' ? L('Sisa malam', 'Rest of the night') : st.id === 'pergi' ? L('Sesuai jarak', 'Depends on distance') : L(`${def.cost} aksi`, `${def.cost} ${def.cost === 1 ? 'action' : 'actions'}`);
+      const energy = def.energy > 0 ? L(` · ${def.energy} energi`, ` · ${def.energy} energy`) : def.energy < 0 ? L(` · +${-def.energy} energi`, ` · +${-def.energy} energy`) : '';
+      const cost = st.id === 'tidur' ? L('Sisa malam', 'Rest of the night') : st.id === 'pergi' ? L(`Sesuai jarak · ${def.energy} energi per aksi`, `Depends on distance · ${def.energy} energy per action`) : L(`${def.cost} aksi`, `${def.cost} ${def.cost === 1 ? 'action' : 'actions'}`) + energy;
       return `<button class="act ${st.enabled ? '' : 'disabled'}" ${st.enabled ? attrs : `data-ui="why" data-why="${esc(st.reason ?? '')}"`} ${confirm && st.enabled ? `data-confirm="${esc(confirm)}"` : ''} aria-disabled="${!st.enabled}">
         <span class="act-icon">${def.icon}</span>
         <span class="act-name">${esc(def.name)}</span>

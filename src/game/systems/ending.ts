@@ -164,6 +164,7 @@ export function deathReport(s: GameState): DeathReport | null {
   if (c === 'kelaparan' && !s.inventory.kail && !s.inventory.jaring) hints.push(L('Kail dari logam dan serat membuka sumber makanan paling stabil di pulau ini.', 'A fishhook made of scrap metal and fiber opens the most reliable food source on the island.'));
   if ((c === 'infeksi' || c === 'luka') && !s.knowledge.includes('ilmu_herbal')) hints.push(L('Sari bisa mengajarimu ramuan herbal untuk melawan infeksi.', 'Sari can teach you an herbal remedy that fights infection.'));
   if (c === 'predator' && !s.inventory.obor) hints.push(L('Obor adalah pilihan paling aman menghadapi hampir semua predator.', 'A torch is the safest answer to almost every predator.'));
+  if (c === 'letusan') hints.push(L('Gunung memberi tanda sehari dua hari sebelumnya: tanah bergetar dan asap kawah menjadi kelabu.', 'The mountain warns you a day or two ahead: the ground shakes and the crater smoke turns gray.'));
   if (c === 'anomali') hints.push(L(`Kamu bertahan sampai hari ke-${SCENARIO.deadlineDay}. Jalan keluar ada tiga: perahu di Teluk Bulan, suar di Tebing Angin, atau mematikan Candra.`, `You survived until day ${SCENARIO.deadlineDay}. There are three ways out: the boat at Moon Bay, the beacon on Wind Cliff, or shutting Candra down.`));
   if (s.day <= 3) hints.push(L('Tiga hari pertama paling berbahaya. Kelapa di pantai memberi air dan makanan sekaligus.', 'The first three days are the most dangerous. Coconuts on the beach give you water and food at once.'));
   return {

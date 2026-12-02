@@ -296,7 +296,7 @@
   "category": "alat",
   "weight": 0.5,
   "durability": 30,
-  "desc": "Ember plastik bertali. Mengambil air lebih banyak dan merebus air dalam jumlah besar."
+  "desc": "Ember plastik bertali. Dipakai otomatis: Ambil air dapat empat, dan Rebus air di api unggun merebus empat sekaligus."
  },
  {
   "id": "obor",
