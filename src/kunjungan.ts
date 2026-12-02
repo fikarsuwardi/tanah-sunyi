@@ -12,6 +12,12 @@ import { version } from '../package.json';
 
 export const ALAMAT_KIRIM = 'https://laporan-game.pages.dev/api/visit';
 export const HOST_LIVE = 'tanah-sunyi.pages.dev';
+/**
+ * itch.io (permintaan pemilik 2 Des 2026): build yang sama juga jalan di
+ * https://fikarsuwardi.itch.io/tanah-sunyi, di dalam iframe host ini. Laporan menerimanya dan
+ * menandai kunjungannya " itch".
+ */
+export const HOST_ITCH = 'html-classic.itch.zone';
 export const ID_GAME = 'tanah-sunyi';
 const KUNCI_PERANGKAT = 'ts:perangkat';
 
@@ -69,7 +75,7 @@ export function idAcak(acak: () => number = Math.random): string {
 
 /** Hanya situs live yang mengirim, dan hanya bila bisa. */
 export function bolehKirim(host: string, online: boolean, debug: boolean, dev: boolean): boolean {
-  return host === HOST_LIVE && online && !debug && !dev;
+  return (host === HOST_LIVE || host === HOST_ITCH) && online && !debug && !dev;
 }
 
 /** Id perangkat ini, dibuat sekali. Juga dipakai review pemain (`src/review.ts`). */

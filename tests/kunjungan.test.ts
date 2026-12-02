@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import pkg from '../package.json';
-import { ALAMAT_KIRIM, HOST_LIVE, ID_GAME, bolehKirim, idAcak, isiKunjungan } from '../src/kunjungan';
+import { ALAMAT_KIRIM, HOST_ITCH, HOST_LIVE, ID_GAME, bolehKirim, idAcak, isiKunjungan } from '../src/kunjungan';
 
 describe('catatan kunjungan', () => {
   it('hanya dikirim dari situs live, saat online, di luar debug dan server pengembangan', () => {
@@ -10,6 +10,13 @@ describe('catatan kunjungan', () => {
     expect(bolehKirim(HOST_LIVE, false, false, false)).toBe(false);
     expect(bolehKirim(HOST_LIVE, true, true, false)).toBe(false);
     expect(bolehKirim(HOST_LIVE, true, false, true)).toBe(false);
+  });
+
+  it('juga mengirim dari salinan itch.io, tidak dari host itch lain', () => {
+    expect(HOST_ITCH).toBe('html-classic.itch.zone');
+    expect(bolehKirim(HOST_ITCH, true, false, false)).toBe(true);
+    expect(bolehKirim(HOST_ITCH, true, true, false)).toBe(false);
+    expect(bolehKirim('img.itch.zone', true, false, false)).toBe(false);
   });
 
   it('dikirim ke laporan pemilik lewat https', () => {
