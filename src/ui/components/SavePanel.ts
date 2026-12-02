@@ -1,4 +1,4 @@
-/** Menu: simpan manual, muat, ekspor, impor, reset, pengaturan, dan tautan dukungan. */
+/** Menu: simpan manual, muat, ekspor, impor, reset, pengaturan, review, dan tautan dukungan. */
 import type { Settings } from '../../game/systems/save';
 import { esc } from '../dom';
 
@@ -8,6 +8,8 @@ export interface SaveInfo {
   auto: { day: number; phase: string; savedAt: string } | null;
   manual: { day: number; phase: string; savedAt: string } | null;
   baseName: string;
+  /** Bagian Review: null bila pemain belum pernah main, 'ubah' bila sudah pernah mengirim. */
+  review: 'tulis' | 'ubah' | null;
 }
 
 /** Halaman Trakteer pemilik (permintaan pemilik 30 Nov 2026). Tautan biasa, dibuka di tab baru. */
@@ -46,6 +48,9 @@ export function renderSavePanel(info: SaveInfo, st: Settings): string {
       <button class="btn" data-ui="import">Impor save</button>
     </div>
     ${renderSettings(st)}
+    ${info.review ? `<h4>Review</h4>
+    <p class="muted small">Ceritakan pendapatmu ke pembuat game. Hanya pembuat game yang membacanya.</p>
+    <button class="btn btn-wide" data-ui="review">${info.review === 'ubah' ? 'Ubah review' : 'Tulis review'}</button>` : ''}
     <h4>Dukung pembuat game</h4>
     <p class="muted small">Game ini gratis. Kalau kamu suka, kamu bisa mentraktir pembuatnya lewat Trakteer.</p>
     <a class="btn btn-wide" href="${TRAKTEER_URL}" target="_blank" rel="noopener">Traktir di Trakteer</a>

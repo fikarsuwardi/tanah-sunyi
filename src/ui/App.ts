@@ -25,6 +25,9 @@ import { renderGameOver } from './components/GameOverScreen';
 import { renderVictory } from './components/VictoryScreen';
 import { renderMapCard } from './components/MapPanel';
 import { renderHelp, renderTitle } from './components/TitleScreen';
+import { PESAN_TERKIRIM, pesanReview, readReviewForm, renderReviewDone, renderReviewForm, syncReviewForm, type PesanReview } from './components/ReviewModal';
+import { bacaReview, bolehReview, draftDari, isiReview, kirimReview, simpanReview, type DraftReview } from '../review';
+import { idPerangkat } from '../kunjungan';
 import { esc } from './dom';
 
 type Tab = 'aksi' | 'tas' | 'buat' | 'basis' | 'orang' | 'tujuan' | 'log';
@@ -47,7 +50,7 @@ export class App {
   private sub: string | null = null;
   private invCat = 'semua';
   private craftCat = 'alat';
-  private overlay: 'menu' | 'help' | 'warnings' | null = null;
+  private overlay: 'menu' | 'help' | 'warnings' | 'review' | null = null;
   private confirmText: string | null = null;
   private confirmFn: (() => void) | null = null;
   private selected: string | null = null;
@@ -57,6 +60,11 @@ export class App {
   private lastResult: { text?: string; summary?: string[] } | null = null;
   private toastTimer = 0;
   private fileInput!: HTMLInputElement;
+  /** Form review: ketikan disimpan di sini selama halaman terbuka, jadi tidak hilang saat ditutup atau gagal. */
+  private reviewDraft: DraftReview | null = null;
+  private reviewSending = false;
+  private reviewMsg: PesanReview | null = null;
+  private reviewDone = false;
 
   constructor(root: HTMLElement) {
     this.root = root;
@@ -84,6 +92,7 @@ export class App {
     this.fileInput.addEventListener('change', () => this.importFile());
     this.root.addEventListener('click', (e) => this.onClick(e));
     this.root.addEventListener('input', (e) => this.onInput(e));
+    this.root.addEventListener('change', (e) => this.onReviewInput(e));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') this.closeOverlays();
     });
@@ -210,17 +219,25 @@ export class App {
         key = k;
       }
     } else if (this.overlay === 'menu') {
+      const auto = savedAt(KEY_AUTO);
+      const manual = savedAt(KEY_MANUAL);
+      const sent = bacaReview();
+      const review = bolehReview({ runs: store.meta.runs, adaPermainan: !!s, adaSave: !!auto || !!manual, adaReview: !!sent });
       html = renderSavePanel(
         {
           inGame: !!s && !s.dead && !s.ending,
           canManual: store.canSaveManual(),
-          auto: savedAt(KEY_AUTO),
-          manual: savedAt(KEY_MANUAL),
+          auto,
+          manual,
           baseName: s ? LOCATIONS[s.baseCamp].name : '',
+          review: review ? (sent ? 'ubah' : 'tulis') : null,
         },
         store.meta.settings,
       );
       key = 'menu';
+    } else if (this.overlay === 'review') {
+      html = this.reviewDone ? renderReviewDone() : renderReviewForm(this.reviewDraft ?? draftDari(bacaReview()), this.reviewSending, this.reviewMsg);
+      key = this.reviewDone ? 'review-ok' : 'review';
     } else if (this.overlay === 'help') {
       html = renderHelp();
       key = 'help';
@@ -230,9 +247,13 @@ export class App {
     }
     if (key !== this.modalKey) {
       const sameEvent = !!key && key.split(':')[0] === this.modalKey.split(':')[0];
+      // Kembali dari form review ke Menu: tombol Menu muncul di bawah jari, jadi ikut dilindungi.
+      const fromReview = this.modalKey.startsWith('review');
       this.modalKey = key;
-      if (key && key !== 'menu') this.guardUntil = performance.now() + GUARD_MS;
+      if (key && (key !== 'menu' || fromReview)) this.guardUntil = performance.now() + GUARD_MS;
       modal.innerHTML = html;
+      if (key.startsWith('review')) (modal.firstElementChild as HTMLElement | null)?.focus({ preventScroll: true });
+      else if (key === 'menu' && fromReview) modal.querySelector<HTMLElement>('[data-ui="review"]')?.focus({ preventScroll: true });
       if (!sameEvent) modal.firstElementChild?.classList.add('fresh');
       else {
         const lines = modal.querySelector('.lines');
@@ -256,6 +277,11 @@ export class App {
   /* ------------------------------------------------------------- input */
 
   private onClick(e: MouseEvent): void {
+    // Skor dan kotak centang di form review tidak punya data-ui, jadi dilindungi GUARD_MS di sini.
+    if (performance.now() < this.guardUntil && (e.target as HTMLElement).closest('#modal .review-form')) {
+      e.preventDefault();
+      return;
+    }
     const el = (e.target as HTMLElement).closest('[data-cmd],[data-ui]') as HTMLElement | null;
     if (!el) {
       if ((e.target as HTMLElement).id === 'modal' && this.overlay) this.closeOverlays();
@@ -279,6 +305,7 @@ export class App {
 
   private onInput(e: Event): void {
     const el = e.target as HTMLInputElement;
+    if (this.onReviewInput(e)) return;
     const key = el.dataset.set as keyof typeof store.meta.settings | undefined;
     if (!key) return;
     const value = el.type === 'checkbox' ? el.checked : Number(el.value);
@@ -370,6 +397,18 @@ export class App {
       case 'warnings':
         this.overlay = 'warnings';
         break;
+      case 'review':
+        this.reviewDraft ??= draftDari(bacaReview());
+        this.reviewDone = false;
+        if (!this.reviewSending) this.reviewMsg = null;
+        this.overlay = 'review';
+        break;
+      case 'review-cancel':
+        this.closeReview();
+        break;
+      case 'review-send':
+        void this.sendReview();
+        return;
       case 'close':
         this.overlay = null;
         break;
@@ -451,10 +490,58 @@ export class App {
     if (this.confirmText) {
       this.confirmText = null;
       this.confirmFn = null;
-    } else if (this.overlay) this.overlay = null;
+    } else if (this.overlay === 'review') this.closeReview();
+    else if (this.overlay) this.overlay = null;
     else if (this.selected) this.selected = null;
     else if (this.sub) this.sub = null;
     this.render();
+  }
+
+  /* ------------------------------------------------------------ review */
+
+  /** Menyalin isi form review ke draft. true bila kejadian berasal dari form review. */
+  private onReviewInput(e: Event): boolean {
+    if (!(e.target as HTMLElement).closest?.('#modal .review-form')) return false;
+    const form = readReviewForm(this.root);
+    if (form) this.reviewDraft = form.draft;
+    return true;
+  }
+
+  /** Menutup form review kembali ke Menu. Draft tetap tersimpan sampai review terkirim. */
+  private closeReview(): void {
+    const form = readReviewForm(this.root);
+    if (form) this.reviewDraft = form.draft;
+    this.reviewDone = false;
+    this.overlay = 'menu';
+  }
+
+  private async sendReview(): Promise<void> {
+    if (this.reviewSending) return;
+    const form = readReviewForm(this.root);
+    if (!form) return;
+    this.reviewDraft = form.draft;
+    const isi = isiReview(form.draft, idPerangkat(), form.website);
+    if (!isi) {
+      this.reviewMsg = 'skor';
+      syncReviewForm(this.root, false, this.reviewMsg);
+      return;
+    }
+    this.reviewSending = true;
+    this.reviewMsg = null;
+    syncReviewForm(this.root, true, null);
+    const hasil = await kirimReview(isi, navigator.onLine !== false);
+    this.reviewSending = false;
+    if (hasil === 'ok') {
+      simpanReview(isi, new Date().toISOString());
+      this.reviewDraft = null;
+      if (this.overlay === 'review') this.reviewDone = true;
+      else this.toast(PESAN_TERKIRIM, 'ok');
+      this.renderModal();
+      return;
+    }
+    this.reviewMsg = hasil;
+    if (this.overlay === 'review') syncReviewForm(this.root, false, hasil);
+    else this.toast(pesanReview(hasil), 'bad');
   }
 
   private exportFile(): void {

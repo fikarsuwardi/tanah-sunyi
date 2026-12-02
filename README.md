@@ -8,7 +8,8 @@ temukan penyintas lain, ungkap Fasilitas Candra, dan putuskan siapa yang pulang.
 
 Berjalan sepenuhnya di browser (desktop dan HP), tanpa server game, tanpa akun, bisa dimainkan
 offline setelah kunjungan pertama. Sejak 1.1.0 situs live mengirim satu catatan kunjungan ke laporan
-pribadi pemilik (lihat bagian Catatan kunjungan).
+pribadi pemilik (lihat bagian Catatan kunjungan). Sejak 1.2.0 pemain bisa mengirim review yang hanya
+dibaca pemilik (lihat bagian Review pemain).
 
 ## Menjalankan
 
@@ -45,6 +46,17 @@ dan negara dari Cloudflare; alamat IP tidak disimpan. Hanya dari situs live, tid
 tidak dengan `?debug=1`, dan game tidak pernah menunggunya. Pemain diberi tahu satu baris di Menu,
 Pengaturan.
 
+## Review pemain
+
+Permintaan pemilik 2 Des 2026: setelah pernah mulai main, Menu punya bagian "Review" (tombol "Tulis
+review" atau "Ubah review"). Formulirnya berisi skor 1 sampai 10 (wajib), teks (boleh kosong, maks
+1000 karakter), dan nama atau anonim. `src/review.ts` mengirimnya ke
+`https://laporan-game.pages.dev/api/review` dengan id perangkat yang sama dengan catatan kunjungan.
+Hanya pemilik yang membacanya di laporan pribadinya, tidak pernah tampil publik. Satu review per
+perangkat: kiriman berikutnya mengganti yang lama. Alamat IP tidak disimpan. Review terakhir yang
+berhasil disimpan di perangkat (`ts:review`) untuk mengisi ulang formulir. Laporan hanya menerima
+kiriman dari situs live, jadi dari localhost hasilnya selalu "gagal dikirim".
+
 ## Stack
 
 - Vite 6 (Node 22.11 belum didukung Vite 7), TypeScript strict, Vitest.
@@ -59,6 +71,8 @@ Pengaturan.
 ```
 src/
   main.ts                  Titik masuk: UI, Phaser, audio, service worker
+  kunjungan.ts             Catatan kunjungan untuk laporan pemilik
+  review.ts                Review pemain: isi kiriman, kode jawaban, review tersimpan (tanpa DOM)
   data/*.json              Isi game: item, resep, lokasi, aksi, cuaca, hewan, karakter, event,
                            dialog, quest, ending, skenario Pulau Seruni, nama pengetahuan
   game/
@@ -88,7 +102,8 @@ src/
     App.ts                 Kerangka layar, tab, modal, penangan klik tunggal, pelindung ketukan
     components/            StatusBar, ActionPanel, InventoryPanel, CraftingPanel, BasePanel,
                            CharacterPanel, QuestPanel, MapPanel, LogPanel, EventModal,
-                           DialogueModal, SavePanel, GameOverScreen, VictoryScreen, TitleScreen
+                           DialogueModal, SavePanel, ReviewModal, GameOverScreen, VictoryScreen,
+                           TitleScreen
   audio/sound.ts           Suasana dan efek Web Audio
   styles/main.css          Tema gelap: laut malam, hutan, abu vulkanik, api, ungu anomali
 tests/                     Unit test, bot keseimbangan, fuzz
@@ -121,6 +136,8 @@ event cerita, predator, dan event acak. UI dan peta digambar ulang dari state ba
 - Pengaturan suara, volume, teks besar, kurangi animasi, konfirmasi aksi berisiko.
 - Sejak 1.1.1 (permintaan pemilik 30 Nov 2026): bagian "Dukung pembuat game" di Menu, tautan
   "Traktir di Trakteer" ke https://trakteer.id/fikarsuwardi/tip (tab baru).
+- Sejak 1.2.0 (permintaan pemilik 2 Des 2026): bagian "Review" di Menu setelah pernah main, review
+  pemain hanya untuk pemilik.
 - Bisa dimainkan offline (service worker) dan di HP (portrait dan landscape).
 
 ## Test
@@ -134,3 +151,5 @@ event cerita, predator, dan event acak. UI dan peta digambar ulang dari state ba
 - `balance.test.ts`: bot yang bermain wajar mencapai hari ke-30 di sebagian besar seed; pemain yang
   diam mati karena dehidrasi dalam beberapa hari, selalu setelah diperingatkan.
 - `fuzz.test.ts`: ribuan perintah acak di 30 seed tanpa crash dan tanpa melanggar invarian.
+- `kunjungan.test.ts`, `review.test.ts`: isi catatan kunjungan dan review, pemangkasan, anonim, skor,
+  kode jawaban, dan review tersimpan.

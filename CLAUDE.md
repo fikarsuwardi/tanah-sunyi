@@ -20,5 +20,11 @@
   tautan biasa ke halaman Trakteer pemilik (`TRAKTEER_URL` di `src/ui/components/SavePanel.ts`),
   dibuka di tab baru. Tanpa kode pembayaran, SDK, atau pelacakan, dan jangan menambah fitur donasi
   atau pembayaran lain kecuali pemilik meminta.
+- Review pemain (permintaan pemilik 2 Des 2026): Menu punya bagian "Review" setelah pemain pernah
+  main (`bolehReview` di `src/review.ts`), tanpa pop-up dan tidak di layar game over atau ending.
+  Dikirim ke laporan pribadi pemilik `https://laporan-game.pages.dev/api/review` (proyek sendiri
+  `../laporan-game`); hanya pemilik yang membaca, tidak pernah tampil publik. Satu review per
+  perangkat (id `ts:perangkat`), kirim lagi mengganti. Tanpa IP. Review terakhir yang terkirim
+  disimpan di `ts:review`.
 - Deploy menerbitkan ke publik: tanya pemilik dulu. Commit hanya bila diminta, repo git lokal tanpa
   remote.

@@ -72,7 +72,8 @@ export function bolehKirim(host: string, online: boolean, debug: boolean, dev: b
   return host === HOST_LIVE && online && !debug && !dev;
 }
 
-function idPerangkat(): string {
+/** Id perangkat ini, dibuat sekali. Juga dipakai review pemain (`src/review.ts`). */
+export function idPerangkat(): string {
   try {
     const lama = localStorage.getItem(KUNCI_PERANGKAT);
     if (lama && /^[a-z0-9]{20}$/.test(lama)) return lama;
