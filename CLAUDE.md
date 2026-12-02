@@ -38,3 +38,8 @@
   dan Menu; kunjungan pertama mengikuti bahasa browser.
 - Deploy menerbitkan ke publik: tanya pemilik dulu. Commit hanya bila diminta, repo git lokal tanpa
   remote.
+- itch.io (permintaan pemilik 2 Des 2026): build yang sama juga terbit di
+  https://fikarsuwardi.itch.io/tanah-sunyi. itch menjalankannya dalam iframe di
+  `html-classic.itch.zone` (`HOST_ITCH` di `src/kunjungan.ts`); laporan-game menerima kunjungan dan
+  review dari sana dan menandai versinya " itch". Setiap rilis baru: unggah ulang zip `dist/` tanpa
+  `_headers` di halaman sunting itch (catatan di `itch/page.md`).
