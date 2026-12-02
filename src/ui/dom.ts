@@ -1,5 +1,6 @@
 /** Utilitas kecil untuk UI: escape HTML, paragraf, label risiko, ikon. */
 import type { RiskLabel, StatId } from '../game/types';
+import { L } from '../i18n/lang';
 
 export function esc(v: unknown): string {
   return String(v ?? '')
@@ -19,18 +20,27 @@ export function paras(text: string): string {
 export function riskPill(r: RiskLabel | undefined): string {
   if (!r) return '';
   const cls = r === 'Aman' ? 'ok' : r === 'Berisiko' ? 'warn' : 'danger';
-  return `<span class="pill pill-${cls}">${r}</span>`;
+  return `<span class="pill pill-${cls}">${riskWord(r)}</span>`;
 }
 
-export const STAT_LABEL: Record<StatId, string> = {
-  energi: 'Energi',
-  kenyang: 'Kenyang',
-  hidrasi: 'Hidrasi',
-  suhu: 'Suhu',
-  kesehatan: 'Kesehatan',
-  moral: 'Moral',
-  kebersihan: 'Bersih',
+/** Label risiko dalam bahasa aktif (logika tetap memakai label Indonesia). */
+export function riskWord(r: RiskLabel): string {
+  return r === 'Aman' ? L('Aman', 'Safe') : r === 'Berisiko' ? L('Berisiko', 'Risky') : L('Berbahaya', 'Dangerous');
+}
+
+const STAT_LABELS: Record<StatId, [string, string]> = {
+  energi: ['Energi', 'Energy'],
+  kenyang: ['Kenyang', 'Fullness'],
+  hidrasi: ['Hidrasi', 'Hydration'],
+  suhu: ['Suhu', 'Temp'],
+  kesehatan: ['Kesehatan', 'Health'],
+  moral: ['Moral', 'Morale'],
+  kebersihan: ['Bersih', 'Hygiene'],
 };
+
+export function statLabel(k: StatId): string {
+  return L(STAT_LABELS[k][0], STAT_LABELS[k][1]);
+}
 
 export const STAT_ICON: Record<StatId, string> = {
   energi: '⚡',

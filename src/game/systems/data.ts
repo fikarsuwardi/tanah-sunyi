@@ -27,6 +27,21 @@ import questsJson from '../../data/quests.json';
 import endingsJson from '../../data/endings.json';
 import scenarioJson from '../../data/scenario_pulau_seruni.json';
 import knowledgeJson from '../../data/knowledge.json';
+import enItems from '../../data/en/items.json';
+import enRecipes from '../../data/en/recipes.json';
+import enLocations from '../../data/en/locations.json';
+import enActions from '../../data/en/actions.json';
+import enWeather from '../../data/en/weather.json';
+import enAnimals from '../../data/en/animals.json';
+import enCharacters from '../../data/en/characters.json';
+import enEvents from '../../data/en/events.json';
+import enDialogues from '../../data/en/dialogues.json';
+import enQuests from '../../data/en/quests.json';
+import enEndings from '../../data/en/endings.json';
+import enScenario from '../../data/en/scenario_pulau_seruni.json';
+import enKnowledge from '../../data/en/knowledge.json';
+import { applyText } from '../../i18n/overlay';
+import { L, lang, setCurrentLang, type Lang } from '../../i18n/lang';
 
 function byId<T extends { id: string }>(list: T[]): Record<string, T> {
   const out: Record<string, T> = {};
@@ -62,9 +77,53 @@ for (const d of endingsData.deaths) DEATHS[d.cause] = d;
 export const SCENARIO = scenarioJson as unknown as ScenarioDef;
 export const KNOWLEDGE = knowledgeJson as Record<string, string>;
 
+/* -------------------------------------------------------------- bahasa */
+
+type Bag = Record<string, unknown>;
+
+/** Isi data dalam bahasa sumber, disalin sebelum terjemahan apa pun diterapkan. */
+const SOURCES: { live: Bag | Bag[]; original: unknown; en: unknown }[] = [
+  [ITEM_LIST, enItems],
+  [RECIPE_LIST, enRecipes],
+  [LOCATION_LIST, enLocations],
+  [ACTION_LIST, enActions],
+  [WEATHER_LIST, enWeather],
+  [ANIMAL_LIST, enAnimals],
+  [CHARACTER_LIST, enCharacters],
+  [EVENT_LIST, enEvents],
+  [DIALOGUE_LIST, enDialogues],
+  [QUEST_LIST, enQuests],
+  [endingsData.endings, (enEndings as Bag).endings],
+  [endingsData.epilog, (enEndings as Bag).epilog],
+  [endingsData.deaths, (enEndings as Bag).deaths],
+  [SCENARIO, enScenario],
+  [KNOWLEDGE, enKnowledge],
+].map(([live, en]) => ({ live: live as unknown as Bag | Bag[], original: structuredClone(live), en }));
+
+function refill(target: Bag, fresh: Bag): void {
+  for (const k of Object.keys(target)) delete target[k];
+  Object.assign(target, fresh);
+}
+
+/**
+ * Ganti bahasa semua isi game di tempat (objek data tetap sama, hanya teksnya yang berganti),
+ * sehingga semua sistem yang membaca registri langsung memakai bahasa baru.
+ */
+export function applyLanguage(l: Lang): void {
+  setCurrentLang(l);
+  for (const src of SOURCES) {
+    const base = structuredClone(src.original) as Bag | Bag[];
+    const next = (l === 'en' ? applyText(base, src.en) : base) as Bag | Bag[];
+    if (Array.isArray(src.live)) src.live.forEach((el, i) => refill(el, (next as Bag[])[i]));
+    else refill(src.live, next as Bag);
+  }
+}
+
+export { lang };
+
 export function itemName(id: string): string {
-  if (id === '_makanan') return 'makanan';
-  if (id === '_air') return 'air minum';
+  if (id === '_makanan') return L('makanan', 'food');
+  if (id === '_air') return L('air minum', 'drinking water');
   return ITEMS[id]?.name ?? id;
 }
 

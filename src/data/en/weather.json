@@ -1,0 +1,30 @@
+{
+ "cerah": {
+  "name": "Clear",
+  "desc": "A clean sky. Travel is efficient, but the sun drains the water from your body."
+ },
+ "berawan": {
+  "name": "Cloudy",
+  "desc": "A friendly overcast. Neutral, good for long journeys."
+ },
+ "hujan_ringan": {
+  "name": "Light rain",
+  "desc": "A long drizzle. Water is plentiful, fire is hard to light, and your body slowly chills."
+ },
+ "hujan_deras": {
+  "name": "Heavy rain",
+  "desc": "Rain that drowns out every sound. Water is plentiful, fire is nearly impossible, and body temperature drops fast."
+ },
+ "badai": {
+  "name": "Storm",
+  "desc": "Wind tears down trees and roofs. Travel is dangerous, animals hide, and shelters can be damaged."
+ },
+ "kabut_anomali": {
+  "name": "Anomaly fog",
+  "desc": "A purple fog that does not follow the wind. Navigation is hard, radios switch on by themselves, and strange things happen."
+ },
+ "gelombang_ekstrem": {
+  "name": "Extreme waves",
+  "desc": "The sea rages without any rain. The beach, the bay, and the strait are dangerous, and no boat can be launched."
+ }
+}

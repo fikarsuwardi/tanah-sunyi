@@ -8,6 +8,7 @@ import { CHARACTERS, charName } from './data';
 import { atBase, FOOD_PRIORITY, WATER_PRIORITY, takeFromStorage, takeItem, count } from './inventory';
 import { addLog, clamp, setFlag } from './util';
 import { changeStat } from './survival';
+import { L } from '../../i18n/lang';
 
 /** Nilai yang paling dihargai tiap karakter memperbesar kenaikan Trust. */
 const VALUE_AXIS: Partial<Record<RelCharId, JejakId>> = { sari: 'manusiawi', rendra: 'pragmatis', pakmat: 'pemberontak' };
@@ -62,7 +63,7 @@ export function joinAlly(s: GameState, id: AllyId): void {
   if (!a.companion) {
     a.companion = true;
     if (id === 'sari') delete s.flags.sari_sendiri;
-    addLog(s, `${charName(id)} bergabung di basismu. ${CHARACTERS[id].allyBenefit ?? ''}`, 'baik');
+    addLog(s, L(`${charName(id)} bergabung di basismu. ${CHARACTERS[id].allyBenefit ?? ''}`, `${charName(id)} joins your base. ${CHARACTERS[id].allyBenefit ?? ''}`), 'baik');
   }
 }
 
@@ -74,7 +75,7 @@ export function killAlly(s: GameState, id: AllyId, reason?: string): void {
   a.health = 0;
   setFlag(s, `${id}_mati`);
   changeStat(s, 'moral', -18);
-  addLog(s, reason ?? `${charName(id)} meninggal. Pulau ini terasa jauh lebih sunyi.`, 'buruk');
+  addLog(s, reason ?? L(`${charName(id)} meninggal. Pulau ini terasa jauh lebih sunyi.`, `${charName(id)} is dead. The island feels far quieter.`), 'buruk');
 }
 
 export function changeAllyHealth(s: GameState, id: AllyId, delta: number): void {
@@ -115,7 +116,7 @@ export function dailyAllies(s: GameState): void {
         changeAllyHealth(s, id, ate || drank ? -6 : -12);
         changeRelation(s, id, 'trust', -3);
         changeRelation(s, id, 'doubt', 4);
-        addLog(s, `${name} tidak mendapat jatah ${ate ? 'air' : drank ? 'makanan' : 'makan dan minum'} hari ini. Persediaan basis kosong.`, 'buruk');
+        addLog(s, L(`${name} tidak mendapat jatah ${ate ? 'air' : drank ? 'makanan' : 'makan dan minum'} hari ini. Persediaan basis kosong.`, `${name} got no ${ate ? 'water' : drank ? 'food' : 'food or water'} today. The base stores are empty.`), 'buruk');
       }
     } else if (s.ration === 'hemat') {
       const got = s.day % 2 === 0 ? feed(s, food) || feed(s, water) : feed(s, water) || feed(s, food);
@@ -126,7 +127,7 @@ export function dailyAllies(s: GameState): void {
       changeAllyHealth(s, id, -14);
       changeRelation(s, id, 'trust', -5);
       changeRelation(s, id, 'doubt', 6);
-      addLog(s, `${name} tidak mendapat jatah apa pun. Tubuhnya melemah.`, 'buruk');
+      addLog(s, L(`${name} tidak mendapat jatah apa pun. Tubuhnya melemah.`, `${name} got no rations at all and is getting weaker.`), 'buruk');
     }
     const a = s.allies[id];
     if (!a.alive) continue;
@@ -135,17 +136,17 @@ export function dailyAllies(s: GameState): void {
       for (const [item, qty] of Object.entries(daily.items)) s.storage[item] = (s.storage[item] ?? 0) + qty;
       addLog(s, daily.text, 'baik');
     }
-    if (a.health < 30) addLog(s, `${name} sangat lemah. Ia butuh makan, minum, atau obat.`, 'peringatan');
+    if (a.health < 30) addLog(s, L(`${name} sangat lemah. Ia butuh makan, minum, atau obat.`, `${name} is very weak and needs food, water, or medicine.`), 'peringatan');
     if (s.relations[id].bond >= 30 && atBase(s)) changeStat(s, 'moral', 2);
   }
 }
 
 export function relationWord(v: number): string {
-  if (v >= 75) return 'Sangat tinggi';
-  if (v >= 50) return 'Tinggi';
-  if (v >= 25) return 'Sedang';
-  if (v > 5) return 'Rendah';
-  return 'Tidak ada';
+  if (v >= 75) return L('Sangat tinggi', 'Very high');
+  if (v >= 50) return L('Tinggi', 'High');
+  if (v >= 25) return L('Sedang', 'Medium');
+  if (v > 5) return L('Rendah', 'Low');
+  return L('Tidak ada', 'None');
 }
 
 export { ALLY_IDS };

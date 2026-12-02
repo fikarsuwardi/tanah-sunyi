@@ -1,0 +1,185 @@
+{
+ "endings": {
+  "pulang_sendiri": {
+   "title": "Going Home Alone",
+   "tone": "Heavy with guilt",
+   "text": [
+    "The open sea greets you with silence. Seruni shrinks behind you, then becomes a line, then is gone.",
+    "Three days later a patrol boat finds you. They ask whether there was anyone else. You open your mouth, and for a moment no sound comes out.",
+    "Nadia holds you tight at the harbor in Makassar. Inside that embrace you can still hear the waves of Seruni, and the names you did not bring home."
+   ],
+   "variants": {
+    "ditinggal": "You know they are still there, waiting by a fire that is slowly dying. You chose the tools and the way out first. Again.",
+    "semua_mati": "There is no one left to bring. The island took them one by one, and you, the one who remains, must carry the rest.",
+    "tak_bertemu": "You never really looked for them. Sometimes, at night, you wonder who is still alive out there."
+   },
+   "howTo": "Leave the island without any allies, after learning enough of the truth about Candra."
+  },
+  "pulang_bersama": {
+   "title": "Going Home Together",
+   "tone": "Warm, imperfect",
+   "text": [
+    "The small boat is too full and too slow, but no one complains. {sekutu} sit pressed close against you, sharing the last of the water the way people share a prayer.",
+    "You take turns rowing and keeping watch. When the lights of a fishing boat appear on the horizon on the second day, no one cheers. You just look at each other, and laugh like fools.",
+    "Not every wound heals. Not every question gets an answer. But you do not go home alone, and this time you chose people first."
+   ],
+   "variants": {
+    "candra_mati": "Behind you, the sky over Seruni turns blue again. For the first time since 1987, the nights on that island will be full of stars.",
+    "candra_aktif": "Behind you, the purple light still pulses above the crater. You made it out. The island has not. Not yet."
+   },
+   "howTo": "Leave the island with at least two allies who are still alive and still trust you."
+  },
+  "sinyal_terakhir": {
+   "title": "The Last Signal",
+   "tone": "Heroic and tragic",
+   "text": [
+    "The CORE door closes behind you. Inside, the resonator crystal hums like a choir with no mouths.",
+    "You know the sequence. You are a technician. You always know the sequence. One by one you cut the lines, while the Signal speaks in Nadia's voice, then in your own, then in no one's voice at all.",
+    "Outside, the anomaly storm collapses into ordinary rain. For the first time in forty-four years, the sky over Seruni is full of stars. You do not see it. But you chose people, not tools. At last."
+   ],
+   "variants": {
+    "ada_sekutu": "Years later, a book is published bearing the name of the island. Its dedication page holds a single line: for Arun, who stayed so that we could go home.",
+    "sendiri": "No one is there to witness it. But in Makassar, Nadia wakes in the middle of the night with her brother's voice in her head, saying goodbye."
+   },
+   "howTo": "Shut down Candra with your own hands at the core in Eternal Crater, when there is no other way."
+  },
+  "kebenaran_terbuka": {
+   "title": "The Truth Revealed",
+   "tone": "Political and risky",
+   "text": [
+    "The Candra core data spreads within forty-eight hours: the 1987 reports, the names of the villagers, the contract for shipping a new resonator core aboard the Nusantara-7.",
+    "There are hearings. There are denials. There are men in suits knocking on your door at the wrong hour. Nadia testifies too, her voice shaking but never stopping.",
+    "The truth brings no one back. But Seruni Island is on the map now, and its name is spoken in buildings that once chose to forget it."
+   ],
+   "variants": {
+    "rendra_bersaksi": "Captain Rendra testifies on the third day of the hearings. He loses his license, and gets his sleep back.",
+    "rendra_tidak": "Captain Rendra's name appears on every page of the contract. He is never in the courtroom to defend himself."
+   },
+   "howTo": "Carry the Candra core data off the island and choose to make it public."
+  },
+  "pulau_dilindungi": {
+   "title": "The Protected Island",
+   "tone": "Melancholic and ecological",
+   "text": [
+    "Candra falls silent. Within a week the swamp water stops glowing. The butterflies return to the cave ceiling in numbers Sari has never seen before.",
+    "Sari and Pak Mat choose to stay. Someone has to guard this island from the next ship that comes carrying a contract, Pak Mat says. Someone has to record how nature heals itself, says Sari.",
+    "Seruni does not need a savior. It only needs a witness."
+   ],
+   "variants": {
+    "arun_tinggal": "You stay. You turn the old tower into a weather station and send one message to Makassar every full moon. Nadia always replies.",
+    "arun_pergi": "You leave in the small boat, carrying their letters to the outside world. Every year, on the same day, you come back with salt, medicine, and news."
+   },
+   "howTo": "Shut down Candra from the control room, keep Sari and Pak Mat alive, and listen to their wish to stay."
+  },
+  "korban_berikutnya": {
+   "title": "The Next Victim",
+   "tone": "Dark and unresolved",
+   "text": [
+    "You survived. That is what the news says: one survivor from the Nusantara-7, an accident caused by a magnetic storm, a natural tragedy.",
+    "You do not dispute it. You do not know enough to dispute it, or you choose not to know.",
+    "Six months later, another ship sails for the Karuna Islands with sealed cargo in its hold. On Seruni, the purple light pulses slowly above the crater, waiting."
+   ],
+   "variants": {
+    "sinyal_dipakai": "Sometimes, when the radio in your house hisses, you hear your own voice calling someone's name. The Signal keeps everything it has ever heard.",
+    "biasa": "Sometimes you dream of a sky without stars, and wake with the feeling that someone out there is counting days on a tree trunk."
+   },
+   "howTo": "Leave the island without exposing the truth, while Candra is still active."
+  },
+  "berdua": {
+   "title": "Two at Sea",
+   "tone": "Quiet and steadfast",
+   "text": [
+    "Only the two of you in that boat: you and {sekutu}. Room enough for silence, room enough for memories of those who did not come.",
+    "You take turns sleeping. When the night runs too long, you tell stories. About home, about the people waiting, about the island slowly turning into a dream.",
+    "You made it. Half of something, {sekutu} says as the rescue ship hauls you aboard. You nod. Half is better than nothing at all."
+   ],
+   "variants": {
+    "candra_mati": "The sky behind you is clear. Whatever you left behind on Seruni, at least Candra is no longer waiting for victims.",
+    "candra_aktif": "Behind you, the purple light still pulses. The two of you know the story. The question is whether the world will listen."
+   },
+   "howTo": "Leave the island with exactly one ally."
+  }
+ },
+ "epilog": {
+  "sari_ikut": "Sari returns to her laboratory and publishes her research on the water of Seruni. Every year she sends you one photo: a coral reef growing back.",
+  "sari_tinggal": "Sari stays on Seruni with her notebooks and a small weather station. She names a new species of butterfly after you.",
+  "sari_mati": "Sari is buried beneath the old tree in Seruni Forest, beside the tally of days that was never finished.",
+  "sari_ditinggal": "No one knows what happened to Sari after the boat left. You never dared to find out either.",
+  "sari_tak_bertemu": "A biologist named Sari Rahmadani is listed as missing along with the Nusantara-7. You never learn that she survived three weeks in the swamp.",
+  "pakmat_ikut": "Pak Mat sees a city for the first time in forty years. He hates all of it, except the coffee and the neighbors' grandchildren, who call him Atok.",
+  "pakmat_tinggal": "Pak Mat stays in his village, singing old songs to the sea every evening. In the end he dies peacefully, in the house whose windows are always clean.",
+  "pakmat_mati": "Pak Mat is buried at the old prayer house, beneath the names from 1987. His name is there now too.",
+  "pakmat_ditinggal": "Pak Mat stands on the village jetty as the boat pulls away. He does not wave.",
+  "pakmat_tak_bertemu": "In the abandoned village, a single oil lamp keeps burning, waiting for someone who never comes.",
+  "rendra_ikut": "Captain Rendra turns himself in to the maritime authorities a week after his return. He calls it paying a debt.",
+  "rendra_mati": "Captain Rendra never leaves Seruni. The island keeps his secrets along with Candra's.",
+  "rendra_ditinggal": "Captain Rendra waits in the tower on Wind Cliff, staring at the sea, waiting for a ship he knows will never come for him.",
+  "rendra_tak_bertemu": "You never followed the boot prints on Wreck Beach to where they ended.",
+  "nadia_tahu": "Nadia confesses everything: she once analyzed Candra's data, she knew the risks, and her last message in that file was her way of saying sorry.",
+  "nadia_tidak": "You never learn that your sister's name is stored in Candra's archives. Maybe that is for the best. Maybe not.",
+  "sinyal_mati": "The Signal falls silent. Sometimes you miss its voice, and that frightens you.",
+  "sinyal_aktif": "The Signal still broadcasts on the same frequency, mimicking the voices it has heard. Including yours."
+ },
+ "deaths": [
+  {
+   "title": "Dehydration",
+   "text": "First your body stops sweating, then it stops thinking clearly. You fall on the black sand and never get up again.",
+   "tip": "Water matters more than food. Build a rain catcher from the first day and never travel far without spare water. Coconuts on the beach are a lifesaver in the early days."
+  },
+  {
+   "title": "Starvation",
+   "text": "Your strength runs out before your day does. Every step feels like a climb, until you cannot take another.",
+   "tip": "Make a fishhook and a spear early. The fish in Moon Bay replenish every day. Cook food so it fills you more, and smoke meat so it does not rot."
+  },
+  {
+   "title": "Hypothermia",
+   "text": "The cold creeps in slowly, until even the shivering stops. You fall asleep in the rain and never feel anything again.",
+   "tip": "A shelter and a campfire are the difference between a cold night and a deadly one. Mend your clothes, and do not sleep outside in heavy rain or a storm."
+  },
+  {
+   "title": "Heatstroke",
+   "text": "The heat presses down on your head like a hand. The world spins, then turns white, then there is nothing.",
+   "tip": "Eternal Crater and clear middays are brutally hot. Go in the morning or the afternoon, bring water, and do not linger."
+  },
+  {
+   "title": "Infection",
+   "text": "That small wound swells, turns red, then poisons your blood. The fever carries you away in silence.",
+   "tip": "Treat wounds right away with medicine or herbs. Keep clean: bathe in clean water and avoid lingering in the swamp while you are wounded. Sari can teach you to make an herbal remedy."
+  },
+  {
+   "title": "Poisoning",
+   "text": "Your stomach burns, then your body rejects everything, even water. The poison wins.",
+   "tip": "Boil water before you drink it and cook food before you eat it. Forest berries are only safe if you know which kind they are."
+  },
+  {
+   "title": "Killed by a predator",
+   "text": "This island has hunters more patient than you. The last fight was too fast to remember.",
+   "tip": "Carry a torch when you travel in the afternoon or at night. A spear gives you the option to fight. If your body is already weak, take the safe way: throw food or back away."
+  },
+  {
+   "title": "Grave wounds",
+   "text": "Lost blood never comes back. You are too weak to tend to yourself.",
+   "tip": "An open wound drains your health every phase. Treat it as soon as you can, and rest until you recover before any long journey."
+  },
+  {
+   "title": "Volcanic gas",
+   "text": "The crater air tastes sweet for a moment, then your lungs refuse to breathe.",
+   "tip": "Make a cloth mask before you go to Eternal Crater, and leave the crater as soon as breathing feels heavy."
+  },
+  {
+   "title": "Swallowed by the storm",
+   "text": "Wind and water make no distinction between a person and a twig. The storm carries you away.",
+   "tip": "Do not travel far during a storm or extreme waves. Wait in your shelter. A big storm always comes with a warning first."
+  },
+  {
+   "title": "The Starless Night",
+   "text": "The sky turns pitch black. The stars go out one by one, and then so does your mind. The anomaly storm swallows Seruni, and you are still there.",
+   "tip": "The anomaly storm arrives at the end of day 30. Repair the boat, set up the beacon, or shut down Candra before time runs out."
+  },
+  {
+   "title": "Drowned",
+   "text": "The current of Wreck Strait wraps around your boat, then drags you under. The sea never gives back what it takes.",
+   "tip": "Launch the boat only in calm weather, with a boat that is truly ready and a route you understand."
+  }
+ ]
+}

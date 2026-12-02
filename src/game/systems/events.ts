@@ -4,6 +4,7 @@
  * animals.json.
  */
 import type {
+  ActiveEvent,
   AllyId,
   ChoiceDef,
   Check,
@@ -21,13 +22,14 @@ import type {
 import { ALLY_IDS, PHASES } from '../types';
 import { ANIMALS, EVENTS, EVENT_LIST, DIALOGUE_LIST, ITEMS, KNOWLEDGE, LOCATIONS, QUESTS, WEATHER, charName, itemName } from './data';
 import { addItem, atBase, canPay, have, loseStorage, pay, takeFromStorage, takeItem, wearTool } from './inventory';
-import { chance, pick, rand, weighted } from './rng';
-import { addCondition, changeStat, damage, removeCondition, weaknessPenalty } from './survival';
+import { chance, rand, weighted } from './rng';
+import { addCondition, changeStat, conditionName, damage, removeCondition, weaknessPenalty } from './survival';
 import { addJejak, changeAllyHealth, changeRelation, isCompanionHere, joinAlly, killAlly, present } from './relationship';
 import { addLog, actOf, clamp, recordDecision, setFlag } from './util';
 import { pushFx } from './fx';
 import { evaluateEnding, handleDepart } from './ending';
 import { setQuest } from './quest';
+import { L } from '../../i18n/lang';
 
 /* ------------------------------------------------------------- syarat */
 
@@ -84,17 +86,24 @@ export function checkConditions(s: GameState, c?: Conditions): boolean {
 
 /* -------------------------------------------------------------- efek */
 
-const STAT_NAMES: Record<StatId, string> = {
-  energi: 'Energi',
-  kenyang: 'Kenyang',
-  hidrasi: 'Hidrasi',
-  suhu: 'Suhu tubuh',
-  kesehatan: 'Kesehatan',
-  moral: 'Moral',
-  kebersihan: 'Kebersihan',
-};
-const REL_NAMES = { trust: 'kepercayaan', doubt: 'keraguan', bond: 'kedekatan' };
-const JEJAK_NAMES: Record<JejakId, string> = { manusiawi: 'Manusiawi', pragmatis: 'Pragmatis', pemberontak: 'Pemberontak' };
+export function statName(k: StatId): string {
+  const m: Record<StatId, [string, string]> = {
+    energi: ['Energi', 'Energy'],
+    kenyang: ['Kenyang', 'Fullness'],
+    hidrasi: ['Hidrasi', 'Hydration'],
+    suhu: ['Suhu tubuh', 'Body temperature'],
+    kesehatan: ['Kesehatan', 'Health'],
+    moral: ['Moral', 'Morale'],
+    kebersihan: ['Kebersihan', 'Hygiene'],
+  };
+  return L(m[k][0], m[k][1]);
+}
+function relName(k: 'trust' | 'doubt' | 'bond'): string {
+  return k === 'trust' ? L('kepercayaan', 'trust') : k === 'doubt' ? L('keraguan', 'doubt') : L('kedekatan', 'bond');
+}
+export function jejakName(k: JejakId): string {
+  return k === 'manusiawi' ? L('Manusiawi', 'Humane') : k === 'pragmatis' ? L('Pragmatis', 'Pragmatic') : L('Pemberontak', 'Rebel');
+}
 
 function signed(n: number): string {
   return n > 0 ? `+${n}` : `${n}`;
@@ -108,12 +117,12 @@ export function applyEffects(s: GameState, e: Effects | undefined): string[] {
     for (const [k, v] of Object.entries(e.stats)) {
       if (!v) continue;
       changeStat(s, k as StatId, v);
-      out.push(`${STAT_NAMES[k as StatId]} ${signed(v)}`);
+      out.push(`${statName(k as StatId)} ${signed(v)}`);
     }
   }
   if (e.damage) {
     damage(s, e.damage.amount, e.damage.cause);
-    out.push(`Kesehatan -${e.damage.amount}`);
+    out.push(`${statName('kesehatan')} -${e.damage.amount}`);
   }
   if (e.items) {
     for (const [id, n] of Object.entries(e.items)) {
@@ -130,16 +139,16 @@ export function applyEffects(s: GameState, e: Effects | undefined): string[] {
     for (const [id, n] of Object.entries(e.storage)) {
       if (n > 0) {
         s.storage[id] = (s.storage[id] ?? 0) + n;
-        out.push(`+${n} ${itemName(id)} di basis`);
+        out.push(L(`+${n} ${itemName(id)} di basis`, `+${n} ${itemName(id)} at base`));
       } else if (n < 0) {
         const got = takeFromStorage(s, id, -n);
-        if (got > 0) out.push(`-${got} ${itemName(id)} dari simpanan`);
+        if (got > 0) out.push(L(`-${got} ${itemName(id)} dari simpanan`, `-${got} ${itemName(id)} from storage`));
       }
     }
   }
   if (e.loseStorage) {
     const lost = loseStorage(s, e.loseStorage);
-    if (lost > 0) out.push(`${lost} barang di simpanan hilang`);
+    if (lost > 0) out.push(L(`${lost} barang di simpanan hilang`, `${lost} stored items lost`));
   }
   for (const f of e.flags ?? []) setFlag(s, f);
   for (const f of e.clearFlags ?? []) delete s.flags[f];
@@ -153,7 +162,7 @@ export function applyEffects(s: GameState, e: Effects | undefined): string[] {
         const v = rr[key];
         if (!v) continue;
         const d = changeRelation(s, id, key, v);
-        if (d !== 0) out.push(`${charName(id)}: ${REL_NAMES[key]} ${d > 0 ? 'naik' : 'turun'}`);
+        if (d !== 0) out.push(`${charName(id)}: ${relName(key)} ${d > 0 ? L('naik', 'up') : L('turun', 'down')}`);
       }
     }
   }
@@ -161,25 +170,25 @@ export function applyEffects(s: GameState, e: Effects | undefined): string[] {
     for (const [k, v] of Object.entries(e.jejak)) {
       if (!v) continue;
       addJejak(s, k as JejakId, v);
-      out.push(`Jejak ${JEJAK_NAMES[k as JejakId]} ${signed(v)}`);
+      out.push(L(`Jejak ${jejakName(k as JejakId)} ${signed(v)}`, `Mark: ${jejakName(k as JejakId)} ${signed(v)}`));
     }
   }
   for (const c of e.addCondition ?? []) {
     addCondition(s, c);
-    out.push(`Kondisi: ${c}`);
+    out.push(L(`Kondisi: ${conditionName(c)}`, `Condition: ${conditionName(c)}`));
   }
   for (const c of e.removeCondition ?? []) removeCondition(s, c);
   if (e.knowledge) {
     for (const k of e.knowledge) {
       if (s.knowledge.includes(k)) continue;
       s.knowledge.push(k);
-      out.push(`Pengetahuan baru: ${KNOWLEDGE[k] ?? k}`);
+      out.push(L(`Pengetahuan baru: ${KNOWLEDGE[k] ?? k}`, `New knowledge: ${KNOWLEDGE[k] ?? k}`));
     }
   }
   for (const l of e.discover ?? []) {
     if (!s.discovered.includes(l)) {
       s.discovered.push(l);
-      out.push(`Lokasi baru di peta: ${LOCATIONS[l]?.name ?? l}`);
+      out.push(L(`Lokasi baru di peta: ${LOCATIONS[l]?.name ?? l}`, `New place on the map: ${LOCATIONS[l]?.name ?? l}`));
     }
   }
   for (const l of e.unlock ?? []) if (!s.unlocked.includes(l)) s.unlocked.push(l);
@@ -191,10 +200,10 @@ export function applyEffects(s: GameState, e: Effects | undefined): string[] {
         continue;
       }
       cur.durability = clamp(cur.durability + d);
-      if (d < 0) out.push(`${itemName(id)} rusak (${Math.round(cur.durability)}%)`);
+      if (d < 0) out.push(L(`${itemName(id)} rusak (${Math.round(cur.durability)}%)`, `${itemName(id)} damaged (${Math.round(cur.durability)}%)`));
       if (cur.durability <= 0) {
         delete s.structures[id];
-        addLog(s, `${itemName(id)} hancur.`, 'buruk');
+        addLog(s, L(`${itemName(id)} hancur.`, `The ${itemName(id).toLowerCase()} is destroyed.`), 'buruk');
       }
     }
   }
@@ -208,7 +217,7 @@ export function applyEffects(s: GameState, e: Effects | undefined): string[] {
   for (const id of e.leave ?? []) {
     if (s.allies[id].companion) {
       s.allies[id].companion = false;
-      addLog(s, `${charName(id)} meninggalkan basis.`, 'buruk');
+      addLog(s, L(`${charName(id)} meninggalkan basis.`, `${charName(id)} leaves the base.`), 'buruk');
     }
   }
   if (e.allyHealth) {
@@ -225,18 +234,18 @@ export function applyEffects(s: GameState, e: Effects | undefined): string[] {
     s.candra = e.candra;
     if (e.candra === 'mati') {
       s.sinyalOn = false;
-      addLog(s, 'Candra mati. Dengung yang selama ini kamu kira bunyi pulau, berhenti.', 'cerita');
+      addLog(s, L('Candra mati. Dengung yang selama ini kamu kira bunyi pulau, berhenti.', 'Candra is dead. The hum you took for the sound of the island stops.'), 'cerita');
     }
   }
   if (e.truth) {
     s.truth = Math.max(0, s.truth + e.truth);
-    if (e.truth > 0) out.push('Kebenaran tentang Candra makin jelas');
+    if (e.truth > 0) out.push(L('Kebenaran tentang Candra makin jelas', 'The truth about Candra grows clearer'));
   }
   if (e.candraAlert) {
     s.candraAlert = Math.max(0, s.candraAlert + e.candraAlert);
     if (s.candraAlert >= 5 && s.candra === 'tidur') {
       s.candra = 'aktif';
-      addLog(s, 'Candra terbangun lebih awal. Langit di atas kawah mulai berpendar ungu.', 'peringatan');
+      addLog(s, L('Candra terbangun lebih awal. Langit di atas kawah mulai berpendar ungu.', 'Candra wakes early. The sky above the crater starts to glow purple.'), 'peringatan');
     }
   }
   if (e.sinyalStage !== undefined) s.sinyalStage = Math.max(s.sinyalStage, e.sinyalStage);
@@ -246,7 +255,7 @@ export function applyEffects(s: GameState, e: Effects | undefined): string[] {
     if (e.boat > 0 || s.flags.perahu_ditemukan) {
       const before = s.boat;
       s.boat = clamp(s.boat + e.boat);
-      if (s.boat !== before && e.boat < 0) out.push(`Perahu rusak (${s.boat}%)`);
+      if (s.boat !== before && e.boat < 0) out.push(L(`Perahu rusak (${s.boat}%)`, `Boat damaged (${s.boat}%)`));
     }
   }
   if (e.clothing) s.clothing = clamp(s.clothing + e.clothing);
@@ -301,12 +310,12 @@ export function choiceRisk(s: GameState, c: ChoiceDef): RiskLabel {
 }
 
 export function choiceAvailable(s: GameState, c: ChoiceDef): { ok: boolean; reason?: string } {
-  if (!checkConditions(s, c.requires)) return { ok: false, reason: c.requireHint ?? 'Syarat belum terpenuhi.' };
+  if (!checkConditions(s, c.requires)) return { ok: false, reason: c.requireHint ?? L('Syarat belum terpenuhi.', 'Requirements not met.') };
   if (!canPay(s, c.cost)) {
     const miss = Object.entries(c.cost ?? {})
       .filter(([id, n]) => have(s, id) < n)
       .map(([id, n]) => `${n} ${itemName(id)}`);
-    return { ok: false, reason: `Butuh ${miss.join(', ')}.` };
+    return { ok: false, reason: L(`Butuh ${miss.join(', ')}.`, `Needs ${miss.join(', ')}.`) };
   }
   return { ok: true };
 }
@@ -356,10 +365,9 @@ export function activateNext(s: GameState): void {
     const def = eventDef(id);
     if (!def) continue;
     const kind = id.startsWith('enc_') ? 'encounter' : def.lines || def.char ? 'dialog' : 'event';
-    let intro: string | undefined;
-    if (id.startsWith('enc_')) intro = pick(s, ANIMALS[id.slice(4)].intro);
-    else if (def.pool) intro = pick(s, def.pool);
-    s.active = { id, kind, emergency: !!def.emergency, intro };
+    const list = id.startsWith('enc_') ? ANIMALS[id.slice(4)].intro : def.pool;
+    const introIdx = list?.length ? Math.floor(rand(s) * list.length) : undefined;
+    s.active = { id, kind, emergency: !!def.emergency, introIdx };
     s.eventsSeen[id] = s.day;
     if (def.emergency) pushFx(def.type === 'predator' ? 'predator' : 'alarm');
     if (def.char === 'sinyal') pushFx('radio');
@@ -500,6 +508,13 @@ export function runScheduled(s: GameState): void {
     const def = EVENTS[x.event];
     if (def && checkConditions(s, def.conditions)) enqueue(s, x.event);
   }
+}
+
+/** Teks pembuka event aktif dalam bahasa yang sedang dipakai. */
+export function introText(act: ActiveEvent): string | undefined {
+  if (act.introIdx === undefined) return act.intro;
+  const list = act.id.startsWith('enc_') ? ANIMALS[act.id.slice(4)]?.intro : EVENTS[act.id]?.pool;
+  return list?.[act.introIdx] ?? act.intro;
 }
 
 export function questTitle(id: string): string {

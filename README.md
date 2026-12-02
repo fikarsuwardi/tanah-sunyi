@@ -98,6 +98,8 @@ src/
       save.ts              Autosave, save manual, ekspor, impor, versi, validasi
       state.ts             State permainan baru
       rng.ts, util.ts, fx.ts, data.ts
+  i18n/                    Bahasa: lang.ts (bahasa aktif, L()), overlay.ts (lapisan terjemahan data)
+  data/en/*.json           Terjemahan Inggris untuk setiap file data
   ui/
     App.ts                 Kerangka layar, tab, modal, penangan klik tunggal, pelindung ketukan
     components/            StatusBar, ActionPanel, InventoryPanel, CraftingPanel, BasePanel,
@@ -133,6 +135,8 @@ event cerita, predator, dan event acak. UI dan peta digambar ulang dari state ba
   Dilindungi, Korban Berikutnya, Dua Orang di Laut. Galeri ending tersimpan di perangkat.
 - Autosave tiap pergantian hari, save manual di basis, ekspor dan impor JSON, versi dan validasi,
   reset, New Game+.
+- Dua bahasa: Bahasa Indonesia dan English, bisa diganti kapan saja dari layar judul atau Menu.
+  Kunjungan pertama mengikuti bahasa browser.
 - Pengaturan suara, volume, teks besar, kurangi animasi, konfirmasi aksi berisiko.
 - Sejak 1.1.1 (permintaan pemilik 30 Nov 2026): bagian "Dukung pembuat game" di Menu, tautan
   "Traktir di Trakteer" ke https://trakteer.id/fikarsuwardi/tip (tab baru).

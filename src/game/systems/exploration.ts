@@ -6,6 +6,7 @@ import { chance, pick, rand } from './rng';
 import { addCondition, damage } from './survival';
 import { applyEffects, checkConditions, riskLabel } from './events';
 import { addLog } from './util';
+import { L } from '../../i18n/lang';
 
 export interface TravelOption {
   to: string;
@@ -46,24 +47,24 @@ export function travelOptions(s: GameState): TravelOption[] {
     const danger = travelDanger(s, c);
     const risk: RiskLabel = s.weather === 'badai' || danger >= 0.25 ? 'Berbahaya' : riskLabel(1 - danger * 2.2);
     let ok = discovered;
-    let reason: string | undefined = discovered ? undefined : 'Belum ditemukan. Jelajahi sekitar untuk menemukan jalan.';
+    let reason: string | undefined = discovered ? undefined : L('Belum ditemukan. Jelajahi sekitar untuk menemukan jalan.', 'Not found yet. Explore around to find the way.');
     if (ok && c.requires && !checkConditions(s, c.requires)) {
       ok = false;
-      reason = c.lockedText ?? 'Jalan ini belum bisa dilalui.';
+      reason = c.lockedText ?? L('Jalan ini belum bisa dilalui.', 'This path cannot be used yet.');
     }
     if (ok && !isUnlocked(s, c.to)) {
       ok = false;
-      reason = dest.lockedText ?? 'Tempat ini terkunci.';
+      reason = dest.lockedText ?? L('Tempat ini terkunci.', 'This place is locked.');
     }
-    return { to: c.to, name: discovered ? dest.name : 'Tempat yang belum dikenal', cost, risk, ok, reason, discovered };
+    return { to: c.to, name: discovered ? dest.name : L('Tempat yang belum dikenal', 'Unknown place'), cost, risk, ok, reason, discovered };
   });
 }
 
 /** Berjalan ke lokasi yang terhubung. Mengembalikan teks perjalanan. */
 export function travel(s: GameState, to: string): { ok: boolean; text: string; cost: number } {
   const opt = travelOptions(s).find((o) => o.to === to);
-  if (!opt) return { ok: false, text: 'Tidak ada jalan ke sana dari sini.', cost: 0 };
-  if (!opt.ok) return { ok: false, text: opt.reason ?? 'Jalan tertutup.', cost: 0 };
+  if (!opt) return { ok: false, text: L('Tidak ada jalan ke sana dari sini.', 'There is no path there from here.'), cost: 0 };
+  if (!opt.ok) return { ok: false, text: opt.reason ?? L('Jalan tertutup.', 'The path is blocked.'), cost: 0 };
   const conn = LOCATIONS[s.location].connections.find((c) => c.to === to)!;
   const danger = travelDanger(s, conn);
   const dest = LOCATIONS[to];
@@ -73,8 +74,8 @@ export function travel(s: GameState, to: string): { ok: boolean; text: string; c
   if (chance(s, danger)) {
     const storm = s.weather === 'badai' || s.weather === 'hujan_deras' || s.weather === 'gelombang_ekstrem';
     const mishaps = storm
-      ? ['Angin menjatuhkan dahan ke bahumu.', 'Kamu tergelincir di lumpur dan lututmu terbentur batu.']
-      : ['Kakimu terkilir di akar yang tersembunyi.', 'Duri rotan merobek lenganmu.', 'Batu longgar membuatmu jatuh terguling.'];
+      ? [L('Angin menjatuhkan dahan ke bahumu.', 'The wind drops a branch on your shoulder.'), L('Kamu tergelincir di lumpur dan lututmu terbentur batu.', 'You slip in the mud and crack your knee on a rock.')]
+      : [L('Kakimu terkilir di akar yang tersembunyi.', 'You twist your ankle on a hidden root.'), L('Duri rotan merobek lenganmu.', 'Rattan thorns tear your arm.'), L('Batu longgar membuatmu jatuh terguling.', 'A loose rock sends you tumbling.')];
     parts.push(pick(s, mishaps));
     damage(s, storm ? 8 : 5, storm ? 'badai' : 'luka');
     if (chance(s, 0.4)) addCondition(s, 'luka');
@@ -85,8 +86,8 @@ export function travel(s: GameState, to: string): { ok: boolean; text: string; c
   const first = !s.flags[`visit_${to}`];
   s.flags[`visit_${to}`] = 1;
   if (s.location === 'gua_kupu' && !s.flags.basis_gua && s.baseCamp === 'gua_kupu') s.flags.basis_gua = 1;
-  const text = `${first ? 'Tiba untuk pertama kali di' : 'Tiba di'} ${dest.name}.${parts.length ? ' ' + parts.join(' ') : ''}`;
-  addLog(s, `Tiba di ${dest.name}.${parts.length ? ' ' + parts.join(' ') : ''}`, parts.length ? 'buruk' : 'info');
+  const text = `${first ? L('Tiba untuk pertama kali di', 'You arrive for the first time at') : L('Tiba di', 'You arrive at')} ${dest.name}.${parts.length ? ' ' + parts.join(' ') : ''}`;
+  addLog(s, `${L('Tiba di', 'Arrived at')} ${dest.name}.${parts.length ? ' ' + parts.join(' ') : ''}`, parts.length ? 'buruk' : 'info');
   return { ok: true, text, cost: opt.cost };
 }
 
@@ -108,16 +109,16 @@ export function explore(s: GameState): { text: string; summary: string[] } {
     const id = pick(s, items);
     pool[id] -= 1;
     addItem(s, id, 1);
-    return { text: `Kamu menyisir lagi dan menemukan sedikit ${itemName(id).toLowerCase()} yang terlewat.`, summary: [`+1 ${itemName(id)}`] };
+    return { text: L(`Kamu menyisir lagi dan menemukan sedikit ${itemName(id).toLowerCase()} yang terlewat.`, `You search again and find a little ${itemName(id).toLowerCase()} you missed.`), summary: [`+1 ${itemName(id)}`] };
   }
-  return { text: 'Kamu menyisir tempat ini sekali lagi. Tidak ada yang baru, hanya kelelahan.', summary: [] };
+  return { text: L('Kamu menyisir tempat ini sekali lagi. Tidak ada yang baru, hanya kelelahan.', 'You search this place once more. Nothing new, only tiredness.'), summary: [] };
 }
 
 export function poolWord(n: number): string {
-  if (n >= 6) return 'Melimpah';
-  if (n >= 3) return 'Cukup';
-  if (n >= 1) return 'Sedikit';
-  return 'Habis';
+  if (n >= 6) return L('Melimpah', 'Plenty');
+  if (n >= 3) return L('Cukup', 'Some');
+  if (n >= 1) return L('Sedikit', 'Little');
+  return L('Habis', 'None');
 }
 
 export interface GatherOption {
@@ -137,9 +138,9 @@ export function gatherOptions(s: GameState): GatherOption[] {
     .map((r) => {
       const n = pool[r.item] ?? 0;
       let bonus: string | undefined;
-      if (r.item === 'kayu' && toolReady(s, 'kapak_batu')) bonus = 'Kapak: hasil ganda';
-      if (r.item === 'serat' && toolReady(s, 'pisau')) bonus = 'Pisau: hasil lebih';
-      if (r.item === 'air_kotor' && toolReady(s, 'ember')) bonus = 'Ember: hasil lebih';
+      if (r.item === 'kayu' && toolReady(s, 'kapak_batu')) bonus = L('Kapak: hasil ganda', 'Axe: double yield');
+      if (r.item === 'serat' && toolReady(s, 'pisau')) bonus = L('Pisau: hasil lebih', 'Knife: more yield');
+      if (r.item === 'air_kotor' && toolReady(s, 'ember')) bonus = L('Ember: hasil lebih', 'Bucket: more yield');
       return { item: r.item, name: itemName(r.item), amount: n, word: poolWord(n), renewable: r.regen > 0, bonus };
     });
 }
@@ -148,9 +149,9 @@ export function gatherOptions(s: GameState): GatherOption[] {
 export function gather(s: GameState, item: string): { ok: boolean; text: string } {
   const pool = s.pools[s.location] ?? {};
   const avail = pool[item] ?? 0;
-  if (avail <= 0) return { ok: false, text: `${itemName(item)} di sini sudah habis untuk sementara.` };
+  if (avail <= 0) return { ok: false, text: L(`${itemName(item)} di sini sudah habis untuk sementara.`, `The ${itemName(item).toLowerCase()} here has run out for now.`) };
   const w = ITEMS[item]?.weight ?? 1;
-  if (carryWeight(s) + w > carryLimit(s)) return { ok: false, text: 'Tasmu sudah penuh. Simpan barang di basis atau tinggalkan sebagian.' };
+  if (carryWeight(s) + w > carryLimit(s)) return { ok: false, text: L('Tasmu sudah penuh. Simpan barang di basis atau tinggalkan sebagian.', 'Your bag is full. Store items at the base or drop some.') };
   let n = 2;
   if (item === 'kayu' && toolReady(s, 'kapak_batu')) {
     n = 4;
@@ -171,5 +172,5 @@ export function gather(s: GameState, item: string): { ok: boolean; text: string 
   n = Math.min(n, room);
   pool[item] = avail - n;
   addItem(s, item, n);
-  return { ok: true, text: `Kamu mengumpulkan ${n} ${itemName(item).toLowerCase()}.` };
+  return { ok: true, text: L(`Kamu mengumpulkan ${n} ${itemName(item).toLowerCase()}.`, `You gather ${n} ${itemName(item).toLowerCase()}.`) };
 }

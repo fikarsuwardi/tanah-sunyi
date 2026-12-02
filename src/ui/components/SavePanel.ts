@@ -1,6 +1,7 @@
 /** Menu: simpan manual, muat, ekspor, impor, reset, pengaturan, review, dan tautan dukungan. */
 import type { Settings } from '../../game/systems/save';
 import { esc } from '../dom';
+import { L, LANGS, LANG_NAMES, LANG_SHORT, lang } from '../../i18n/lang';
 
 export interface SaveInfo {
   inGame: boolean;
@@ -17,47 +18,56 @@ export const TRAKTEER_URL = 'https://trakteer.id/fikarsuwardi/tip';
 
 function when(iso: string): string {
   try {
-    return new Date(iso).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+    return new Date(iso).toLocaleString(lang() === 'en' ? 'en-GB' : 'id-ID', { dateStyle: 'medium', timeStyle: 'short' });
   } catch {
     return iso;
   }
 }
 
+/** Pemilih bahasa. `short` untuk layar judul (ID / EN). */
+export function languageSwitch(short = false): string {
+  const opts = LANGS.map(
+    (l) => `<button class="seg ${lang() === l ? 'on' : ''}" data-ui="lang:${l}" lang="${l}" aria-pressed="${lang() === l}">${short ? LANG_SHORT[l] : LANG_NAMES[l]}</button>`,
+  ).join('');
+  return `<div class="segs lang-switch ${short ? 'short' : ''}" role="group" aria-label="${L('Bahasa', 'Language')}">${opts}</div>`;
+}
+
 export function renderSettings(st: Settings): string {
-  return `<h4>Pengaturan</h4>
-    <label class="toggle"><input type="checkbox" data-set="sound" ${st.sound ? 'checked' : ''}> Suara</label>
-    <label class="slider">Volume <input type="range" min="0" max="1" step="0.05" value="${st.volume}" data-set="volume"></label>
-    <label class="toggle"><input type="checkbox" data-set="bigText" ${st.bigText ? 'checked' : ''}> Teks besar</label>
-    <label class="toggle"><input type="checkbox" data-set="reduceMotion" ${st.reduceMotion ? 'checked' : ''}> Kurangi animasi</label>
-    <label class="toggle"><input type="checkbox" data-set="confirmRisky" ${st.confirmRisky ? 'checked' : ''}> Konfirmasi aksi berisiko</label>
-    <p class="muted small">Setiap kunjungan dihitung untuk statistik kami: jenis perangkat dan perkiraan kota. Alamat IP tidak disimpan.</p>`;
+  return `<h4>${L('Pengaturan', 'Settings')}</h4>
+    ${languageSwitch()}
+    <label class="toggle"><input type="checkbox" data-set="sound" ${st.sound ? 'checked' : ''}> ${L('Suara', 'Sound')}</label>
+    <label class="slider">${L('Volume', 'Volume')} <input type="range" min="0" max="1" step="0.05" value="${st.volume}" data-set="volume"></label>
+    <label class="toggle"><input type="checkbox" data-set="bigText" ${st.bigText ? 'checked' : ''}> ${L('Teks besar', 'Large text')}</label>
+    <label class="toggle"><input type="checkbox" data-set="reduceMotion" ${st.reduceMotion ? 'checked' : ''}> ${L('Kurangi animasi', 'Reduce motion')}</label>
+    <label class="toggle"><input type="checkbox" data-set="confirmRisky" ${st.confirmRisky ? 'checked' : ''}> ${L('Konfirmasi aksi berisiko', 'Confirm risky actions')}</label>
+    <p class="muted small">${L('Setiap kunjungan dihitung untuk statistik kami: jenis perangkat dan perkiraan kota. Alamat IP tidak disimpan.', 'Each visit is counted for our statistics: device type and approximate city. IP addresses are not stored.')}</p>`;
 }
 
 export function renderSavePanel(info: SaveInfo, st: Settings): string {
-  const auto = info.auto ? `Autosave: hari ${info.auto.day}, ${esc(when(info.auto.savedAt))}` : 'Belum ada autosave.';
-  const manual = info.manual ? `Save manual: hari ${info.manual.day}, ${esc(when(info.manual.savedAt))}` : 'Belum ada save manual.';
+  const auto = info.auto ? L(`Autosave: hari ${info.auto.day}, ${esc(when(info.auto.savedAt))}`, `Autosave: day ${info.auto.day}, ${esc(when(info.auto.savedAt))}`) : L('Belum ada autosave.', 'No autosave yet.');
+  const manual = info.manual ? L(`Save manual: hari ${info.manual.day}, ${esc(when(info.manual.savedAt))}`, `Manual save: day ${info.manual.day}, ${esc(when(info.manual.savedAt))}`) : L('Belum ada save manual.', 'No manual save yet.');
   return `<div class="modal-card menu">
-    <div class="sub-head"><h2>Menu</h2><button class="icon-btn" data-ui="close" aria-label="Tutup">✕</button></div>
-    ${info.inGame ? `<h4>Simpan</h4>
-      <p class="muted small">Permainan tersimpan otomatis setiap pergantian hari. Simpan manual hanya bisa di basis (${esc(info.baseName)}).</p>
-      <button class="btn btn-wide" data-ui="save-manual" ${info.canManual ? '' : 'disabled'}>Simpan manual di basis</button>` : ''}
+    <div class="sub-head"><h2>Menu</h2><button class="icon-btn" data-ui="close" aria-label="${L('Tutup', 'Close')}">✕</button></div>
+    ${info.inGame ? `<h4>${L('Simpan', 'Save')}</h4>
+      <p class="muted small">${L(`Permainan tersimpan otomatis setiap pergantian hari. Simpan manual hanya bisa di basis (${esc(info.baseName)}).`, `The game saves automatically every new day. Manual saves only work at your base (${esc(info.baseName)}).`)}</p>
+      <button class="btn btn-wide" data-ui="save-manual" ${info.canManual ? '' : 'disabled'}>${L('Simpan manual di basis', 'Manual save at base')}</button>` : ''}
     <p class="muted small">${auto}<br>${manual}</p>
     <div class="btn-row">
-      <button class="btn" data-ui="load-manual" ${info.manual ? '' : 'disabled'}>Muat save manual</button>
-      ${info.inGame ? '<button class="btn" data-ui="export">Ekspor save (.json)</button>' : ''}
-      <button class="btn" data-ui="import">Impor save</button>
+      <button class="btn" data-ui="load-manual" ${info.manual ? '' : 'disabled'}>${L('Muat save manual', 'Load manual save')}</button>
+      ${info.inGame ? `<button class="btn" data-ui="export">${L('Ekspor save (.json)', 'Export save (.json)')}</button>` : ''}
+      <button class="btn" data-ui="import">${L('Impor save', 'Import save')}</button>
     </div>
     ${renderSettings(st)}
     ${info.review ? `<h4>Review</h4>
-    <p class="muted small">Ceritakan pendapatmu ke pembuat game. Hanya pembuat game yang membacanya.</p>
-    <button class="btn btn-wide" data-ui="review">${info.review === 'ubah' ? 'Ubah review' : 'Tulis review'}</button>` : ''}
-    <h4>Dukung pembuat game</h4>
-    <p class="muted small">Game ini gratis. Kalau kamu suka, kamu bisa mentraktir pembuatnya lewat Trakteer.</p>
-    <a class="btn btn-wide" href="${TRAKTEER_URL}" target="_blank" rel="noopener">Traktir di Trakteer</a>
-    <h4>Lainnya</h4>
+    <p class="muted small">${L('Ceritakan pendapatmu ke pembuat game. Hanya pembuat game yang membacanya.', 'Tell the game maker what you think. Only the game maker reads it.')}</p>
+    <button class="btn btn-wide" data-ui="review">${info.review === 'ubah' ? L('Ubah review', 'Edit review') : L('Tulis review', 'Write a review')}</button>` : ''}
+    <h4>${L('Dukung pembuat game', 'Support the game maker')}</h4>
+    <p class="muted small">${L('Game ini gratis. Kalau kamu suka, kamu bisa mentraktir pembuatnya lewat Trakteer.', 'This game is free. If you enjoy it, you can treat its maker on Trakteer.')}</p>
+    <a class="btn btn-wide" href="${TRAKTEER_URL}" target="_blank" rel="noopener">${L('Traktir di Trakteer', 'Treat on Trakteer')}</a>
+    <h4>${L('Lainnya', 'Other')}</h4>
     <div class="btn-row">
-      ${info.inGame ? '<button class="btn btn-ghost" data-ui="title">Kembali ke judul</button>' : ''}
-      <button class="btn btn-danger" data-ui="reset" data-confirm="Hapus semua save di perangkat ini? Ending yang sudah terbuka tetap tersimpan.">Reset permainan</button>
+      ${info.inGame ? `<button class="btn btn-ghost" data-ui="title">${L('Kembali ke judul', 'Back to title')}</button>` : ''}
+      <button class="btn btn-danger" data-ui="reset" data-confirm="${L('Hapus semua save di perangkat ini? Ending yang sudah terbuka tetap tersimpan.', 'Delete every save on this device? Endings you have unlocked stay saved.')}">${L('Reset permainan', 'Reset game')}</button>
     </div>
   </div>`;
 }

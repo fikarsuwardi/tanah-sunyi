@@ -1,0 +1,312 @@
+{
+ "babi_hutan": {
+  "name": "Wild boar",
+  "desc": "A full-grown male, as heavy as two men, with curved tusks. It charges when it feels cornered.",
+  "intro": [
+   "The brush ahead of you explodes. A wild boar snorts, its yellow tusks flashing, its front hooves scraping the ground.",
+   "A musty stench stings your nose before you see it: a big wild boar, ears flat against its head, ready to charge."
+  ],
+  "tactics": {
+   "hindar": {
+    "text": "Back away slowly, keep your eyes on it",
+    "hint": "Needs nothing. Failure means a wound.",
+    "success": {
+     "text": "You back away one step at a time. The boar snorts once more, then goes back to rooting in the dirt."
+    },
+    "fail": {
+     "text": "The boar charges. Its tusk tears open your calf before it bolts into the brush."
+    }
+   },
+   "sembunyi": {
+    "text": "Climb the nearest tree",
+    "hint": "Drains your energy. Branches can break.",
+    "success": {
+     "text": "You haul yourself onto a low branch. The boar rams the trunk twice, then loses interest and leaves."
+    },
+    "fail": {
+     "text": "The branch snaps. You land hard, and the boar tramples your hand before it runs off."
+    }
+   },
+   "obor": {
+    "text": "Swing a lit torch",
+    "hint": "Needs a torch. Almost every animal fears fire.",
+    "requireHint": "You are not carrying a torch.",
+    "success": {
+     "text": "The flame at the end of the torch makes the boar squeal and crash away through the brush."
+    },
+    "fail": {
+     "text": "A gust of wind snuffs out your torch at the worst moment. The boar rams into your hip."
+    }
+   },
+   "tombak": {
+    "text": "Face it with your spear",
+    "hint": "Needs a spear. Success means meat, failure means a serious wound.",
+    "requireHint": "You are not carrying a spear.",
+    "success": {
+     "text": "Your spear sinks into the boar's shoulder. The fight is short and brutal. Tonight there is meat."
+    },
+    "fail": {
+     "text": "Your spear misses. The boar slams into your stomach and you tumble into the mud."
+    }
+   },
+   "umpan": {
+    "text": "Throw food to one side",
+    "hint": "You lose one food item, but you are almost certainly safe.",
+    "success": {
+     "text": "You throw your rations into the brush. The boar goes after them, and you leave without looking back."
+    },
+    "fail": {
+     "text": "The boar ignores the bait and rams your knee."
+    }
+   },
+   "terima": {
+    "text": "Guard your head, take the hit",
+    "hint": "A minor injury for certain, but all your items stay safe.",
+    "success": {
+     "text": "You curl up and shield your head. The boar slams into you once, hard, then leaves. Bruised, but whole."
+    }
+   }
+  }
+ },
+ "ular": {
+  "name": "Snake",
+  "desc": "A brown-patterned ground snake, moderately venomous. It only strikes when stepped on or threatened.",
+  "intro": [
+   "Something hisses near your feet. A snake patterned like dry leaves raises its head, its neck flaring.",
+   "The stick you were reaching for moves. The snake coils, ready to strike."
+  ],
+  "tactics": {
+   "hindar": {
+    "text": "Back off slowly, keep your feet away",
+    "hint": "Usually works. Failure means a bite.",
+    "success": {
+     "text": "You draw your foot back slowly. The snake lowers its head and slips into a crack between the rocks."
+    },
+    "fail": {
+     "text": "The snake strikes faster than your eyes can follow. Your ankle burns with venom."
+    }
+   },
+   "sembunyi": {
+    "text": "Freeze, do not move",
+    "hint": "Snakes only strike at what moves.",
+    "success": {
+     "text": "You hold your breath for a very long time. The snake loses interest and slithers away."
+    },
+    "fail": {
+     "text": "Your leg goes numb and shifts, just slightly. It is enough for the snake to strike."
+    }
+   },
+   "obor": {
+    "text": "Drive it off with a torch",
+    "hint": "Needs a torch.",
+    "requireHint": "You are not carrying a torch.",
+    "success": {
+     "text": "The heat of the torch makes the snake recoil and vanish into the brush."
+    },
+    "fail": {
+     "text": "The snake strikes at the flame, then at your hand."
+    }
+   },
+   "tombak": {
+    "text": "Spear its head",
+    "hint": "Needs a spear. Success means meat.",
+    "requireHint": "You are not carrying a spear.",
+    "success": {
+     "text": "One clean thrust. There is not much meat on it, but it is more than nothing."
+    },
+    "fail": {
+     "text": "Your spear sticks in the ground. The snake bites your hand before it escapes."
+    }
+   },
+   "terima": {
+    "text": "Kick and run, take the bite if it comes",
+    "hint": "Almost certainly bitten, but it is over quickly.",
+    "success": {
+     "text": "You kick at the ground and run. Its fangs still manage to graze your calf."
+    }
+   }
+  }
+ },
+ "buaya": {
+  "name": "Saltwater crocodile",
+  "desc": "A saltwater crocodile as long as a boat. It lies still for hours, then moves like lightning at the water's edge.",
+  "intro": [
+   "A log at the water's edge opens its eyes. A saltwater crocodile, as long as a boat, glides toward you without a sound.",
+   "The murky water ahead of you ripples with no wind. A jagged snout breaks the surface, then two yellow eyes."
+  ],
+  "tactics": {
+   "hindar": {
+    "text": "Get away from the water, to high ground",
+    "hint": "Crocodiles are slow on land. Failure means a heavy bite.",
+    "success": {
+     "text": "You run from the water's edge. The crocodile stops in the mud and sinks out of sight again."
+    },
+    "fail": {
+     "text": "The mud traps your feet. The crocodile's jaws snap onto your calf before you kick yourself free."
+    }
+   },
+   "sembunyi": {
+    "text": "Keep still behind the mangrove roots",
+    "hint": "Crocodiles hunt by sensing ripples in the water.",
+    "success": {
+     "text": "You press yourself behind the roots, motionless. The crocodile glides past a hand's width away."
+    },
+    "fail": {
+     "text": "The roots are slick and you slip into the water. The crocodile lunges."
+    }
+   },
+   "obor": {
+    "text": "Swing the torch at its snout",
+    "hint": "Needs a torch. Crocodiles do not fear fire much.",
+    "requireHint": "You are not carrying a torch.",
+    "success": {
+     "text": "Fire in front of its eyes makes the crocodile hesitate, just long enough for you to back away."
+    },
+    "fail": {
+     "text": "The crocodile lunges straight through the flame."
+    }
+   },
+   "tombak": {
+    "text": "Spear it in the eye",
+    "hint": "Needs a spear. Very dangerous.",
+    "requireHint": "You are not carrying a spear.",
+    "success": {
+     "text": "The tip of your spear finds the crocodile's eye. It rolls and vanishes into the black water."
+    },
+    "fail": {
+     "text": "Your spear snaps against the crocodile's scales. Its jaws slam into your thigh."
+    }
+   },
+   "umpan": {
+    "text": "Throw food into the water",
+    "hint": "You lose one food item.",
+    "success": {
+     "text": "Your rations hit the water. The crocodile turns to snatch them, and you get away."
+    },
+    "fail": {
+     "text": "The crocodile is not interested. Its tail smashes into your legs."
+    }
+   }
+  }
+ },
+ "jaguar": {
+  "name": "Jaguar",
+  "desc": "A big spotted cat that somehow ended up on this island. Perhaps a Candra test animal that got loose. A patient night hunter.",
+  "intro": [
+   "The forest goes suddenly silent. On a branch above you, a pair of green eyes. A jaguar, its spots like the shadows of leaves.",
+   "A low growl, very close. A jaguar steps out of the brush, slowly, weighing just how weak you are."
+  ],
+  "tactics": {
+   "hindar": {
+    "text": "Back away slowly, do not run",
+    "hint": "Running invites a chase.",
+    "success": {
+     "text": "You back away without turning your back on it. The jaguar yawns, as if you were not worth the chase."
+    },
+    "fail": {
+     "text": "It leaps. Its claws rake your shoulder before it slinks back into the dark."
+    }
+   },
+   "sembunyi": {
+    "text": "Look big, shout, make noise",
+    "hint": "Big cats sometimes back off from prey that fights back.",
+    "success": {
+     "text": "You raise your arms and yell as loud as you can. The jaguar backs off, its tail flicking in annoyance."
+    },
+    "fail": {
+     "text": "Your shouting is not enough. It pounces and you are thrown to the ground."
+    }
+   },
+   "obor": {
+    "text": "Thrust the fire at it",
+    "hint": "Needs a torch. The best choice against a big cat.",
+    "requireHint": "You are not carrying a torch.",
+    "success": {
+     "text": "The fire makes its eyes narrow. The jaguar turns and vanishes without a sound."
+    },
+    "fail": {
+     "text": "It waits for your flame to falter, then strikes at your arm."
+    }
+   },
+   "tombak": {
+    "text": "Brace your spear, meet its charge",
+    "hint": "Needs a spear. Very dangerous.",
+    "requireHint": "You are not carrying a spear.",
+    "success": {
+     "text": "It leaps straight onto the point of your spear. The jaguar is wounded and flees. It will not be back any time soon."
+    },
+    "fail": {
+     "text": "Your spear slips from your grip. Claws and teeth, then darkness for a moment."
+    }
+   },
+   "umpan": {
+    "text": "Throw food, back away",
+    "hint": "You lose one food item. A hungry cat is easily distracted.",
+    "success": {
+     "text": "It sniffs the rations you threw and chooses the meal that does not fight back."
+    },
+    "fail": {
+     "text": "It ignores the bait. You only manage to run after its claws have touched your back."
+    }
+   }
+  }
+ },
+ "burung_pantai": {
+  "name": "Aggressive shorebirds",
+  "desc": "A flock of black gulls guarding their nests. They go for your head and steal your food.",
+  "intro": [
+   "The sky above you is full of wings. A flock of black gulls dives at you, screaming. You are too close to their nests.",
+   "A beak strikes the back of your head. Dozens of shorebirds circle overhead, taking aim at your bag."
+  ],
+  "tactics": {
+   "hindar": {
+    "text": "Duck and move away from the nests",
+    "hint": "Usually works.",
+    "success": {
+     "text": "You cover your head and walk quickly away. Their screams fade behind you."
+    },
+    "fail": {
+     "text": "Sharp beaks peck at your head and hands until they bleed."
+    }
+   },
+   "sembunyi": {
+    "text": "Take cover under a rock",
+    "hint": "Safe, but it wastes time.",
+    "success": {
+     "text": "You wait under an overhanging rock until the flock grows bored."
+    },
+    "fail": {
+     "text": "They wait more patiently than you do, and attack the moment you come out."
+    }
+   },
+   "obor": {
+    "text": "Swing the torch through the air",
+    "hint": "Needs a torch.",
+    "requireHint": "You are not carrying a torch.",
+    "success": {
+     "text": "Smoke and flame scatter the flock."
+    },
+    "fail": {
+     "text": "The smoke only makes them angrier."
+    }
+   },
+   "umpan": {
+    "text": "Throw food onto the sand",
+    "hint": "You lose one food item.",
+    "success": {
+     "text": "The flock fights over the food you threw and forgets about you entirely."
+    },
+    "fail": {
+     "text": "They grab the food and keep chasing you anyway."
+    }
+   },
+   "terima": {
+    "text": "Just push through",
+    "hint": "A few pecks for certain, but it is over quickly.",
+    "success": {
+     "text": "You run straight through the flock. A few pecks, a little blood, but it is over."
+    }
+   }
+  }
+ }
+}

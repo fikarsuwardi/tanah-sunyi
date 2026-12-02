@@ -310,3 +310,9 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
   .left { height: auto; }
   .warns { display: none; }
 }
+
+/* ---------------------------------------------------------- bahasa */
+.title-top { display: flex; justify-content: space-between; align-items: center; gap: 0.6em; flex-wrap: wrap; }
+.lang-switch { margin: 0.2em 0 0.4em; }
+.lang-switch.short { margin: 0; }
+.lang-switch.short .seg { min-height: 32px; padding: 0.15em 0.7em; font-size: 0.85em; letter-spacing: 0.06em; }

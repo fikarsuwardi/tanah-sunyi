@@ -6,6 +6,7 @@ import { applyEffects, checkConditions } from './events';
 import { isCompanionHere } from './relationship';
 import { addLog, clamp, setFlag } from './util';
 import { pushFx } from './fx';
+import { L } from '../../i18n/lang';
 
 export interface RecipeStatus {
   def: RecipeDef;
@@ -26,16 +27,16 @@ export function canFoundBase(s: GameState): boolean {
 function stationCheck(s: GameState, r: RecipeDef): string | null {
   if (r.station === 'mana_saja') return null;
   if (r.station === 'api') {
-    if (!atBase(s) || !s.structures.api_unggun) return 'Butuh api unggun di basis.';
-    if (s.fire <= 0) return 'Api unggun harus menyala. Gunakan aksi Membuat api.';
+    if (!atBase(s) || !s.structures.api_unggun) return L('Butuh api unggun di basis.', 'Needs a campfire at the base.');
+    if (s.fire <= 0) return L('Api unggun harus menyala. Gunakan aksi Membuat api.', 'The campfire must be lit. Use the Make fire action.');
     return null;
   }
   if (r.station === 'basis') {
     if (atBase(s)) return null;
     if (r.output.structure === 'shelter' && canFoundBase(s)) return null;
-    return `Hanya bisa di basis (${LOCATIONS[s.baseCamp]?.name ?? s.baseCamp}).`;
+    return L(`Hanya bisa di basis (${LOCATIONS[s.baseCamp]?.name ?? s.baseCamp}).`, `Only at your base (${LOCATIONS[s.baseCamp]?.name ?? s.baseCamp}).`);
   }
-  if (s.location !== r.station) return `Hanya bisa di ${LOCATIONS[r.station]?.name ?? r.station}.`;
+  if (s.location !== r.station) return L(`Hanya bisa di ${LOCATIONS[r.station]?.name ?? r.station}.`, `Only at ${LOCATIONS[r.station]?.name ?? r.station}.`);
   return null;
 }
 
@@ -50,18 +51,18 @@ function batchFor(s: GameState, r: RecipeDef): number {
 function repairBlock(s: GameState, r: RecipeDef): string | null {
   switch (r.output.repair) {
     case 'pakaian':
-      return s.clothing >= 95 ? 'Pakaianmu masih utuh.' : null;
+      return s.clothing >= 95 ? L('Pakaianmu masih utuh.', 'Your clothes are still whole.') : null;
     case 'alat': {
       const worn = Object.keys(s.inventory).some((id) => {
         const d = ITEMS[id]?.durability;
         return d && (s.durability[id] ?? d) < d;
       });
-      return worn ? null : 'Tidak ada alat yang aus.';
+      return worn ? null : L('Tidak ada alat yang aus.', 'No tools are worn.');
     }
     case 'shelter':
-      return (s.structures.shelter?.durability ?? 100) >= 98 ? 'Shelter masih kokoh.' : null;
+      return (s.structures.shelter?.durability ?? 100) >= 98 ? L('Shelter masih kokoh.', 'The shelter is still sturdy.') : null;
     case 'perahu':
-      return s.boat >= 100 ? 'Perahu sudah siap berlayar.' : null;
+      return s.boat >= 100 ? L('Perahu sudah siap berlayar.', 'The boat is ready to sail.') : null;
     default:
       return null;
   }
@@ -71,14 +72,14 @@ export function recipeStatus(s: GameState, r: RecipeDef): RecipeStatus {
   const reasons: string[] = [];
   const st = stationCheck(s, r);
   if (st) reasons.push(st);
-  if (r.knowledge && !s.knowledge.includes(r.knowledge)) reasons.push(r.knowledgeHint ?? `Butuh pengetahuan: ${KNOWLEDGE[r.knowledge] ?? r.knowledge}.`);
-  if (r.requires && !checkConditions(s, r.requires)) reasons.push(r.requiresHint ?? 'Syarat belum terpenuhi.');
-  if (r.output.structure && s.structures[r.output.structure]) reasons.push('Sudah dibangun.');
-  if (r.output.item && ITEMS[r.output.item]?.category === 'langka' && have(s, r.output.item) > 0) reasons.push('Kamu sudah memilikinya.');
+  if (r.knowledge && !s.knowledge.includes(r.knowledge)) reasons.push(r.knowledgeHint ?? L(`Butuh pengetahuan: ${KNOWLEDGE[r.knowledge] ?? r.knowledge}.`, `Needs knowledge: ${KNOWLEDGE[r.knowledge] ?? r.knowledge}.`));
+  if (r.requires && !checkConditions(s, r.requires)) reasons.push(r.requiresHint ?? L('Syarat belum terpenuhi.', 'Requirements not met.'));
+  if (r.output.structure && s.structures[r.output.structure]) reasons.push(L('Sudah dibangun.', 'Already built.'));
+  if (r.output.item && ITEMS[r.output.item]?.category === 'langka' && have(s, r.output.item) > 0) reasons.push(L('Kamu sudah memilikinya.', 'You already have one.'));
   const rb = repairBlock(s, r);
   if (rb) reasons.push(rb);
   for (const t of r.tools ?? []) {
-    if (!toolReady(s, t)) reasons.push(toolBroken(s, t) ? `${itemName(t)} rusak.` : `Butuh ${itemName(t)}.`);
+    if (!toolReady(s, t)) reasons.push(toolBroken(s, t) ? L(`${itemName(t)} rusak.`, `${itemName(t)} is broken.`) : L(`Butuh ${itemName(t)}.`, `Needs ${itemName(t)}.`));
   }
   const missing: string[] = [];
   for (const [id, n] of Object.entries(r.inputs)) {
@@ -96,9 +97,9 @@ export function recipesByKind(s: GameState, kinds: RecipeDef['kind'][]): RecipeS
 /** Jalankan resep. Pemanggil yang menghabiskan aksi (lihat actions.ts). */
 export function craft(s: GameState, id: string): { ok: boolean; text: string; summary: string[] } {
   const r = RECIPE_LIST.find((x) => x.id === id);
-  if (!r) return { ok: false, text: 'Resep tidak dikenal.', summary: [] };
+  if (!r) return { ok: false, text: L('Resep tidak dikenal.', 'Unknown recipe.'), summary: [] };
   const st = recipeStatus(s, r);
-  if (!st.ok) return { ok: false, text: [...st.reasons, ...st.missing.map((m) => `Kurang ${m}`)].join(' '), summary: [] };
+  if (!st.ok) return { ok: false, text: [...st.reasons, ...st.missing.map((m) => L(`Kurang ${m}`, `Missing ${m}`))].join(' '), summary: [] };
   const n = r.kind === 'masak' ? st.batch : 1;
   for (const [item, need] of Object.entries(r.inputs)) takeItem(s, item, need * n);
   for (const t of r.tools ?? []) wearTool(s, t);
@@ -109,35 +110,35 @@ export function craft(s: GameState, id: string): { ok: boolean; text: string; su
   if (o.item) {
     addItem(s, o.item, (o.qty ?? 1) * n);
     summary.push(`+${(o.qty ?? 1) * n} ${itemName(o.item)}`);
-    text = `Kamu membuat ${(o.qty ?? 1) * n > 1 ? (o.qty ?? 1) * n + ' ' : ''}${itemName(o.item).toLowerCase()}.`;
+    text = L(`Kamu membuat ${(o.qty ?? 1) * n > 1 ? (o.qty ?? 1) * n + ' ' : ''}${itemName(o.item).toLowerCase()}.`, `You make ${(o.qty ?? 1) * n > 1 ? (o.qty ?? 1) * n + ' ' : ''}${itemName(o.item).toLowerCase()}.`);
   }
   if (o.structure) {
     if (o.structure === 'shelter' && s.location !== s.baseCamp) {
       s.baseCamp = s.location;
-      addLog(s, `${LOCATIONS[s.location].name} kini menjadi basismu.`, 'baik');
+      addLog(s, L(`${LOCATIONS[s.location].name} kini menjadi basismu.`, `${LOCATIONS[s.location].name} is now your base.`), 'baik');
     }
     s.structures[o.structure] = { durability: 100 };
     if (o.structure === 'shelter' && s.baseCamp === 'gua_kupu') setFlag(s, 'basis_gua');
-    text = `${itemName(o.structure)} berdiri.`;
-    summary.push(`Bangunan baru: ${itemName(o.structure)}`);
+    text = L(`${itemName(o.structure)} berdiri.`, `The ${itemName(o.structure).toLowerCase()} is built.`);
+    summary.push(L(`Bangunan baru: ${itemName(o.structure)}`, `New structure: ${itemName(o.structure)}`));
   }
   if (o.repair === 'pakaian') {
     s.clothing = clamp(s.clothing + (o.amount ?? 40));
-    text = 'Pakaianmu kembali utuh, sebisanya.';
+    text = L('Pakaianmu kembali utuh, sebisanya.', 'Your clothes are whole again, more or less.');
   } else if (o.repair === 'alat') {
     const fixed = repairTools(s, o.amount ?? 60);
-    text = `Kamu memperbaiki ${fixed.join(', ').toLowerCase()}.`;
+    text = L(`Kamu memperbaiki ${fixed.join(', ').toLowerCase()}.`, `You repair: ${fixed.join(', ').toLowerCase()}.`);
   } else if (o.repair === 'shelter' && s.structures.shelter) {
     s.structures.shelter.durability = clamp(s.structures.shelter.durability + (o.amount ?? 40));
-    text = 'Shelter kembali kokoh.';
+    text = L('Shelter kembali kokoh.', 'The shelter is sturdy again.');
   } else if (o.repair === 'perahu') {
     const gain = (o.amount ?? 20) + (s.knowledge.includes('ilmu_perahu') ? 12 : 0) + (isCompanionHere(s, 'pakmat') || s.allies.pakmat.companion ? 8 : 0);
     s.boat = clamp(s.boat + gain);
-    text = s.boat >= 100 ? 'Perahu siap berlayar. Layarnya menggembung oleh angin pertama.' : `${itemName('perahu_kecil')}: ${s.boat}% siap.`;
-    summary.push(`Perahu ${s.boat}%`);
+    text = s.boat >= 100 ? L('Perahu siap berlayar. Layarnya menggembung oleh angin pertama.', 'The boat is ready to sail. Its sail fills with the first wind.') : L(`${itemName('perahu_kecil')}: ${s.boat}% siap.`, `${itemName('perahu_kecil')}: ${s.boat}% ready.`);
+    summary.push(L(`Perahu ${s.boat}%`, `Boat ${s.boat}%`));
   } else if (o.repair === 'menara') {
     setFlag(s, 'menara_diperbaiki');
-    text = 'Antena menara tersambung kembali. Menara ini bisa memancarkan sinyal lagi.';
+    text = L('Antena menara tersambung kembali. Menara ini bisa memancarkan sinyal lagi.', 'The tower antenna is reconnected. It can transmit again.');
   }
   summary.push(...applyEffects(s, r.effects));
   pushFx(r.kind === 'masak' ? 'api' : 'craft');

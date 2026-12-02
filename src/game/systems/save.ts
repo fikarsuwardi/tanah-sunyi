@@ -7,6 +7,7 @@ import type { GameState } from '../types';
 import { PHASES, STAT_IDS } from '../types';
 import { ITEMS, LOCATIONS } from './data';
 import { newGame, SAVE_VERSION } from './state';
+import { L, detectLang, isLang, type Lang } from '../../i18n/lang';
 
 export const KEY_AUTO = 'tanah-sunyi:auto';
 export const KEY_MANUAL = 'tanah-sunyi:manual';
@@ -25,6 +26,7 @@ export interface Settings {
   bigText: boolean;
   reduceMotion: boolean;
   confirmRisky: boolean;
+  lang: Lang;
 }
 
 export interface Meta {
@@ -34,7 +36,12 @@ export interface Meta {
   settings: Settings;
 }
 
-export const DEFAULT_SETTINGS: Settings = { sound: true, volume: 0.6, bigText: false, reduceMotion: false, confirmRisky: true };
+export const DEFAULT_SETTINGS: Settings = { sound: true, volume: 0.6, bigText: false, reduceMotion: false, confirmRisky: true, lang: 'id' };
+
+/** Bahasa untuk kunjungan pertama, dari bahasa browser. */
+function browserLang(): Lang {
+  return detectLang(typeof navigator === 'undefined' ? 'id' : navigator.language);
+}
 
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
@@ -76,20 +83,20 @@ export function validate(raw: unknown): ValidateResult {
     try {
       data = JSON.parse(raw);
     } catch {
-      return { ok: false, error: 'File bukan JSON yang valid.' };
+      return { ok: false, error: L('File bukan JSON yang valid.', 'The file is not valid JSON.') };
     }
   }
-  if (!isObj(data) || data.game !== 'tanah-sunyi') return { ok: false, error: 'Ini bukan file save TANAH SUNYI.' };
+  if (!isObj(data) || data.game !== 'tanah-sunyi') return { ok: false, error: L('Ini bukan file save TANAH SUNYI.', 'This is not a TANAH SUNYI save file.') };
   const version = typeof data.version === 'number' ? data.version : 0;
-  if (version < 1 || version > SAVE_VERSION) return { ok: false, error: `Versi save ${version} tidak didukung oleh game ini (versi ${SAVE_VERSION}).` };
-  if (!isObj(data.state)) return { ok: false, error: 'Isi save rusak: state tidak ditemukan.' };
+  if (version < 1 || version > SAVE_VERSION) return { ok: false, error: L(`Versi save ${version} tidak didukung oleh game ini (versi ${SAVE_VERSION}).`, `Save version ${version} is not supported by this game (version ${SAVE_VERSION}).`) };
+  if (!isObj(data.state)) return { ok: false, error: L('Isi save rusak: state tidak ditemukan.', 'The save is damaged: no game state found.') };
   const st = migrate(data.state, version);
   const day = st.day;
-  if (typeof day !== 'number' || day < 1 || day > 40) return { ok: false, error: 'Isi save rusak: hari tidak valid.' };
-  if (typeof st.phase !== 'string' || !PHASES.includes(st.phase as never)) return { ok: false, error: 'Isi save rusak: fase tidak valid.' };
-  if (!isObj(st.stats) || !STAT_IDS.every((k) => typeof (st.stats as Record<string, unknown>)[k] === 'number')) return { ok: false, error: 'Isi save rusak: status karakter tidak lengkap.' };
-  if (typeof st.location !== 'string' || !LOCATIONS[st.location]) return { ok: false, error: 'Isi save rusak: lokasi tidak dikenal.' };
-  if (!isObj(st.inventory)) return { ok: false, error: 'Isi save rusak: inventori tidak valid.' };
+  if (typeof day !== 'number' || day < 1 || day > 40) return { ok: false, error: L('Isi save rusak: hari tidak valid.', 'The save is damaged: invalid day.') };
+  if (typeof st.phase !== 'string' || !PHASES.includes(st.phase as never)) return { ok: false, error: L('Isi save rusak: fase tidak valid.', 'The save is damaged: invalid phase.') };
+  if (!isObj(st.stats) || !STAT_IDS.every((k) => typeof (st.stats as Record<string, unknown>)[k] === 'number')) return { ok: false, error: L('Isi save rusak: status karakter tidak lengkap.', 'The save is damaged: character status is incomplete.') };
+  if (typeof st.location !== 'string' || !LOCATIONS[st.location]) return { ok: false, error: L('Isi save rusak: lokasi tidak dikenal.', 'The save is damaged: unknown location.') };
+  if (!isObj(st.inventory)) return { ok: false, error: L('Isi save rusak: inventori tidak valid.', 'The save is damaged: invalid inventory.') };
   for (const bag of ['inventory', 'storage'] as const) {
     const b = st[bag];
     if (!isObj(b)) continue;
@@ -118,7 +125,7 @@ export function saveTo(key: string, s: GameState, store: Store | null = storage(
 
 export function loadFrom(key: string, store: Store | null = storage()): ValidateResult {
   const raw = store?.getItem(key);
-  if (!raw) return { ok: false, error: 'Belum ada save.' };
+  if (!raw) return { ok: false, error: L('Belum ada save.', 'No save yet.') };
   return validate(raw);
 }
 
@@ -139,7 +146,7 @@ export function clearSaves(store: Store | null = storage()): void {
 }
 
 export function loadMeta(store: Store | null = storage()): Meta {
-  const fresh: Meta = { endings: [], deaths: 0, runs: 0, settings: { ...DEFAULT_SETTINGS } };
+  const fresh: Meta = { endings: [], deaths: 0, runs: 0, settings: { ...DEFAULT_SETTINGS, lang: browserLang() } };
   try {
     const raw = store?.getItem(KEY_META);
     if (!raw) return fresh;
@@ -148,7 +155,7 @@ export function loadMeta(store: Store | null = storage()): Meta {
       endings: Array.isArray(m.endings) ? m.endings.filter((e) => typeof e === 'string') : [],
       deaths: typeof m.deaths === 'number' ? m.deaths : 0,
       runs: typeof m.runs === 'number' ? m.runs : 0,
-      settings: { ...DEFAULT_SETTINGS, ...(isObj(m.settings) ? m.settings : {}) },
+      settings: { ...DEFAULT_SETTINGS, ...(isObj(m.settings) ? m.settings : {}), lang: isObj(m.settings) && isLang(m.settings.lang) ? m.settings.lang : browserLang() },
     };
   } catch {
     return fresh;

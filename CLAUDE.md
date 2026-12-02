@@ -26,5 +26,11 @@
   `../laporan-game`); hanya pemilik yang membaca, tidak pernah tampil publik. Satu review per
   perangkat (id `ts:perangkat`), kirim lagi mengganti. Tanpa IP. Review terakhir yang terkirim
   disimpan di `ts:review`.
+- Dua bahasa (permintaan pemilik 2 Des 2026): Bahasa Indonesia adalah sumber, bahasa Inggris
+  lapisan terjemahan. Isi game ada di `src/data/en/*.json` (bentuk sama dengan sumber, hanya teks;
+  kerangka dibuat `npx vite-node tools/i18n-skeleton.ts <folder>`), teks di kode lewat `L('id', 'en')`
+  dari `src/i18n/lang.ts`. Teks baru untuk pemain wajib punya versi Inggris; `tests/i18n.test.ts`
+  menolak terjemahan yang hilang atau masih berbahasa Indonesia. Pemilih bahasa ada di layar judul
+  dan Menu; kunjungan pertama mengikuti bahasa browser.
 - Deploy menerbitkan ke publik: tanya pemilik dulu. Commit hanya bila diminta, repo git lokal tanpa
   remote.

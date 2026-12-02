@@ -4,6 +4,7 @@ import { QUESTS, QUEST_LIST } from './data';
 import { addLog } from './util';
 import { applyEffects, checkConditions } from './events';
 import { pushFx } from './fx';
+import { L } from '../../i18n/lang';
 
 export function setQuest(s: GameState, id: string, v: QuestStatus | number): void {
   const def = QUESTS[id];
@@ -17,13 +18,13 @@ export function setQuest(s: GameState, id: string, v: QuestStatus | number): voi
   if (q.status === v || q.status === 'done') return;
   if (v === 'active' && q.status !== 'inactive') return;
   q.status = v;
-  if (v === 'active') addLog(s, `Tujuan baru: ${def.title}.`, 'cerita');
+  if (v === 'active') addLog(s, L(`Tujuan baru: ${def.title}.`, `New goal: ${def.title}.`), 'cerita');
   if (v === 'done') {
     q.step = def.steps.length;
-    addLog(s, `Tujuan selesai: ${def.title}.`, 'baik');
+    addLog(s, L(`Tujuan selesai: ${def.title}.`, `Goal complete: ${def.title}.`), 'baik');
     pushFx('sukses');
   }
-  if (v === 'failed') addLog(s, `Tujuan gagal: ${def.title}.`, 'buruk');
+  if (v === 'failed') addLog(s, L(`Tujuan gagal: ${def.title}.`, `Goal failed: ${def.title}.`), 'buruk');
 }
 
 /** Periksa semua quest aktif dan majukan langkah yang sudah terpenuhi. */
@@ -59,7 +60,7 @@ export function objectives(s: GameState): Objective[] {
     const q = s.quests[def.id];
     if (!q || q.status === 'inactive') continue;
     const step = def.steps[Math.min(q.step, def.steps.length - 1)];
-    out.push({ id: def.id, title: def.title, type: def.type, text: q.status === 'done' ? 'Selesai.' : step.text, hint: q.status === 'done' ? def.desc : step.hint, step: q.step, total: def.steps.length, status: q.status });
+    out.push({ id: def.id, title: def.title, type: def.type, text: q.status === 'done' ? L('Selesai.', 'Done.') : step.text, hint: q.status === 'done' ? def.desc : step.hint, step: q.step, total: def.steps.length, status: q.status });
   }
   return out.sort((a, b) => Number(a.status === 'done') - Number(b.status === 'done') || Number(a.type === 'pribadi') - Number(b.type === 'pribadi'));
 }

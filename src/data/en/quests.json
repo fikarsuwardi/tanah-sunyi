@@ -1,0 +1,152 @@
+{
+ "q_air_atap": {
+  "title": "Water and a Roof",
+  "desc": "The human body lasts three days without water, and three hours without shelter in a storm. Start with the basics.",
+  "steps": [
+   {
+    "text": "Find a steady source of water.",
+    "hint": "Build a rain catcher at the base, or set up a campfire and boil water from the river.",
+    "effects": {
+     "log": "Water is no longer a question you ask every hour. For the first time, you can think further ahead than tomorrow morning."
+    }
+   },
+   {
+    "text": "Build a shelter.",
+    "hint": "Gather wood, fiber, and cloth, then build a shelter. Butterfly Cave also offers natural protection.",
+    "effects": {
+     "log": "A roof over your head. The rain is only a sound now, not an enemy."
+    }
+   }
+  ]
+ },
+ "q_suara_radio": {
+  "title": "The Voice on the Radio",
+  "desc": "The broken radio from the emergency kit picks up a voice that says your name. Who is speaking, and from where?",
+  "steps": [
+   {
+    "text": "Gather cable, electronic parts, and batteries.",
+    "hint": "The old tower on Wind Cliff holds spare parts. You need rope to climb it."
+   },
+   {
+    "text": "Build an emergency radio.",
+    "hint": "Open Crafting. Arun's skills as a technician are enough for this."
+   },
+   {
+    "text": "Listen to the Signal until it gives you a direction.",
+    "hint": "Use the Check radio action, especially in fog or on high ground.",
+    "effects": {
+     "log": "The voice has a direction. Now the question is: will you follow it?"
+    }
+   }
+  ]
+ },
+ "q_jejak": {
+  "title": "Traces of Survivors",
+  "desc": "Scratches on a tree, ashes in a cave, boot prints in the mud. You are not the first person to be stranded on Seruni.",
+  "steps": [
+   {
+    "text": "Find out who once lived on this island.",
+    "hint": "Explore Butterfly Cave all the way to its deepest alcove."
+   },
+   {
+    "text": "Find other survivors of the Nusantara-7.",
+    "hint": "Explore the forest, the bay, and the swamp. Someone may need help."
+   }
+  ]
+ },
+ "q_jaring": {
+  "title": "The Web",
+  "desc": "This island has inhabitants, a history, and a system that is still running. Pull all the threads together.",
+  "steps": [
+   {
+    "text": "Find the source of the smoke in the east.",
+    "hint": "Explore Moon Bay, then follow the path to the Abandoned Village."
+   },
+   {
+    "text": "Find Captain Rendra.",
+    "hint": "Boot prints lead toward the highlands. The tower on Wind Cliff is the best place to wait for rescue."
+   },
+   {
+    "text": "Get inside the Candra Facility.",
+    "hint": "You need an access card, a gate code from the Signal, or the secret waterway that Pak Mat knows about."
+   },
+   {
+    "text": "Uncover what happened on the Starless Night.",
+    "hint": "Gather evidence: documents, recordings, testimony. The truth needs more than one source.",
+    "effects": {
+     "log": "The pieces finally form a picture. Candra was not an accident. Candra was a decision."
+    }
+   }
+  ]
+ },
+ "q_jalan_pulang": {
+  "title": "The Way Home",
+  "desc": "The next anomaly storm arrives at the end of day 30. Choose your way out: the boat, the beacon, or stopping Candra.",
+  "steps": [
+   {
+    "text": "Prepare a way out: repair the boat, set up the beacon, or stop Candra.",
+    "hint": "The boat in Moon Bay needs many rounds of repair. The beacon needs the tower and the radio. Candra can be stopped from the control room or from the core in the crater."
+   },
+   {
+    "text": "Leave the island, or decide to stay.",
+    "hint": "Use the Escape route action at Wreck Strait, Wind Cliff, or Eternal Crater."
+   }
+  ]
+ },
+ "q_sampel": {
+  "title": "The Glowing Water",
+  "desc": "Sari suspects the water of Black Swamp holds answers about the anomaly. She needs a sample, and time.",
+  "steps": [
+   {
+    "text": "Take a sample of the glowing water in Black Swamp.",
+    "hint": "Explore Black Swamp until you find the glowing water, then collect it with the Gather action."
+   },
+   {
+    "text": "Give the sample to Sari.",
+    "hint": "Talk to Sari at the base."
+   }
+  ]
+ },
+ "q_legenda": {
+  "title": "The Legend of Seruni",
+  "desc": "Pak Mat keeps stories about this island, and about the son he lost.",
+  "steps": [
+   {
+    "text": "Listen to Pak Mat's stories by the fire.",
+    "hint": "Spend a night with Pak Mat while the fire is burning."
+   },
+   {
+    "text": "Make sure Pak Mat learns the truth about his son's voice.",
+    "hint": "The Signal mimics the voices of people it once recorded. Is Pak Mat ready to hear it?"
+   }
+  ]
+ },
+ "q_kargo": {
+  "title": "The Secret Cargo",
+  "desc": "Captain Rendra wants you to retrieve something from the wreck without the others knowing.",
+  "steps": [
+   {
+    "text": "Retrieve the sealed cargo case from the hold of the Nusantara-7.",
+    "hint": "After a big storm, the forward hold at Wreck Beach breaks open. Explore or gather there."
+   },
+   {
+    "text": "Decide what to do with the case.",
+    "hint": "Hand it to Rendra, open it yourself, or show it to the others."
+   }
+  ]
+ },
+ "q_nadia": {
+  "title": "Nadia's File",
+  "desc": "Your sister's name turns up somewhere it should not be. What is Nadia's connection to Candra?",
+  "steps": [
+   {
+    "text": "Search the old communication archives at the Candra Facility.",
+    "hint": "Candra's archive room comes back to life as the anomaly storm draws near."
+   },
+   {
+    "text": "Read Nadia's last message.",
+    "hint": "Use Nadia's file from your bag."
+   }
+  ]
+ }
+}

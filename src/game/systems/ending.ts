@@ -12,6 +12,7 @@ import { damage } from './survival';
 import { addLog, setFlag } from './util';
 import { pushFx } from './fx';
 import { enqueue } from './events';
+import { L } from '../../i18n/lang';
 
 const BOAT_SEATS = 2;
 
@@ -32,7 +33,7 @@ export function handleDepart(s: GameState, mode: 'semua' | 'sendiri' | 'tinggal'
     if (!nav && !chance(s, 0.55)) {
       damage(s, 28, 'tenggelam');
       s.boat = Math.max(0, s.boat - 40);
-      addLog(s, 'Kabut menelan celah karang. Perahu menghantam batu dan kamu terseret kembali ke pantai, setengah tenggelam.', 'buruk');
+      addLog(s, L('Kabut menelan celah karang. Perahu menghantam batu dan kamu terseret kembali ke pantai, setengah tenggelam.', 'The fog swallows the gap in the reef. The boat hits rock and you are dragged back to shore, half drowned.'), 'buruk');
       return;
     }
   }
@@ -52,7 +53,7 @@ export function handleDepart(s: GameState, mode: 'semua' | 'sendiri' | 'tinggal'
       if (party.includes('pakmat')) {
         party = party.filter((id) => id !== 'pakmat');
         setFlag(s, 'pakmat_tinggal');
-        addLog(s, 'Pak Mat menepuk lambung perahu. "Perahu ini milik anakku, tapi laut milikku. Aku tinggal. Pergilah."', 'cerita');
+        addLog(s, L('Pak Mat menepuk lambung perahu. "Perahu ini milik anakku, tapi laut milikku. Aku tinggal. Pergilah."', 'Pak Mat pats the hull. "This boat was my son\'s, but the sea is mine. I am staying. Go."'), 'cerita');
       } else party = party.slice(0, BOAT_SEATS);
     }
   }
@@ -68,7 +69,7 @@ export function handleDepart(s: GameState, mode: 'semua' | 'sendiri' | 'tinggal'
 function names(list: AllyId[]): string {
   const n = list.map((id) => charName(id).replace('Kapten ', 'Kapten '));
   if (n.length <= 1) return n[0] ?? '';
-  return `${n.slice(0, -1).join(', ')} dan ${n[n.length - 1]}`;
+  return `${n.slice(0, -1).join(', ')} ${L('dan', 'and')} ${n[n.length - 1]}`;
 }
 
 export function evaluateEnding(s: GameState): EndingResult | null {
@@ -104,7 +105,7 @@ export function evaluateEnding(s: GameState): EndingResult | null {
     const lost = ALLY_IDS.some((a) => s.allies[a].met && !s.allies[a].alive);
     variant = left ? 'ditinggal' : lost ? 'semua_mati' : 'tak_bertemu';
   }
-  const notes: string[] = [];
+  const noteKeys: string[] = [];
   for (const a of ALLY_IDS) {
     const st = s.allies[a];
     let key: string;
@@ -114,11 +115,11 @@ export function evaluateEnding(s: GameState): EndingResult | null {
     else if (s.flags[`${a}_tinggal`]) key = `${a}_tinggal`;
     else if (s.flags.arun_tinggal) key = `${a}_ikut`;
     else key = `${a}_ditinggal`;
-    if (EPILOG[key]) notes.push(EPILOG[key]);
+    if (EPILOG[key]) noteKeys.push(key);
   }
-  notes.push(EPILOG[s.flags.arsip_dibaca ? 'nadia_tahu' : 'nadia_tidak']);
-  if (id !== 'sinyal_terakhir') notes.push(EPILOG[candraDead ? 'sinyal_mati' : 'sinyal_aktif']);
-  s.ending = { id, variant, day: s.day, allies: party, notes };
+  noteKeys.push(s.flags.arsip_dibaca ? 'nadia_tahu' : 'nadia_tidak');
+  if (id !== 'sinyal_terakhir') noteKeys.push(candraDead ? 'sinyal_mati' : 'sinyal_aktif');
+  s.ending = { id, variant, day: s.day, allies: party, notes: noteKeys.map((k) => EPILOG[k]), noteKeys };
   s.active = null;
   s.queue = [];
   pushFx('akhir');
@@ -126,11 +127,17 @@ export function evaluateEnding(s: GameState): EndingResult | null {
 }
 
 /** Teks ending dengan nama sekutu yang ikut. */
+/** Epilog setiap karakter dalam bahasa yang sedang dipakai. */
+export function endingNotes(s: GameState): string[] {
+  if (!s.ending) return [];
+  return s.ending.noteKeys ? s.ending.noteKeys.map((k) => EPILOG[k] ?? k) : s.ending.notes;
+}
+
 export function endingText(s: GameState): { title: string; tone: string; paragraphs: string[] } | null {
   if (!s.ending) return null;
   const def = ENDINGS[s.ending.id];
   const who = names(s.ending.allies);
-  const paragraphs = def.text.map((p) => p.replace(/\{sekutu\}/g, who || 'mereka'));
+  const paragraphs = def.text.map((p) => p.replace(/\{sekutu\}/g, who || L('mereka', 'them')));
   if (s.ending.variant && def.variants?.[s.ending.variant]) paragraphs.push(def.variants[s.ending.variant].replace(/\{sekutu\}/g, who));
   return { title: def.title, tone: def.tone, paragraphs };
 }
@@ -150,17 +157,17 @@ export function deathReport(s: GameState): DeathReport | null {
   const def = DEATHS[s.dead.cause];
   const hints: string[] = [];
   const c = s.dead.cause;
-  if (c === 'dehidrasi' && !s.structures.penampung_hujan) hints.push('Kamu tidak pernah membangun penampung hujan di basis.');
-  if (c === 'dehidrasi' && !s.structures.api_unggun) hints.push('Tanpa api unggun, air sungai tidak bisa direbus menjadi aman.');
-  if (c === 'hipotermia' && !s.structures.shelter) hints.push('Kamu tidak punya shelter saat malam dingin datang.');
-  if (c === 'hipotermia' && s.clothing < 40) hints.push('Pakaianmu robek. Tambal dengan kain dan serat.');
-  if (c === 'kelaparan' && !s.inventory.kail && !s.inventory.jaring) hints.push('Kail dari logam dan serat membuka sumber makanan paling stabil di pulau ini.');
-  if ((c === 'infeksi' || c === 'luka') && !s.knowledge.includes('ilmu_herbal')) hints.push('Sari bisa mengajarimu ramuan herbal untuk melawan infeksi.');
-  if (c === 'predator' && !s.inventory.obor) hints.push('Obor adalah pilihan paling aman menghadapi hampir semua predator.');
-  if (c === 'anomali') hints.push(`Kamu bertahan sampai hari ke-${SCENARIO.deadlineDay}. Jalan keluar ada tiga: perahu di Teluk Bulan, suar di Tebing Angin, atau mematikan Candra.`);
-  if (s.day <= 3) hints.push('Tiga hari pertama paling berbahaya. Kelapa di pantai memberi air dan makanan sekaligus.');
+  if (c === 'dehidrasi' && !s.structures.penampung_hujan) hints.push(L('Kamu tidak pernah membangun penampung hujan di basis.', 'You never built a rain catcher at your base.'));
+  if (c === 'dehidrasi' && !s.structures.api_unggun) hints.push(L('Tanpa api unggun, air sungai tidak bisa direbus menjadi aman.', 'Without a campfire, stream water cannot be boiled safe.'));
+  if (c === 'hipotermia' && !s.structures.shelter) hints.push(L('Kamu tidak punya shelter saat malam dingin datang.', 'You had no shelter when the cold night came.'));
+  if (c === 'hipotermia' && s.clothing < 40) hints.push(L('Pakaianmu robek. Tambal dengan kain dan serat.', 'Your clothes were torn. Patch them with cloth and fiber.'));
+  if (c === 'kelaparan' && !s.inventory.kail && !s.inventory.jaring) hints.push(L('Kail dari logam dan serat membuka sumber makanan paling stabil di pulau ini.', 'A fishhook made of scrap metal and fiber opens the most reliable food source on the island.'));
+  if ((c === 'infeksi' || c === 'luka') && !s.knowledge.includes('ilmu_herbal')) hints.push(L('Sari bisa mengajarimu ramuan herbal untuk melawan infeksi.', 'Sari can teach you an herbal remedy that fights infection.'));
+  if (c === 'predator' && !s.inventory.obor) hints.push(L('Obor adalah pilihan paling aman menghadapi hampir semua predator.', 'A torch is the safest answer to almost every predator.'));
+  if (c === 'anomali') hints.push(L(`Kamu bertahan sampai hari ke-${SCENARIO.deadlineDay}. Jalan keluar ada tiga: perahu di Teluk Bulan, suar di Tebing Angin, atau mematikan Candra.`, `You survived until day ${SCENARIO.deadlineDay}. There are three ways out: the boat at Moon Bay, the beacon on Wind Cliff, or shutting Candra down.`));
+  if (s.day <= 3) hints.push(L('Tiga hari pertama paling berbahaya. Kelapa di pantai memberi air dan makanan sekaligus.', 'The first three days are the most dangerous. Coconuts on the beach give you water and food at once.'));
   return {
-    title: def?.title ?? 'Mati',
+    title: def?.title ?? L('Mati', 'Dead'),
     text: def?.text ?? '',
     tip: def?.tip ?? '',
     day: s.dead.day,

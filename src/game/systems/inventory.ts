@@ -3,6 +3,7 @@ import type { GameState } from '../types';
 import { ITEMS, SCENARIO, itemName } from './data';
 import { rand } from './rng';
 import { addLog } from './util';
+import { L } from '../../i18n/lang';
 
 /** Urutan makanan yang dipakai otomatis (untuk sekutu, umpan, dan biaya "makanan apa saja"). */
 export const FOOD_PRIORITY = ['beri', 'kelapa', 'ikan_bakar', 'daging_matang', 'daging_asap', 'ransum', 'ikan', 'daging_mentah'];
@@ -116,7 +117,7 @@ export function wearTool(s: GameState, id: string, amount = 1): void {
   const before = s.durability[id] ?? dur;
   const after = Math.max(0, before - amount);
   s.durability[id] = after;
-  if (before > 0 && after <= 0) addLog(s, `${itemName(id)} rusak. Perbaiki dengan aksi Memperbaiki.`, 'buruk');
+  if (before > 0 && after <= 0) addLog(s, L(`${itemName(id)} rusak. Perbaiki dengan aksi Memperbaiki.`, `Your ${itemName(id).toLowerCase()} broke. Fix it with the Repair action.`), 'buruk');
 }
 
 export function repairTools(s: GameState, percent: number): string[] {

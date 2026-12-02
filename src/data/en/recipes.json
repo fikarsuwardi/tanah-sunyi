@@ -1,0 +1,116 @@
+{
+ "r_tali": {
+  "name": "Rope",
+  "desc": "Twist fiber into rope. Almost every tool needs rope."
+ },
+ "r_kapak": {
+  "name": "Stone axe",
+  "desc": "Doubles your wood yield. The most sensible first investment."
+ },
+ "r_pisau": {
+  "name": "Knife",
+  "desc": "Grind a piece of ship plating into a knife. More fiber, emergency hunting, and butchering game."
+ },
+ "r_tombak": {
+  "name": "Spear",
+  "desc": "A weapon for hunting and self-defense. Without it, hunting is nearly impossible."
+ },
+ "r_kail": {
+  "name": "Fishhook",
+  "desc": "Bend wire into a hook. Opens up food from the sea and the swamp."
+ },
+ "r_jaring": {
+  "name": "Net",
+  "desc": "A knotted fishing net. Two to three times the catch.",
+  "knowledgeHint": "Requires knowledge of net knots. Pak Mat has been a fisherman all his life."
+ },
+ "r_perangkap": {
+  "name": "Trap",
+  "desc": "A snare that works while you sleep. Set it in the forest, the swamp, or on the beach."
+ },
+ "r_ember": {
+  "name": "Water bucket",
+  "desc": "Carry three times as much water and boil water in large batches."
+ },
+ "r_obor": {
+  "name": "Torch",
+  "desc": "Drives off predators, opens dark passages, and lights fires without fail."
+ },
+ "r_masker": {
+  "name": "Cloth mask",
+  "desc": "Layered cloth that filters the sulfur gas at Eternal Crater."
+ },
+ "r_api_unggun": {
+  "name": "Campfire",
+  "desc": "A stone hearth at the base. Needed for cooking, boiling water, and warm nights."
+ },
+ "r_shelter": {
+  "name": "Basic shelter",
+  "desc": "A roof over your head. Better sleep, warmer nights, and storms no longer strip you bare. Wherever you build your first shelter becomes your base."
+ },
+ "r_penampung": {
+  "name": "Rain catcher",
+  "desc": "Turns every rainfall into clean drinking water. Your first steady source of water."
+ },
+ "r_rak": {
+  "name": "Storage rack",
+  "desc": "Four times the base storage, protected from the rain, and food spoils more slowly."
+ },
+ "r_ikan_bakar": {
+  "name": "Grilled fish",
+  "desc": "Grill up to three fish at once. Safe to eat and far more filling."
+ },
+ "r_daging_matang": {
+  "name": "Cooked meat",
+  "desc": "Roast up to three pieces of meat. Keeps you full for a long time and restores energy."
+ },
+ "r_daging_asap": {
+  "name": "Smoked meat",
+  "desc": "Smoke meat over the embers. It never rots, ideal for stockpiling food for your escape.",
+  "knowledgeHint": "Requires the proper smoking method. An old fisherman knows how."
+ },
+ "r_air_matang": {
+  "name": "Boiled water",
+  "desc": "Boil dirty water until it is safe. One container per batch, four if you have a bucket."
+ },
+ "r_ramuan": {
+  "name": "Herbal remedy",
+  "desc": "An herbal brew that fights infection and poison. A substitute for medicine that never runs out.",
+  "knowledgeHint": "Requires knowledge of medicinal plants. A biologist could teach you."
+ },
+ "r_tambal_pakaian": {
+  "name": "Mend clothes",
+  "desc": "Patch torn clothing. Intact clothes keep out the cold and help you stay clean."
+ },
+ "r_perbaiki_alat": {
+  "name": "Repair tools",
+  "desc": "Rebind the handles and sharpen the blades. Every worn or broken tool in your bag is partly restored."
+ },
+ "r_perbaiki_shelter": {
+  "name": "Repair shelter",
+  "desc": "Replace the leaking roof and the leaning posts.",
+  "requiresHint": "There is no shelter at the base yet."
+ },
+ "r_perbaiki_perahu": {
+  "name": "Boat repair",
+  "desc": "Patch the hull, replace the outrigger, stitch the sail. Each repair brings the boat closer to the sea. Pak Mat's knowledge speeds it up.",
+  "requiresHint": "You have not found a boat worth repairing yet."
+ },
+ "r_radio": {
+  "name": "Emergency radio",
+  "desc": "Your old trade. Rebuild the radio from the emergency kit into a clear receiver.",
+  "effects": {
+   "log": "The radio comes on. The hiss turns into a clear voice speaking your name."
+  }
+ },
+ "r_menara": {
+  "name": "Repair radio tower",
+  "desc": "Reconnect the antenna of the old tower on Wind Cliff. Required for the emergency beacon.",
+  "requiresHint": "The tower has already been repaired."
+ },
+ "r_sinyal": {
+  "name": "Emergency signal",
+  "desc": "Mount the beacon transmitter at the top of the tower. If the sky and Candra allow it, rescuers will hear.",
+  "requiresHint": "The radio tower on Wind Cliff must be repaired first."
+ }
+}

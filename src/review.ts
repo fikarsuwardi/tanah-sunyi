@@ -10,6 +10,7 @@
  */
 import { version } from '../package.json';
 import { ID_GAME } from './kunjungan';
+import { lang, type Lang } from './i18n/lang';
 
 export const ALAMAT_REVIEW = 'https://laporan-game.pages.dev/api/review';
 /** Review terakhir yang berhasil terkirim, untuk mengisi ulang formulir. */
@@ -36,7 +37,7 @@ export interface IsiReview {
   name: string;
   anonymous: boolean;
   version: string;
-  lang: 'id';
+  lang: Lang;
   website: string;
 }
 
@@ -86,7 +87,7 @@ export function isiReview(d: DraftReview, device: string, website: string): IsiR
     name,
     anonymous: d.anonymous || name === '',
     version,
-    lang: 'id',
+    lang: lang(),
     website,
   };
 }

@@ -1,0 +1,204 @@
+{
+ "pantai_karam": {
+  "name": "Wreck Beach",
+  "short": "Beach",
+  "risk": "Safe by day. The rising tide can drag away both supplies and people.",
+  "desc": "Black volcanic sand, gray foam, and the wreck of the Nusantara-7 lying on its side like a dead whale. Every wave brings something up from the belly of the ship.",
+  "descNight": "The hull creaks in the dark. The waves sound closer than they should.",
+  "explore": [
+   {
+    "text": "You walk the shoreline. To the east, a bay shaped like a crescent moon. To the north, dense forest climbs the slopes of a mountain whose peak is always smoking."
+   },
+   {
+    "text": "Behind the hull, the bridge lies half submerged. A brass compass still hangs in its place, the needle trembling gently."
+   },
+   {
+    "text": "The low tide uncovers the aft hold. In the mud, boot prints that are not yours lead into the forest. Someone made it ashore before you."
+   }
+  ]
+ },
+ "teluk_bulan": {
+  "name": "Moon Bay",
+  "short": "Bay",
+  "risk": "Fairly safe. Shorebirds turn fierce in nesting season, and crocodiles sometimes stray in from the estuary.",
+  "desc": "A crescent bay with water as clear as glass. Fish flash among the coral, and a small river meets the sea at the eastern end.",
+  "descNight": "The moon is mirrored whole on the surface of the bay. Something large moves slowly near the river mouth.",
+  "explore": [
+   {
+    "text": "From a small hill at the edge of the bay, you see thin smoke rising in the east. Cooking smoke, not smoke from the mountain."
+   },
+   {
+    "text": "Behind a stand of pandan, an outrigger boat lies covered in dry leaves. Its hull is cracked, but the frame is still sturdy. A name is carved into the bow: LITTLE SERUNI."
+   },
+   {
+    "text": "From the highest rock, you see white foam to the northeast, where the currents collide. The gap between those reefs, if there is one, is the way out."
+   }
+  ]
+ },
+ "hutan_seruni": {
+  "name": "Seruni Forest",
+  "short": "Forest",
+  "risk": "Risky. Snakes in the undergrowth, wild boars by day, a jaguar after dark.",
+  "desc": "Giant trees filter the light into deep green. Wood, berries, and medicinal plants are plentiful, and so are the things that lurk among them.",
+  "descNight": "The forest breathes in the dark. A pair of eyes catches the light, then vanishes.",
+  "connections": [
+   null,
+   null,
+   null,
+   {
+    "lockedText": "The cliff is too steep to climb without rope."
+   }
+  ],
+  "explore": [
+   {
+    "text": "An old footpath leads west, toward a gap in the cliffs swarming with butterflies. From the east comes the smell of mud and mangroves."
+   },
+   {
+    "text": "From a ridge, you see a rock cliff to the northwest. On top of it stands a rusted iron tower, its antenna broken like a finger."
+   },
+   {
+    "text": "An old tree covered in scratches: tally marks counting days, dozens of rows. The last row is unfinished. Someone once counted here, until they stopped."
+   }
+  ]
+ },
+ "gua_kupu": {
+  "name": "Butterfly Cave",
+  "short": "Cave",
+  "risk": "Relatively safe. The cave keeps out storms and cold. Snakes sometimes nest in the cracks.",
+  "desc": "A limestone cave at the foot of the cliff, its ceiling trembling with thousands of sleeping butterflies. Dry, warm, and sheltered from the wind.",
+  "descNight": "The butterflies wake and flutter around your light. On the walls, the ancient paintings seem to move.",
+  "connections": [
+   null,
+   {
+    "lockedText": "The lava tunnel is pitch dark and partly blocked by rubble. You need a torch, and the way has to be cleared first."
+   }
+  ],
+  "explore": [
+   {
+    "text": "On the cave wall, ancient paintings in ochre and charcoal: people staring up at the sky, and a black circle swallowing the stars one by one."
+   },
+   {
+    "text": "In the deepest alcove, the ashes of an old campfire, empty cans, and a canvas bag. Someone lived here for a very long time."
+   },
+   {
+    "text": "A narrow passage at the back of the cave breathes out warm air that smells of sulfur. It is a lava tunnel leading into the belly of the mountain, but fallen rock blocks the way."
+   }
+  ]
+ },
+ "rawa_hitam": {
+  "name": "Black Swamp",
+  "short": "Swamp",
+  "risk": "Dangerous. Saltwater crocodiles, water snakes, and water that makes wounds fester fast.",
+  "desc": "Mangrove forest standing over still, black water. Fish and fiber are plentiful, but every step tests your hygiene and your nerve.",
+  "descNight": "The swamp glows a pale blue between the mangrove roots. It is not moonlight.",
+  "explore": [
+   {
+    "text": "North of the swamp, a barbed wire fence disappears into the fog. A rusty sign hangs crooked: RESTRICTED AREA. CANDRA."
+   },
+   {
+    "text": "Among the mangrove roots, the water glows pale blue when you touch it. The fish here have clouded eyes. Something is wrong with this water."
+   },
+   {
+    "text": "A large concrete culvert carries water from the direction of the fence. It is too dark and too deep to enter without knowing the way."
+   }
+  ]
+ },
+ "tebing_angin": {
+  "name": "Wind Cliff",
+  "short": "Cliff",
+  "risk": "Risky. Cold wind, birds guarding their nests, and a sheer drop on every side.",
+  "desc": "A rocky plateau at the top of the cliff, battered by wind from three directions. An old radio tower stands at a tilt, and the whole island is visible from here.",
+  "descNight": "The wind screams through the frame of the tower. To the northeast, a small light blinks where there should only be darkness.",
+  "explore": [
+   {
+    "text": "The radio tower leans. Its cables dangle like hanging roots, and the panel at its base still reads: KARUNA RELAY STATION, 1986."
+   },
+   {
+    "text": "From the top, the whole island spreads out below you. To the northeast, a concrete complex beneath a cracked dome. Its lights are blinking, though there is no power on this island. In the middle of the island, a crater breathing purple smoke."
+   },
+   {
+    "text": "At the foot of the tower, a junction box rusted shut. You pry it open and find a circuit board that is still intact."
+   }
+  ]
+ },
+ "fasilitas_candra": {
+  "name": "Candra Facility",
+  "short": "Candra",
+  "risk": "Dangerous. Old security systems, anomalies, and questions better left unanswered.",
+  "desc": "A concrete complex beneath a cracked dome, half swallowed by roots. Its corridors smell of oil and ozone. Something inside is still running.",
+  "descNight": "Red emergency lights pulse on their own. The ceiling speakers hiss as if drawing breath.",
+  "lockedText": "A wire fence and locked steel doors. You need an access card, a gate code, or some other way in.",
+  "explore": [
+   {
+    "text": "A faded safety poster: PROJECT CANDRA, GEOMAGNETIC RESONANCE, 1987. Beneath it, incident reports lie scattered across the floor."
+   },
+   {
+    "text": "The archive room. Rusted drawers, some still locked. One folder lies on the desk with a red stamp: THE STARLESS NIGHT, FINAL REPORT."
+   },
+   {
+    "text": "The main control room. Every screen is dead except one. A cursor blinks slowly, as if waiting for someone who knows the password."
+   }
+  ]
+ },
+ "kawah_abadi": {
+  "name": "Eternal Crater",
+  "short": "Crater",
+  "risk": "Dangerous. Volcanic gas, searing heat, and Candra's CORE door.",
+  "desc": "Slopes of ash and steaming cracks. The air smells of sulfur and hot metal. At the bottom of the crater, a concrete service road leads to a steel door.",
+  "descNight": "The crater glows orange from within. Above it, the sky is a shade of purple that has no name.",
+  "connections": [
+   null,
+   {
+    "lockedText": "A dark lava tunnel. You need a torch."
+   }
+  ],
+  "explore": [
+   {
+    "text": "The ground is warm under your feet. Steam rises from the cracks, and your compass turns slowly, pointing nowhere."
+   },
+   {
+    "text": "A concrete service road descends into the belly of the crater. At its end, a steel door marked CORE. Beside it, a card reader with a dim green light."
+   },
+   {
+    "text": "Yellow crystals grow on the rim of the crater like flowers. You carefully gather a few."
+   }
+  ]
+ },
+ "desa_terlantar": {
+  "name": "Abandoned Village",
+  "short": "Village",
+  "risk": "Safe. Wild boars sometimes tear up the abandoned gardens.",
+  "desc": "Leaning stilt houses, some half eaten by termites. Only one has clean windows and smoke from a kitchen fire. There is an old well and a fishermen's shed.",
+  "descNight": "A single oil lamp burns in the dead village. Someone is singing an old song in a hoarse voice.",
+  "explore": [
+   {
+    "text": "In the old prayer house, names are carved into a wooden pillar. The year beneath every name is the same: 1987."
+   },
+   {
+    "text": "The fishermen's shed still holds some gear: old fishhooks that are still sharp, and coils of hemp rope."
+   },
+   {
+    "text": "On the wall of an empty house, a map of the island is drawn in chalk. Safe paths are marked with arrows, and there is a large cross over the crater."
+   }
+  ]
+ },
+ "selat_karam": {
+  "name": "Wreck Strait",
+  "short": "Strait",
+  "risk": "Dangerous. Swirling currents, sharp reefs, saltwater crocodiles. Everything depends on the weather.",
+  "desc": "Currents swirl among black reefs. Beyond them, the open sea is a deep blue. If there is a way home, it is here.",
+  "descNight": "The waves break on the reef with a sound like snapping bones. In the distance, a single point of light. A ship, or a star.",
+  "lockedText": "The currents are too wild to approach without knowing the route. You need directions to the safe passage, or a map and a compass.",
+  "explore": [
+   {
+    "text": "The wrecks of small boats are caught on the reef, their wood bleached white by salt. Not everyone who tried made it."
+   },
+   {
+    "text": "At low tide the route shows itself: a narrow S-shaped gap through the reef, just wide enough for one small boat."
+   },
+   {
+    "text": "On a reef rock, someone has painted a white arrow, almost faded away, pointing east. The way home."
+   }
+  ]
+ }
+}

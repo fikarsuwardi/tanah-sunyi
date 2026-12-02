@@ -11,8 +11,9 @@ import { actionsForEnergy, changeStat, die, phaseTick, removeCondition, sheltere
 import { dailyAllies, isCompanionHere } from './relationship';
 import { checkStory, enqueue, runScheduled, triggerRandom } from './events';
 import { rollForecast, rollPhaseWeather } from './weather';
-import { addLog, PHASE_NAMES } from './util';
+import { addLog, phaseLabel } from './util';
 import { pushFx } from './fx';
+import { L } from '../../i18n/lang';
 
 /** Habiskan aksi. Bila aksi habis, fase berakhir. Aksi yang melebihi sisa fase dipotong dari fase berikutnya. */
 export function spend(s: GameState, cost: number): void {
@@ -37,7 +38,7 @@ export function endPhase(s: GameState): void {
     s.fire -= w.rain >= 3 && !sheltered(s) ? 2 : 1;
     if (s.fire <= 0) {
       s.fire = 0;
-      if (atBase(s)) addLog(s, 'Api unggun padam.', 'info');
+      if (atBase(s)) addLog(s, L('Api unggun padam.', 'The campfire goes out.'), 'info');
     }
   }
   if (w.rain > 0 && s.structures.penampung_hujan) {
@@ -58,7 +59,7 @@ export function endPhase(s: GameState): void {
     sh.durability -= s.weather === 'badai' ? (atBase(s) ? 4 : 8) : s.weather === 'hujan_deras' ? 2 : 0;
     if (sh.durability <= 0) {
       delete s.structures.shelter;
-      addLog(s, 'Shelter-mu roboh diterjang cuaca. Kamu harus membangunnya lagi.', 'buruk');
+      addLog(s, L('Shelter-mu roboh diterjang cuaca. Kamu harus membangunnya lagi.', 'The weather tears down your shelter. You will have to build it again.'), 'buruk');
     }
   }
   s.damageThisPhase = {};
@@ -86,7 +87,7 @@ function startPhase(s: GameState): void {
   runScheduled(s);
   checkStory(s);
   triggerRandom(s, s.phase === 'malam' ? 'night' : 'phase');
-  if (s.phase === 'malam') addLog(s, 'Malam turun. Tidur memulihkan tenaga, terutama di shelter dengan api menyala.', 'info');
+  if (s.phase === 'malam') addLog(s, L('Malam turun. Tidur memulihkan tenaga, terutama di shelter dengan api menyala.', 'Night falls. Sleep restores your strength, best in a shelter with the fire lit.'), 'info');
 }
 
 function endDay(s: GameState): void {
@@ -94,7 +95,7 @@ function endDay(s: GameState): void {
     // Malam habis tanpa tidur yang layak: Arun tertidur kelelahan di mana pun ia berada.
     rest(s, 0.55);
     changeStat(s, 'moral', -3);
-    addLog(s, 'Kamu tertidur kelelahan tanpa sempat bersiap. Tidurmu dangkal dan tidak memulihkan banyak.', 'buruk');
+    addLog(s, L('Kamu tertidur kelelahan tanpa sempat bersiap. Tidurmu dangkal dan tidak memulihkan banyak.', 'You pass out from exhaustion before you can settle in. The sleep is shallow and restores little.'), 'buruk');
   }
   if (s.day >= SCENARIO.deadlineDay) {
     if (s.candra === 'mati') {
@@ -121,14 +122,14 @@ function endDay(s: GameState): void {
     }
   }
   const spoiled = spoilFood(s);
-  if (spoiled.length) addLog(s, `Membusuk semalam: ${spoiled.join(', ')}.`, 'buruk');
+  if (spoiled.length) addLog(s, L(`Membusuk semalam: ${spoiled.join(', ')}.`, `Spoiled overnight: ${spoiled.join(', ')}.`), 'buruk');
   dailyAllies(s);
   if (s.structures.shelter) s.structures.shelter.durability = Math.max(1, s.structures.shelter.durability - 2);
   s.clothing = Math.max(0, s.clothing - 2);
   startPhase(s);
   rollForecast(s);
   s.flags.autosave = s.day;
-  addLog(s, `Hari ${s.day} dimulai. ${WEATHER[s.weather].name}.`, 'info');
+  addLog(s, L(`Hari ${s.day} dimulai. ${WEATHER[s.weather].name}.`, `Day ${s.day} begins. ${WEATHER[s.weather].name}.`), 'info');
 }
 
 /** Pemulihan tidur. `factor` di bawah 1 untuk tidur yang tidak direncanakan. */
@@ -152,15 +153,15 @@ export function sleep(s: GameState): string {
   const roof = sheltered(s);
   const fire = atBase(s) && s.fire > 0;
   rest(s, 1);
-  let text = roof ? (fire ? 'Kamu tidur di bawah atap, dihangatkan bara api.' : 'Kamu tidur di bawah atap.') : 'Kamu tidur di tempat terbuka. Tidurmu gelisah.';
+  let text = roof ? (fire ? L('Kamu tidur di bawah atap, dihangatkan bara api.', 'You sleep under a roof, warmed by the embers.') : L('Kamu tidur di bawah atap.', 'You sleep under a roof.')) : L('Kamu tidur di tempat terbuka. Tidurmu gelisah.', 'You sleep in the open. Your sleep is restless.');
   if (isCompanionHere(s, 'sari') && s.conditions.luka && (s.storage.herbal ?? 0) > 0) {
     takeFromStorage(s, 'herbal', 1);
     removeCondition(s, 'luka');
-    text += ' Sari merawat lukamu dengan herbal sebelum tidur.';
+    text += L(' Sari merawat lukamu dengan herbal sebelum tidur.', ' Sari dresses your wound with herbs before you sleep.');
   }
   if (!LOCATIONS[s.location]?.tags.includes('camp') && !roof) {
     changeStat(s, 'energi', -8);
-    text += ' Tempat ini tidak cocok untuk tidur.';
+    text += L(' Tempat ini tidak cocok untuk tidur.', ' This is no place to sleep.');
   }
   pushFx('tidur');
   addLog(s, text, 'info');
@@ -171,5 +172,5 @@ export function sleep(s: GameState): string {
 }
 
 export function phaseName(s: GameState): string {
-  return PHASE_NAMES[s.phase];
+  return phaseLabel(s.phase);
 }

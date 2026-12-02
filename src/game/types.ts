@@ -471,8 +471,10 @@ export interface ActiveEvent {
   kind: 'event' | 'encounter' | 'dialog';
   /** Untuk encounter: hewan. */
   animal?: string;
-  /** Teks pembuka yang sudah dipilih (encounter, topik berulang). */
+  /** Teks pembuka yang sudah dipilih (save lama). */
   intro?: string;
+  /** Nomor teks pembuka yang dipilih (encounter, topik berulang), agar ikut berganti bahasa. */
+  introIdx?: number;
   emergency: boolean;
   result?: { text: string; summary: string[]; risk?: RiskLabel };
 }
@@ -490,6 +492,8 @@ export interface EndingResult {
   day: number;
   allies: AllyId[];
   notes: string[];
+  /** Kunci epilog, agar teksnya ikut berganti bahasa. */
+  noteKeys?: string[];
 }
 
 export interface Warning {

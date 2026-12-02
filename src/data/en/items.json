@@ -1,0 +1,232 @@
+{
+ "beri": {
+  "name": "Forest berries",
+  "desc": "Small dark red fruit. Some are safe, some twist your gut into knots. A trained eye can tell them apart."
+ },
+ "kelapa": {
+  "name": "Coconut",
+  "desc": "Water and flesh in a single shell. The most honest source of water on this beach."
+ },
+ "ikan": {
+  "name": "Raw fish",
+  "desc": "Still slick and cold. Eaten raw, it can carry worms and bacteria. Better grilled."
+ },
+ "ikan_bakar": {
+  "name": "Grilled fish",
+  "desc": "The skin is charred, the flesh white and tender. The smell of smoke reminds you of home."
+ },
+ "daging_mentah": {
+  "name": "Raw meat",
+  "desc": "From a hunt or a trap. It rots fast in the damp air and is dangerous to eat raw."
+ },
+ "daging_matang": {
+  "name": "Cooked meat",
+  "desc": "Roasted meat that fills you up and gives you strength. Keeps for a day or two."
+ },
+ "daging_asap": {
+  "name": "Smoked meat",
+  "desc": "Dry, tough, and salty with smoke. It does not rot. The best food for a journey."
+ },
+ "ransum": {
+  "name": "Emergency rations",
+  "desc": "Dense biscuits stamped with the Nusantara-7 logo. They taste like sweet cardboard, but they are pure calories."
+ },
+ "air_kotor": {
+  "name": "Dirty water",
+  "desc": "Water from a river, a swamp, or a puddle. It quenches thirst but can carry disease. Boil it first if you can."
+ },
+ "air_matang": {
+  "name": "Boiled water",
+  "desc": "Water boiled over a fire. Warm, safe, and precious."
+ },
+ "air_hujan": {
+  "name": "Rainwater",
+  "desc": "Rain caught clean. The sky gives, as long as you are ready to catch it."
+ },
+ "kayu": {
+  "name": "Wood",
+  "desc": "Twigs, branches, and driftwood. Fuel for fire and the frame of almost every structure."
+ },
+ "batu": {
+  "name": "Stone",
+  "desc": "Volcanic rock and river stones. For fire pits, axes, and spearheads."
+ },
+ "serat": {
+  "name": "Plant fiber",
+  "desc": "Pandan fiber and young rattan. Twisted into rope or woven into roofing."
+ },
+ "belerang": {
+  "name": "Sulfur",
+  "desc": "Yellow crystals from the crater's rim. Highly flammable, it gets a fire going even in damp air."
+ },
+ "kain": {
+  "name": "Cloth",
+  "desc": "Scraps of tarp, uniforms, and sails. For roofs, torches, masks, and patching clothes."
+ },
+ "tali": {
+  "name": "Rope",
+  "desc": "Rope twisted from fiber or salvaged from the ship's lines. It holds everything together."
+ },
+ "plastik": {
+  "name": "Plastic",
+  "desc": "Plastic sheets, bottles, and broken jerrycans. Waterproof, good for rain catchers and buckets."
+ },
+ "logam": {
+  "name": "Scrap metal",
+  "desc": "Pieces of plating and wire from the wreck or the old tower. Supply is limited, so use it sparingly."
+ },
+ "kabel": {
+  "name": "Cable",
+  "desc": "Rubber-coated copper cable. To Arun, it is as precious as food."
+ },
+ "komponen": {
+  "name": "Electronic parts",
+  "desc": "Transistors, capacitors, circuit boards. Rare. The key to the radio and the signal."
+ },
+ "baterai": {
+  "name": "Battery",
+  "desc": "Battery cells that still hold a little charge. They cannot be made on this island."
+ },
+ "bahan_bakar": {
+  "name": "Fuel",
+  "desc": "A half-full jerrycan of diesel. Lights a fire in any weather and powers the beacon's generator."
+ },
+ "kapak_batu": {
+  "name": "Stone axe",
+  "desc": "A stone head lashed to a wooden handle. Doubles your wood yield."
+ },
+ "pisau": {
+  "name": "Knife",
+  "desc": "A knife ground from the ship's plating. Helps you gather fiber, hunt in a pinch, and butcher game."
+ },
+ "tombak": {
+  "name": "Spear",
+  "desc": "A straight shaft with a stone tip. For hunting, spearfishing, and standing your ground against predators."
+ },
+ "kail": {
+  "name": "Fishhook",
+  "desc": "A metal hook on a fiber line. It makes fishing possible."
+ },
+ "jaring": {
+  "name": "Net",
+  "desc": "A knotted fishing net. It catches far more than a hook."
+ },
+ "perangkap": {
+  "name": "Trap",
+  "desc": "A snare of wood and rope. Set it in the forest, the swamp, or on the beach, then check it later."
+ },
+ "ember": {
+  "name": "Bucket",
+  "desc": "A plastic bucket with a rope handle. Carries more water and boils water in large batches."
+ },
+ "obor": {
+  "name": "Torch",
+  "desc": "Oiled cloth on the end of a stick. Drives off predators, lights up caves, and starts fires."
+ },
+ "masker": {
+  "name": "Cloth mask",
+  "desc": "Layered cloth, soaked in water. Reduces the danger of the volcanic gas at Eternal Crater."
+ },
+ "radio_rusak": {
+  "name": "Broken radio",
+  "desc": "A handheld radio from the emergency kit. Its screen is cracked, but sometimes it still hisses as it picks something up."
+ },
+ "obat": {
+  "name": "Medicine",
+  "desc": "Antibiotics and antiseptic from the first aid kit. Cures infection, wounds, and poisoning."
+ },
+ "herbal": {
+  "name": "Herbs",
+  "desc": "Wild betel leaves and wild turmeric roots. With the right knowledge, they can close a wound."
+ },
+ "ramuan_herbal": {
+  "name": "Herbal remedy",
+  "desc": "An herbal brew made from Sari's recipe. It settles a poisoned stomach and often beats infection."
+ },
+ "peta_rusak": {
+  "name": "Damaged map",
+  "desc": "A handwritten sea chart, half burned. It marks a gap in the reef at Wreck Strait.",
+  "use": {
+   "effects": {
+    "log": "The pencil lines on the map point to a gap in the reef to the northeast: Wreck Strait."
+   }
+  }
+ },
+ "dokumen_candra": {
+  "name": "Candra documents",
+  "desc": "Report sheets stamped CANDRA. Written proof of what happened on this island.",
+  "use": {
+   "effects": {
+    "log": "A report stamped CANDRA: geomagnetic resonance tests, side effects on the villagers, recommendations to shut the project down. Every one of those recommendations has been crossed out."
+   }
+  }
+ },
+ "rekaman_penyintas": {
+  "name": "Survivor's tape",
+  "desc": "A cassette tape in an old hand-cranked recorder. The voice of someone who was once stranded here."
+ },
+ "log_kapal": {
+  "name": "Ship's log",
+  "desc": "The logbook of the Nusantara-7. It has a cargo manifest page that does not match a research mission."
+ },
+ "arsip_nadia": {
+  "name": "Nadia's file",
+  "desc": "A folder labeled N. WIJAYA, DATA ANALYST. Your sister's handwriting is on the last page."
+ },
+ "kunci_akses": {
+  "name": "Candra access card",
+  "desc": "A magnetic card with a crescent moon logo. Opens the control room and the Candra core door."
+ },
+ "sampel_air": {
+  "name": "Water sample",
+  "desc": "A bottle of swamp water that glows faintly in the dark. Sari wants to study it."
+ },
+ "kotak_kargo": {
+  "name": "Sealed cargo case",
+  "desc": "A steel case from the hold of the Nusantara-7, under a military seal. Captain Rendra wants it."
+ },
+ "inti_resonator": {
+  "name": "Resonator core",
+  "desc": "A crystal cylinder inside the cargo case. It trembles faintly every time the radio hisses."
+ },
+ "kompas": {
+  "name": "Compass",
+  "desc": "A brass compass from the ship's bridge. Keeps your bearings in the fog."
+ },
+ "foto_nadia": {
+  "name": "Photo of Nadia",
+  "desc": "A laminated photo of you and Nadia at Makassar harbor. On the back it says: come home, Kak."
+ },
+ "radio_darurat": {
+  "name": "Emergency radio",
+  "desc": "A radio you built yourself. It picks up the Signal clearly and can serve as the brain of the emergency beacon."
+ },
+ "data_inti": {
+  "name": "Candra core data",
+  "desc": "A memory chip holding every record of the Candra experiments since 1987. Evidence that could shake a lot of people."
+ },
+ "api_unggun": {
+  "name": "Campfire",
+  "desc": "A stone hearth at the base. For cooking, boiling water, warming up, and keeping predators away."
+ },
+ "shelter": {
+  "name": "Shelter",
+  "desc": "A wood-framed hut with a roof of woven leaves and tarp. Protects you from rain, wind, and the night."
+ },
+ "penampung_hujan": {
+  "name": "Rain catcher",
+  "desc": "A plastic tarp that channels rain into containers. A steady water source for as long as the sky keeps weeping."
+ },
+ "rak_penyimpanan": {
+  "name": "Storage rack",
+  "desc": "A roofed wooden rack. Holds more items and protects them from rain and animals."
+ },
+ "perahu_kecil": {
+  "name": "Small boat",
+  "desc": "An outrigger boat that belonged to Pak Mat's late son. Its hull is cracked, but its lines are still true."
+ },
+ "sinyal_darurat": {
+  "name": "Emergency signal beacon",
+  "desc": "An emergency transmitter at the top of the tower on Wind Cliff. It can call rescuers if the sky allows."
+ }
+}

@@ -1,7 +1,9 @@
 /** Layar ending: teks ending, nasib setiap karakter, dan galeri ending yang sudah terbuka. */
 import type { GameState } from '../../game/types';
 import { ENDING_LIST } from '../../game/systems/data';
-import { endingText } from '../../game/systems/ending';
+import { endingNotes, endingText } from '../../game/systems/ending';
+import { jejakName } from '../../game/systems/events';
+import { L } from '../../i18n/lang';
 import { dominantJejak } from '../../game/systems/relationship';
 import type { Meta } from '../../game/systems/save';
 import { esc } from '../dom';
@@ -18,18 +20,18 @@ export function renderVictory(s: GameState, meta: Meta): string {
   const j = dominantJejak(s);
   return `<div class="screen win">
     <div class="screen-card">
-      <div class="eyebrow">Ending ${ENDING_LIST.findIndex((e) => e.id === s.ending!.id) + 1} dari ${ENDING_LIST.length} · ${esc(t.tone)}</div>
+      <div class="eyebrow">Ending ${ENDING_LIST.findIndex((e) => e.id === s.ending!.id) + 1} ${L('dari', 'of')} ${ENDING_LIST.length} · ${esc(t.tone)}</div>
       <h1>${esc(t.title)}</h1>
       ${t.paragraphs.map((p) => `<p class="lead">${esc(p)}</p>`).join('')}
-      <h4>Setelahnya</h4>
-      <ul>${s.ending!.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
-      <p class="muted">Hari ke-${s.ending!.day}. Kebenaran yang terungkap: ${s.truth} potong. ${j ? `Jejak terkuat: ${j[0].toUpperCase() + j.slice(1)}.` : ''}</p>
-      <h4>Ending yang sudah kamu temukan (${meta.endings.length}/${ENDING_LIST.length})</h4>
+      <h4>${L('Setelahnya', 'Afterwards')}</h4>
+      <ul>${endingNotes(s).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+      <p class="muted">${L(`Hari ke-${s.ending!.day}. Kebenaran yang terungkap: ${s.truth} potong.`, `Day ${s.ending!.day}. Truth uncovered: ${s.truth} pieces.`)} ${j ? `${L('Jejak terkuat', 'Strongest Mark')}: ${jejakName(j)}.` : ''}</p>
+      <h4>${L('Ending yang sudah kamu temukan', 'Endings you have found')} (${meta.endings.length}/${ENDING_LIST.length})</h4>
       ${endingGallery(meta)}
       <div class="screen-btns">
-        <button class="btn btn-accent" data-ui="new-game">Main lagi</button>
-        <button class="btn" data-ui="new-game-plus" title="Mulai lagi dengan peta pulau yang sudah kamu kenal">New Game+</button>
-        <button class="btn btn-ghost" data-ui="title">Kembali ke judul</button>
+        <button class="btn btn-accent" data-ui="new-game">${L('Main lagi', 'Play again')}</button>
+        <button class="btn" data-ui="new-game-plus" title="${L('Mulai lagi dengan peta pulau yang sudah kamu kenal', 'Start again with the island map you already know')}">New Game+</button>
+        <button class="btn btn-ghost" data-ui="title">${L('Kembali ke judul', 'Back to title')}</button>
       </div>
     </div>
   </div>`;

@@ -9,8 +9,11 @@ import { atBase, have, takeItem } from './inventory';
 import { chance } from './rng';
 import { addLog, clamp } from './util';
 import { pushFx } from './fx';
+import { L } from '../../i18n/lang';
 
-export const CONDITION_NAMES: Record<ConditionId, string> = { luka: 'Luka', infeksi: 'Infeksi', keracunan: 'Keracunan' };
+export function conditionName(c: ConditionId): string {
+  return c === 'luka' ? L('Luka', 'Wound') : c === 'infeksi' ? L('Infeksi', 'Infection') : L('Keracunan', 'Poisoning');
+}
 
 export function changeStat(s: GameState, stat: StatId, delta: number): void {
   if (stat === 'kesehatan' && delta < 0) {
@@ -28,7 +31,7 @@ export function damage(s: GameState, amount: number, cause: DeathCause): void {
   if (next <= 0 && !s.warnedCritical) {
     next = 4;
     s.warnedCritical = true;
-    addLog(s, 'Kamu nyaris mati. Tubuhmu tidak akan bertahan dari pukulan berikutnya. Pulihkan diri sekarang: obati luka, minum, makan, dan berlindung.', 'peringatan');
+    addLog(s, L('Kamu nyaris mati. Tubuhmu tidak akan bertahan dari pukulan berikutnya. Pulihkan diri sekarang: obati luka, minum, makan, dan berlindung.', 'You are close to death. Your body will not survive the next blow. Recover now: treat wounds, drink, eat, and take shelter.'), 'peringatan');
     pushFx('alarm');
   }
   s.stats.kesehatan = clamp(next);
@@ -50,7 +53,7 @@ function mainCause(s: GameState, fallback: DeathCause): DeathCause {
 export function die(s: GameState, cause: DeathCause): void {
   if (s.dead) return;
   s.stats.kesehatan = 0;
-  s.dead = { cause, day: s.day, phase: s.phase, decisions: s.decisions.slice(-5).map((d) => `Hari ${d.day}: ${d.text}`) };
+  s.dead = { cause, day: s.day, phase: s.phase, decisions: s.decisions.slice(-5).map((d) => L(`Hari ${d.day}: ${d.text}`, `Day ${d.day}: ${d.text}`)) };
   s.active = null;
   s.queue = [];
   pushFx('mati');
@@ -63,9 +66,9 @@ export function addCondition(s: GameState, c: ConditionId): void {
 }
 
 function conditionNews(c: ConditionId): string {
-  if (c === 'luka') return 'Kamu terluka. Luka terbuka menguras kesehatan dan bisa terinfeksi bila tubuhmu kotor.';
-  if (c === 'infeksi') return 'Lukamu terinfeksi: merah, bengkak, panas. Tanpa obat atau ramuan, kondisimu memburuk setiap fase.';
-  return 'Kamu keracunan. Perut melilit, tubuh kehilangan cairan. Minum air bersih dan istirahat.';
+  if (c === 'luka') return L('Kamu terluka. Luka terbuka menguras kesehatan dan bisa terinfeksi bila tubuhmu kotor.', 'You are wounded. An open wound drains your health and can get infected if you are dirty.');
+  if (c === 'infeksi') return L('Lukamu terinfeksi: merah, bengkak, panas. Tanpa obat atau ramuan, kondisimu memburuk setiap fase.', 'Your wound is infected: red, swollen, hot. Without medicine or a remedy, you get worse every phase.');
+  return L('Kamu keracunan. Perut melilit, tubuh kehilangan cairan. Minum air bersih dan istirahat.', 'You are poisoned. Your stomach knots and your body loses fluid. Drink clean water and rest.');
 }
 
 export function removeCondition(s: GameState, c: ConditionId): void {
@@ -160,7 +163,7 @@ export function phaseTick(s: GameState): void {
     if (!s.conditions.infeksi && chance(s, infectP)) addCondition(s, 'infeksi');
     if (s.conditions.luka > 9 && st.kebersihan >= 35) {
       removeCondition(s, 'luka');
-      addLog(s, 'Lukamu akhirnya menutup sendiri.', 'baik');
+      addLog(s, L('Lukamu akhirnya menutup sendiri.', 'Your wound finally closes on its own.'), 'baik');
     }
   }
   if (!s.conditions.infeksi && st.kebersihan < 10 && chance(s, 0.08)) addCondition(s, 'infeksi');
@@ -171,7 +174,7 @@ export function phaseTick(s: GameState): void {
     s.conditions.keracunan -= 1;
     if (s.conditions.keracunan <= 0) {
       removeCondition(s, 'keracunan');
-      addLog(s, 'Racun di tubuhmu mereda.', 'baik');
+      addLog(s, L('Racun di tubuhmu mereda.', 'The poison in your body fades.'), 'baik');
     }
   }
 
@@ -197,8 +200,8 @@ export interface UseResult {
 export function consumeItem(s: GameState, id: string): UseResult {
   const def = ITEMS[id];
   const use = def?.use;
-  if (!def || !use || have(s, id) <= 0) return { ok: false, text: 'Barang itu tidak ada.' };
-  if (use.verb !== 'makan' && use.verb !== 'minum' && use.verb !== 'obati') return { ok: false, text: 'Barang itu tidak bisa dipakai begitu.' };
+  if (!def || !use || have(s, id) <= 0) return { ok: false, text: L('Barang itu tidak ada.', 'You do not have that.') };
+  if (use.verb !== 'makan' && use.verb !== 'minum' && use.verb !== 'obati') return { ok: false, text: L('Barang itu tidak bisa dipakai begitu.', 'That cannot be used like this.') };
   takeItem(s, id, 1);
   const parts: string[] = [];
   const sariHere = s.allies.sari.companion && s.allies.sari.alive && atBase(s);
@@ -207,29 +210,29 @@ export function consumeItem(s: GameState, id: string): UseResult {
   if (use.verb === 'obati') {
     if (id === 'herbal' && !knows) {
       changeStat(s, 'kesehatan', 2);
-      return { ok: true, text: 'Kamu menempelkan daun-daun itu tanpa yakin mana yang benar. Sedikit membantu, tidak lebih.' };
+      return { ok: true, text: L('Kamu menempelkan daun-daun itu tanpa yakin mana yang benar. Sedikit membantu, tidak lebih.', 'You press the leaves on without knowing which ones are right. It helps a little, nothing more.') };
     }
     if (use.stats) for (const [k, v] of Object.entries(use.stats)) changeStat(s, k as StatId, v ?? 0);
     for (const c of use.cures ?? []) {
       if (!s.conditions[c]) continue;
       if (c === 'infeksi' && use.cureChance && !chance(s, use.cureChance)) {
-        parts.push('Infeksinya belum menyerah');
+        parts.push(L('Infeksinya belum menyerah', 'The infection has not given up'));
         continue;
       }
       removeCondition(s, c);
-      parts.push(`${CONDITION_NAMES[c]} sembuh`);
+      parts.push(L(`${conditionName(c)} sembuh`, `${conditionName(c)} cured`));
     }
     pushFx('makan');
-    return { ok: true, text: `Kamu memakai ${def.name}. ${parts.length ? parts.join(', ') + '.' : 'Tubuhmu terasa sedikit lebih baik.'}` };
+    return { ok: true, text: L(`Kamu memakai ${def.name}. ${parts.length ? parts.join(', ') + '.' : 'Tubuhmu terasa sedikit lebih baik.'}`, `You use the ${def.name.toLowerCase()}. ${parts.length ? parts.join(', ') + '.' : 'You feel a little better.'}`) };
   }
 
   if (use.stats) for (const [k, v] of Object.entries(use.stats)) changeStat(s, k as StatId, v ?? 0);
   pushFx(use.verb === 'minum' ? 'minum' : 'makan');
   if (use.poison && !knows && chance(s, use.poison)) {
     addCondition(s, 'keracunan');
-    return { ok: true, text: `Kamu ${use.verb} ${def.name.toLowerCase()}. Tidak lama kemudian perutmu melilit.` };
+    return { ok: true, text: L(`Kamu ${use.verb} ${def.name.toLowerCase()}. Tidak lama kemudian perutmu melilit.`, `You ${use.verb === 'minum' ? 'drink' : 'eat'} the ${def.name.toLowerCase()}. Soon your stomach knots.`) };
   }
-  return { ok: true, text: `Kamu ${use.verb} ${def.name.toLowerCase()}.` };
+  return { ok: true, text: L(`Kamu ${use.verb} ${def.name.toLowerCase()}.`, `You ${use.verb === 'minum' ? 'drink' : 'eat'} the ${def.name.toLowerCase()}.`) };
 }
 
 /** Pilihan minum terbaik yang ada (yang aman dulu). */
@@ -240,19 +243,19 @@ export function bestWater(s: GameState): string | null {
 
 export function describeStat(stat: StatId, v: number): string {
   if (stat === 'suhu') {
-    if (v < 22) return 'Hipotermia';
-    if (v < 30) return 'Kedinginan';
-    if (v < 40) return 'Dingin';
-    if (v <= 66) return 'Nyaman';
-    if (v <= 76) return 'Gerah';
-    if (v <= 84) return 'Kepanasan';
+    if (v < 22) return L('Hipotermia', 'Hypothermia');
+    if (v < 30) return L('Kedinginan', 'Freezing');
+    if (v < 40) return L('Dingin', 'Cold');
+    if (v <= 66) return L('Nyaman', 'Comfortable');
+    if (v <= 76) return L('Gerah', 'Warm');
+    if (v <= 84) return L('Kepanasan', 'Overheated');
     return 'Heatstroke';
   }
-  if (v >= 70) return 'Baik';
-  if (v >= 45) return 'Cukup';
-  if (v >= 25) return 'Rendah';
-  if (v > 0) return 'Kritis';
-  return 'Habis';
+  if (v >= 70) return L('Baik', 'Good');
+  if (v >= 45) return L('Cukup', 'Fair');
+  if (v >= 25) return L('Rendah', 'Low');
+  if (v > 0) return L('Kritis', 'Critical');
+  return L('Habis', 'Empty');
 }
 
 export { itemName };

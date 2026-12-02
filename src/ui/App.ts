@@ -25,20 +25,22 @@ import { renderGameOver } from './components/GameOverScreen';
 import { renderVictory } from './components/VictoryScreen';
 import { renderMapCard } from './components/MapPanel';
 import { renderHelp, renderTitle } from './components/TitleScreen';
-import { PESAN_TERKIRIM, pesanReview, readReviewForm, renderReviewDone, renderReviewForm, syncReviewForm, type PesanReview } from './components/ReviewModal';
+import { pesanTerkirim, pesanReview, readReviewForm, renderReviewDone, renderReviewForm, syncReviewForm, type PesanReview } from './components/ReviewModal';
 import { bacaReview, bolehReview, draftDari, isiReview, kirimReview, simpanReview, type DraftReview } from '../review';
 import { idPerangkat } from '../kunjungan';
 import { esc } from './dom';
+import { L, isLang, lang } from '../i18n/lang';
+import { applyLanguage } from '../game/systems/data';
 
 type Tab = 'aksi' | 'tas' | 'buat' | 'basis' | 'orang' | 'tujuan' | 'log';
-const TABS: [Tab, string, string][] = [
-  ['aksi', 'Aksi', '🧭'],
-  ['tas', 'Tas', '🎒'],
-  ['buat', 'Buat', '🛠'],
-  ['basis', 'Basis', '⛺'],
-  ['orang', 'Orang', '👥'],
-  ['tujuan', 'Tujuan', '📜'],
-  ['log', 'Log', '📓'],
+const TABS: [Tab, string, string, string][] = [
+  ['aksi', 'Aksi', 'Actions', '🧭'],
+  ['tas', 'Tas', 'Bag', '🎒'],
+  ['buat', 'Buat', 'Craft', '🛠'],
+  ['basis', 'Basis', 'Base', '⛺'],
+  ['orang', 'Orang', 'People', '👥'],
+  ['tujuan', 'Tujuan', 'Goals', '📜'],
+  ['log', 'Log', 'Log', '📓'],
 ];
 
 /** Klik yang terlalu cepat setelah tombol baru muncul diabaikan (ketukan yang menembus lapisan). */
@@ -58,6 +60,7 @@ export class App {
   private modalKey = '';
   private guardUntil = 0;
   private lastResult: { text?: string; summary?: string[] } | null = null;
+  private langApplied = false;
   private toastTimer = 0;
   private fileInput!: HTMLInputElement;
   /** Form review: ketikan disimpan di sini selama halaman terbuka, jadi tidak hilang saat ditutup atau gagal. */
@@ -130,6 +133,20 @@ export class App {
     document.body.classList.toggle('reduce-motion', st.reduceMotion);
     bridge.reduceMotion = st.reduceMotion;
     sound.configure(st.sound, st.volume);
+    if (st.lang !== lang() || !this.langApplied) {
+      this.langApplied = true;
+      applyLanguage(st.lang);
+      document.documentElement.lang = st.lang;
+      document.title = L('TANAH SUNYI: Tidak ada yang selamat sendirian', 'TANAH SUNYI: No one survives alone');
+      const aria: [string, string, string][] = [
+        ['#status', 'Status Arun', `Arun's status`],
+        ['#map', 'Peta Pulau Seruni', 'Map of Seruni Island'],
+        ['#log-desk', 'Catatan kejadian', 'Event log'],
+        ['#tabs', 'Panel', 'Panels'],
+      ];
+      for (const [sel, id, en] of aria) this.root.querySelector(sel)?.setAttribute('aria-label', L(id, en));
+      document.querySelector('meta[name="description"]')?.setAttribute('content', L('Game survival naratif turn-based di browser. Terdampar di Pulau Seruni, bertahan 30 hari, temukan penyintas lain, dan ungkap rahasia Fasilitas Candra.', 'A turn-based narrative survival game in your browser. Stranded on Seruni Island, survive 30 days, find the other survivors, and uncover the secret of the Candra Facility.'));
+    }
   }
 
   /* ------------------------------------------------------------ render */
@@ -165,14 +182,14 @@ export class App {
     (this.root.querySelector('#hud') as HTMLElement).innerHTML = renderHeader(s);
     (this.root.querySelector('#status') as HTMLElement).innerHTML = renderStatus(s);
     (this.root.querySelector('#tabs') as HTMLElement).innerHTML = TABS.map(
-      ([id, label, icon]) => `<button class="tab ${this.tab === id ? 'on' : ''} tab-${id}" data-ui="tab:${id}"><span class="tab-icon">${icon}</span><span>${label}</span></button>`,
+      ([id, labelId, labelEn, icon]) => `<button class="tab ${this.tab === id ? 'on' : ''} tab-${id}" data-ui="tab:${id}"><span class="tab-icon">${icon}</span><span>${L(labelId, labelEn)}</span></button>`,
     ).join('');
     const panel = this.root.querySelector('#panel') as HTMLElement;
     let html = '';
     switch (this.tab) {
       case 'aksi': {
         const res = this.lastResult;
-        const resHtml = res ? `<div class="last-result">${res.text ? `<p>${esc(res.text)}</p>` : ''}${res.summary?.length ? `<div class="chips">${res.summary.map((x) => `<span class="chip ${/-|turun|rusak|hilang/.test(x) ? 'lack' : 'has'}">${esc(x)}</span>`).join('')}</div>` : ''}<button class="icon-btn sm" data-ui="clear-result" aria-label="Tutup">✕</button></div>` : '';
+        const resHtml = res ? `<div class="last-result">${res.text ? `<p>${esc(res.text)}</p>` : ''}${res.summary?.length ? `<div class="chips">${res.summary.map((x) => `<span class="chip ${/-|turun|rusak|hilang/.test(x) ? 'lack' : 'has'}">${esc(x)}</span>`).join('')}</div>` : ''}<button class="icon-btn sm" data-ui="clear-result" aria-label="${L('Tutup', 'Close')}">✕</button></div>` : '';
         html = resHtml + renderActions(s, this.sub);
         break;
       }
@@ -242,7 +259,7 @@ export class App {
       html = renderHelp();
       key = 'help';
     } else if (this.overlay === 'warnings' && s) {
-      html = `<div class="modal-card menu"><div class="sub-head"><h2>Peringatan</h2><button class="icon-btn" data-ui="close" aria-label="Tutup">✕</button></div>${renderAllWarnings(s)}</div>`;
+      html = `<div class="modal-card menu"><div class="sub-head"><h2>${L('Peringatan', 'Warnings')}</h2><button class="icon-btn" data-ui="close" aria-label="${L('Tutup', 'Close')}">✕</button></div>${renderAllWarnings(s)}</div>`;
       key = 'warnings';
     }
     if (key !== this.modalKey) {
@@ -266,7 +283,7 @@ export class App {
     modal.hidden = !html;
     document.body.classList.toggle('modal-open', !!html || !!this.confirmText);
     if (this.confirmText) {
-      confirm.innerHTML = `<div class="modal-card confirm-card"><h3>Yakin?</h3><p>${esc(this.confirmText)}</p><div class="btn-row"><button class="btn btn-accent" data-ui="confirm-yes">Ya, lanjutkan</button><button class="btn btn-ghost" data-ui="confirm-no">Batal</button></div></div>`;
+      confirm.innerHTML = `<div class="modal-card confirm-card"><h3>${L('Yakin?', 'Are you sure?')}</h3><p>${esc(this.confirmText)}</p><div class="btn-row"><button class="btn btn-accent" data-ui="confirm-yes">${L('Ya, lanjutkan', 'Yes, go ahead')}</button><button class="btn btn-ghost" data-ui="confirm-no">${L('Batal', 'Cancel')}</button></div></div>`;
       confirm.hidden = false;
     } else {
       confirm.hidden = true;
@@ -353,7 +370,7 @@ export class App {
     if (!keepSub && type !== 'choose' && type !== 'dismiss') this.sub = null;
     if (type !== 'choose' && type !== 'dismiss') this.lastResult = null;
     store.dispatch(c);
-    if (store.state && before !== undefined && store.state.day !== before) this.toast(`Hari ${store.state.day}. Permainan tersimpan otomatis.`, 'ok');
+    if (store.state && before !== undefined && store.state.day !== before) this.toast(L(`Hari ${store.state.day}. Permainan tersimpan otomatis.`, `Day ${store.state.day}. Game saved automatically.`), 'ok');
   }
 
   private ui(action: string, el: HTMLElement): void {
@@ -409,6 +426,14 @@ export class App {
       case 'review-send':
         void this.sendReview();
         return;
+      case 'lang':
+        if (isLang(arg) && arg !== store.meta.settings.lang) {
+          // Teks modal ikut berganti: tombol baru muncul di bawah jari, jadi dilindungi.
+          this.modalKey = '';
+          this.lastResult = null;
+          store.setSettings({ lang: arg });
+        }
+        return;
       case 'close':
         this.overlay = null;
         break;
@@ -438,7 +463,7 @@ export class App {
           store.startNew(name === 'new-game-plus');
         };
         if (!store.state && auto && !auto.ended) {
-          this.confirmText = 'Permainan baru akan menimpa autosave yang sedang berjalan. Lanjutkan?';
+          this.confirmText = L('Permainan baru akan menimpa autosave yang sedang berjalan. Lanjutkan?', 'A new game will overwrite the current autosave. Continue?');
           this.confirmFn = go;
           break;
         }
@@ -448,7 +473,7 @@ export class App {
       case 'load-manual': {
         const r = store.load('manual');
         if (!r.ok) this.toast(r.error, 'bad');
-        else this.toast('Save manual dimuat.', 'ok');
+        else this.toast(L('Save manual dimuat.', 'Manual save loaded.'), 'ok');
         this.resetView();
         return;
       }
@@ -467,7 +492,7 @@ export class App {
       case 'reset':
         store.reset();
         this.resetView();
-        this.toast('Semua save dihapus.', 'ok');
+        this.toast(L('Semua save dihapus.', 'All saves deleted.'), 'ok');
         return;
       case 'title':
         this.resetView();
@@ -535,7 +560,7 @@ export class App {
       simpanReview(isi, new Date().toISOString());
       this.reviewDraft = null;
       if (this.overlay === 'review') this.reviewDone = true;
-      else this.toast(PESAN_TERKIRIM, 'ok');
+      else this.toast(pesanTerkirim(), 'ok');
       this.renderModal();
       return;
     }
@@ -555,7 +580,7 @@ export class App {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    this.toast('Save diekspor sebagai file JSON.', 'ok');
+    this.toast(L('Save diekspor sebagai file JSON.', 'Save exported as a JSON file.'), 'ok');
   }
 
   private importFile(): void {
@@ -564,7 +589,7 @@ export class App {
     f.text().then((text) => {
       const r = store.importText(text);
       this.resetView();
-      if (r.ok) this.toast(`Save dimuat: hari ${r.state.day}${atBase(r.state) ? ', di basis' : ''}.`, 'ok');
+      if (r.ok) this.toast(L(`Save dimuat: hari ${r.state.day}${atBase(r.state) ? ', di basis' : ''}.`, `Save loaded: day ${r.state.day}${atBase(r.state) ? ', at base' : ''}.`), 'ok');
       else this.toast(r.error, 'bad');
       this.render();
     });

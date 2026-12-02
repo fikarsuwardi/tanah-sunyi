@@ -1,0 +1,102 @@
+{
+ "jelajah": {
+  "name": "Explore",
+  "desc": "Search the area for paths, secrets, and new locations."
+ },
+ "pergi": {
+  "name": "Travel",
+  "desc": "Walk to a connected location. Longer paths cost more actions."
+ },
+ "kumpulkan": {
+  "name": "Gather",
+  "desc": "Collect materials from this location. The right tools improve the yield."
+ },
+ "minum": {
+  "name": "Drink",
+  "desc": "Drink from your water supply. Dirty water is risky."
+ },
+ "makan": {
+  "name": "Eat",
+  "desc": "Eat from your supplies. Raw food is risky."
+ },
+ "istirahat": {
+  "name": "Rest",
+  "desc": "Sit down and catch your breath. Restores a little energy."
+ },
+ "mandi": {
+  "name": "Wash",
+  "desc": "Bathe and wash your clothes. Fresh water cleans better than seawater."
+ },
+ "tidur": {
+  "name": "Sleep",
+  "desc": "Sleep until morning. A shelter and a fire make sleep far more restoring."
+ },
+ "api": {
+  "name": "Make fire",
+  "desc": "Light the base campfire or feed it more wood. Rain makes it hard."
+ },
+ "masak": {
+  "name": "Cook",
+  "desc": "Cook food and boil water over a lit fire."
+ },
+ "mancing": {
+  "name": "Fish",
+  "desc": "Catch fish with a fishhook, a net, or a spear."
+ },
+ "berburu": {
+  "name": "Hunt",
+  "desc": "Hunt animals with a spear. Big rewards, big risks."
+ },
+ "jebakan": {
+  "name": "Traps",
+  "desc": "Set a trap, then check it later. It works while you are away."
+ },
+ "bangun": {
+  "name": "Build",
+  "desc": "Raise structures at the base: shelter, campfire, rain catcher, rack."
+ },
+ "crafting": {
+  "name": "Crafting",
+  "desc": "Make tools and materials from your supplies."
+ },
+ "perbaiki": {
+  "name": "Repair",
+  "desc": "Repair tools, clothes, the shelter, the tower, or the boat."
+ },
+ "simpan": {
+  "name": "Storage",
+  "desc": "Move items between your bag and the base stores."
+ },
+ "bicara": {
+  "name": "Talk",
+  "desc": "Spend time with someone. Listen, ask, and make promises."
+ },
+ "radio": {
+  "name": "Check radio",
+  "desc": "Listen to the hiss of the radio. Sometimes something answers."
+ },
+ "pelarian": {
+  "name": "Escape route",
+  "desc": "Check the ways off the island: the boat, the beacon, or the Candra core."
+ },
+ "d_predator": {
+  "name": "Fight off predator",
+  "desc": "Appears when a predator comes close."
+ },
+ "d_tolong": {
+  "name": "Help the wounded",
+  "desc": "Appears when someone needs help right away."
+ },
+ "d_selamatkan": {
+  "name": "Save supplies",
+  "desc": "Appears when rain or a storm threatens your supplies."
+ },
+ "d_suara": {
+  "name": "Check strange sound",
+  "desc": "Appears when something is heard in the dark."
+ },
+ "d_moral": {
+  "name": "Moral choice",
+  "desc": "Appears when a decision cannot wait."
+ }
+}

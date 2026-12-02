@@ -1,0 +1,76 @@
+{
+ "arun": {
+  "name": "Arun Wijaya",
+  "role": "Communications network technician",
+  "desc": "Thirty-four years old, formerly a network technician aboard the Nusantara-7. He knows radios, electronics, equipment repair, and basic navigation. He wants to go home to his younger sister, Nadia. There is one night he has never talked about: the night he chose to save the equipment first, and his colleague was not evacuated in time.",
+  "skills": [
+   "Building radios and emergency beacons",
+   "Repairing towers and equipment",
+   "Reading basic directions"
+  ]
+ },
+ "sari": {
+  "name": "Sari Rahmadani",
+  "role": "Marine biologist",
+  "desc": "A marine ecologist who joined the Nusantara-7 to survey the Karuna coral reefs. Calm, meticulous, and stubborn about the truth. She knows which plants heal and which ones kill.",
+  "values": "She values honesty, care for people and nature, and promises that are kept.",
+  "skills": [
+   "Identifying medicinal and poisonous plants",
+   "Reading the behavior of fish and animals",
+   "Analyzing water samples"
+  ],
+  "allyBenefit": "At base: berries and herbs are safe to eat, and wounds are tended every night if there are herbs in storage. Every day she brings back berries and herbs.",
+  "daily": {
+   "text": "Sari comes back from the forest with safe berries and herbal leaves."
+  }
+ },
+ "pakmat": {
+  "name": "Pak Mat Salleh",
+  "role": "Old fisherman",
+  "desc": "A seventy-year-old fisherman who lives alone in the abandoned village. He knows the currents, the weather, the safe paths, and the stories others would rather forget. His son was lost at sea many years ago.",
+  "values": "He respects the courage to stand against what is wrong, patience, and people who are willing to listen.",
+  "skills": [
+   "Reading tomorrow's weather",
+   "Knotting nets and smoking fish",
+   "Repairing boats",
+   "Safe paths on the island and through the strait"
+  ],
+  "allyBenefit": "A forecast of tomorrow's weather, safer travel, and faster boat repairs. Every day he brings home fish.",
+  "daily": {
+   "text": "Pak Mat comes back from the bay with two fish."
+  }
+ },
+ "rendra": {
+  "name": "Captain Rendra",
+  "role": "Captain of the Nusantara-7",
+  "desc": "A disciplined, charismatic ship's captain. He survived with an injured leg and is holed up in the tower on Wind Cliff. He is hiding something about his ship's cargo.",
+  "values": "He values decisiveness, efficiency, and hard decisions made without hesitation.",
+  "skills": [
+   "Hunting and surviving in the wild",
+   "Leading and rationing supplies",
+   "Knowing the cargo and the Candra code"
+  ],
+  "allyBenefit": "At base: stronger hunting and stronger defense against predators, and safer nights. Every day he brings firewood.",
+  "daily": {
+   "text": "Captain Rendra stacks firewood and brings back some small game."
+  }
+ },
+ "sinyal": {
+  "name": "Signal",
+  "role": "The voice on the radio",
+  "desc": "A voice that surfaces between the bursts of static. It knows your name, knows this island, and knows far too much. Sometimes it helps. Sometimes it asks for something.",
+  "skills": [
+   "Giving clues and coordinates",
+   "Opening Candra's doors",
+   "Boosting the emergency signal"
+  ]
+ },
+ "nadia": {
+  "name": "Nadia Wijaya",
+  "role": "Arun's younger sister",
+  "desc": "Arun's younger sister, a data analyst in Makassar. Present through a photo, memories, and files. There is something about her work that she never told her brother.",
+  "skills": [
+   "Memories that lift morale"
+  ]
+ }
+}

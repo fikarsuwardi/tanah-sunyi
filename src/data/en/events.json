@@ -1,0 +1,1689 @@
+{
+ "e_bangun": {
+  "title": "Black Sand",
+  "text": "You wake with a mouth full of sand and salt. The sky is gray. Behind you, the Nusantara-7 lies tilted on the reef, her hull split open like the skin of a fruit. No sound of engines. No sound of people. Only the waves, and your own heartbeat.\n\nYou are still alive. That is the first fact. The second comes from your throat: you are thirsty.",
+  "choices": {
+   "panggil": {
+    "text": "Shout for the crew",
+    "hint": "Costs a little energy. Someone might hear.",
+    "success": {
+     "text": "You shout until your voice cracks. Only the gulls answer. But in the wet sand, boot prints lead away toward the forest. Someone made it out before you."
+    }
+   },
+   "periksa": {
+    "text": "Check yourself over and steady your breathing",
+    "hint": "Safe. A small boost to morale.",
+    "success": {
+     "text": "A bruise on your ribs, a scrape on your arm, nothing broken. One thing at a time, you tell yourself. Water first, then a roof, then a way home."
+    }
+   },
+   "nadia": {
+    "text": "Think of Nadia",
+    "hint": "A memory that gives you strength, and one that hurts.",
+    "success": {
+     "text": "Your little sister's face at Makassar harbor, waving and shouting at you not to forget to eat. You promised her you would come home. You always keep your promises to Nadia. Almost always."
+    }
+   }
+  }
+ },
+ "e_kotak_darurat": {
+  "title": "The Orange Case",
+  "text": "Between the torn hull plates, a flare of orange among the rust: the Nusantara-7's emergency case. Wedged tight, but the seal is intact. The tide is starting to rise, and the plate groans every time a wave hits.",
+  "choices": {
+   "hati": {
+    "text": "Pry it loose slowly with a piece of plating",
+    "hint": "More tiring, but everything inside survives.",
+    "success": {
+     "text": "It takes time and effort, but the case comes free in one piece: a cracked handheld radio, medicine, rations, clean water, a length of cloth, and something that stops you cold: a photo of you and Nadia, tucked between the bandages. You don't remember putting it there."
+    }
+   },
+   "paksa": {
+    "text": "Yank it free before the tide comes in",
+    "hint": "Quick. The sharp plate could cut you, and the medicine bottle could break.",
+    "success": {
+     "text": "One hard jerk and the case comes loose. Everything inside is intact: a cracked radio, medicine, rations, water, cloth, and the photo of you with Nadia."
+    },
+    "fail": {
+     "text": "The case tears free along with a strip of plating that slices open your palm. The medicine bottle shatters. The rest survives: the radio, rations, water, cloth, and the photo of Nadia."
+    }
+   }
+  }
+ },
+ "e_sinyal_pertama": {
+  "title": "The First Hiss",
+  "text": "The broken radio in your bag hisses on its own. You didn't switch it on. Its cracked screen flickers green, and then, out of the static, a broken voice:\n\n\"...A...run... A-run Wi...jaya... tower... wind... hear...\"\n\nThen silence. Only the waves.",
+  "choices": {
+   "jawab": {
+    "text": "Press the talk button and answer",
+    "hint": "Whoever it is, they know your name.",
+    "success": {
+     "text": "\"Hello? Who is this? I'm Arun, I'm on the beach!\" No answer. But the green light blinks twice, like a nod. This radio needs spare parts before it will truly work."
+    }
+   },
+   "matikan": {
+    "text": "Pull out the battery",
+    "hint": "Safe. But the question won't go away.",
+    "success": {
+     "text": "You pull the battery out with shaking hands. The screen goes dark. Ten seconds later, it flickers green once more, with no battery inside."
+    }
+   }
+  }
+ },
+ "e_jejak_penyintas": {
+  "title": "Day 212",
+  "text": "The canvas bag holds a mildewed diary, a half-burned sea chart, and a hand-crank cassette recorder. The last page of the diary reads: Day 212. The stars have not come back. The voice on the radio sounds more and more like my own.\n\nInside the front cover, a name: Laras Hadiwijaya, Technician, Project Candra.",
+  "choices": {
+   "putar": {
+    "text": "Play the tape now",
+    "hint": "The truth, and the weight that comes with it.",
+    "success": {
+     "text": "A woman's voice, tired but calm: \"If you're hearing this, you're stranded like me. For three nights in 1987, the sky over Seruni went black. We called it the Starless Night. It wasn't a storm. It was us. And one more thing: don't trust the voice on the radio until you know who is speaking.\""
+    }
+   },
+   "simpan": {
+    "text": "Keep everything, listen later",
+    "hint": "Safe. You can still play the tape from your bag.",
+    "success": {
+     "text": "You pack everything into your bag with care, as if these things still belonged to someone."
+    }
+   }
+  }
+ },
+ "e_putar_rekaman": {
+  "title": "Laras's Voice",
+  "text": "You turn the recorder's crank. A woman's voice, tired but calm: \"My name is Laras. For three nights in 1987, the sky over Seruni went black. We called it the Starless Night. It wasn't a storm. It was us, and the machine we built beneath the crater. One more thing: don't trust the voice on the radio until you know who is speaking.\"",
+  "choices": {
+   "ok": {
+    "text": "Stop the recorder",
+    "success": {
+     "text": "The tape stops turning. The cave feels colder."
+    }
+   }
+  }
+ },
+ "e_temu_sari": {
+  "title": "Someone Among the Roots",
+  "text": "A faint moan from behind the tree roots. A woman in a Nusantara-7 life jacket is curled up there, lips cracked, her calf wrapped in a filthy cloth soaked with blood. Her eyes open at the sound of your footsteps.\n\n\"Don't... I'm not... I'm Sari. Biologist. The ship...\" Her voice gives out. She is feverish and parched, and without help she won't last until tomorrow.",
+  "choices": {
+   "obat": {
+    "text": "Give her water and treat the wound with medicine",
+    "hint": "Costs one water and one medicine. She recovers fully and is deeply grateful.",
+    "decision": "Helping Sari with the last medicine",
+    "success": {
+     "text": "You clean the wound, sprinkle on antiseptic, and trickle water onto her lips a little at a time. By late afternoon, her fever breaks. \"You're that technician,\" she says weakly. \"Always a screwdriver in your pocket.\" You laugh for the first time on this island."
+    }
+   },
+   "herbal": {
+    "text": "Give her water and apply herbs",
+    "hint": "Costs one water and two herbs. It may not be enough to fight the infection.",
+    "success": {
+     "text": "The betel leaves you chewed and pressed to the wound do their work. Her fever breaks by nightfall. Sari looks at you for a long time. \"Thank you. I owe you my life.\""
+    },
+    "fail": {
+     "text": "The herbs aren't enough. Sari survives, but she is weak and shivering. It will take her a long time to recover."
+    }
+   },
+   "air": {
+    "text": "Just give her water and take her to base",
+    "hint": "Costs one water. She survives, but weak.",
+    "success": {
+     "text": "You help her back and give her water. She makes it through the night, and by morning she can sit up on her own."
+    }
+   },
+   "papah": {
+    "text": "Half-carry her to base with nothing to give",
+    "hint": "No supplies needed. Exhausting, and she will be very weak.",
+    "success": {
+     "text": "You carry her half the way. Your shoulders burn, your breath runs out. But the two of you make it."
+    }
+   },
+   "tanya": {
+    "text": "First ask what she knows about this island",
+    "hint": "Information first, help later. She will remember.",
+    "success": {
+     "text": "\"This island... isn't on the map,\" she whispers. \"The captain changed course... there was cargo we weren't allowed to see...\" She passes out. You carry her to base, but she knows you questioned her first."
+    }
+   },
+   "tinggal": {
+    "text": "Leave her. Your own supplies are thin",
+    "hint": "You keep your supplies. This will be remembered, by her and by you.",
+    "decision": "Leaving Sari in the forest",
+    "success": {
+     "text": "You turn away. Her moaning follows you all the way to the beach, then stops. You don't know whether that means something good or something bad."
+    }
+   }
+  }
+ },
+ "e_sari_datang": {
+  "title": "Following the Smoke",
+  "text": "A woman in a life jacket stumbles out of the forest. She has been following your tracks and the smoke of your fire for two days. \"My name is Sari,\" she says, then simply sits down in the sand. \"Biologist. I thought I was the only one.\"",
+  "choices": {
+   "sambut": {
+    "text": "Share your water and invite her to stay at the base",
+    "hint": "Costs one water. She will trust you.",
+    "success": {
+     "text": "She drinks slowly, stopping herself from finishing it all at once. \"I know which plants are edible,\" she says. \"Call it rent.\""
+    }
+   },
+   "terima": {
+    "text": "Invite her to stay, but explain that supplies are limited",
+    "hint": "Honest and frugal.",
+    "success": {
+     "text": "\"Fair,\" she says. \"I'll find my own food.\" She keeps her word."
+    }
+   }
+  }
+ },
+ "e_sari_kembali": {
+  "title": "The One You Left Behind",
+  "text": "Sari stands in front of you, thin and pale, but alive. An old fisherman found her at the edge of the swamp and nursed her back, she says. \"You left me,\" she tells you, without anger. That is worse than anger.",
+  "choices": {
+   "maaf": {
+    "text": "Apologize and invite her to stay at the base",
+    "hint": "She might accept. Her trust will never fully return.",
+    "success": {
+     "text": "She is silent for a long time. \"I'm coming because two people are stronger than one. Not because I forgive you.\""
+    }
+   },
+   "jelaskan": {
+    "text": "Explain that you nearly died too",
+    "hint": "Honest, but cold.",
+    "success": {
+     "text": "\"I understand,\" she says. \"I just won't forget it.\" She comes to the base, but she sleeps facing the door."
+    }
+   },
+   "biar": {
+    "text": "Let her choose her own path",
+    "hint": "She will live alone at Moon Bay.",
+    "success": {
+     "text": "She nods and walks off toward the bay. You can still find her there, if you want to."
+    }
+   }
+  }
+ },
+ "e_act2": {
+  "title": "Seven Days",
+  "text": "Seven days. Your body has learned to wake before dawn, and your hands know which knots will hold. No rescue ship. No plane. Only a small light in the northeast that blinks every night, in a place that should be dark.\n\nThis island holds more than sand and trees. Time to find out what.",
+  "choices": {
+   "ok": {
+    "text": "Begin the next act",
+    "success": {
+     "text": "Act II: The Web. Find the island's inhabitants, build a strong base, and find out what Candra is."
+    }
+   }
+  }
+ },
+ "e_temu_pakmat": {
+  "title": "The Man with the Machete",
+  "text": "\"Stop right there.\" An old man stands on the steps of a stilt house, machete in hand, a faded sarong knotted at his waist. His eyes narrow as he takes in your clothes, your bag, the ship's emblem on your shirt. \"Ship people again. You always come in uniforms. What are you after this time?\"",
+  "choices": {
+   "jujur": {
+    "text": "Raise your hands and tell him what happened, plainly",
+    "hint": "Honesty. He has lived alone for a long time.",
+    "success": {
+     "text": "You tell him everything: the storm, the wreck, the salt water in your lungs. The man slowly lowers his machete. \"Mat Salleh,\" he says. \"Call me Pak Mat. Come in. There's salted fish and well water.\""
+    }
+   },
+   "bohong": {
+    "text": "Say you're with a government team sent to help",
+    "hint": "It might make him more cooperative. It might not.",
+    "decision": "Lying to Pak Mat",
+    "success": {
+     "text": "\"Government,\" he repeats, and spits on the ground. \"Last time the government came, this village was empty a week later.\" He still lets you sit, but his machete never strays far from his hand."
+    }
+   },
+   "ikan": {
+    "text": "Lay a grilled fish on the steps as a greeting",
+    "hint": "Costs one grilled fish. An old way of saying: I come in peace.",
+    "success": {
+     "text": "The man stares at the fish for a long time, then gives a hoarse laugh. \"A city kid who knows the old ways. Rare.\" He introduces himself as Pak Mat and invites you to eat with him."
+    }
+   },
+   "tanya": {
+    "text": "Ask who built the wire fence in the north",
+    "hint": "Straight to the point. He has no patience for people who forget their place.",
+    "success": {
+     "text": "His face hardens. \"You haven't been here a day and you're already asking about that.\" He is quiet for a long time. \"The people who turned the sky black. Sit. But don't ask again until I'm ready.\""
+    }
+   }
+  }
+ },
+ "e_temu_rendra": {
+  "title": "The Captain in the Tower",
+  "text": "\"Hands where I can see them.\" At the foot of the tower, a man in a faded captain's uniform aims a flare gun at your chest. His left leg is splinted with a board and strips of cloth. Captain Rendra. He recognizes you a second later and lowers the gun. \"Wijaya. The technician. I thought everyone on the lower deck...\" He doesn't finish the sentence.",
+  "choices": {
+   "obati": {
+    "text": "Examine and treat his leg",
+    "hint": "Costs one medicine. He will remember this kindness.",
+    "success": {
+     "text": "The wound has begun to fester. You clean it and give him antibiotics. Rendra bites his lip until it bleeds, but makes no sound. \"I owe you, Wijaya. I'll come to your base. This tower is too cold for a man on one good leg.\""
+    }
+   },
+   "herbal": {
+    "text": "Treat his leg with herbs",
+    "hint": "Costs two herbs. You need knowledge of plants for it to work.",
+    "success": {
+     "text": "The herbs draw the pus out. Rendra nods slowly. \"Better than the ship's doctor.\" He comes with you to your base."
+    },
+    "fail": {
+     "text": "The herbs aren't enough. Rendra still comes to the base, but his leg stays hot and swollen."
+    }
+   },
+   "ajak": {
+    "text": "Bring him to base, treat him later",
+    "hint": "No supplies needed.",
+    "success": {
+     "text": "\"Base,\" he repeats, half laughing. \"You already have a base. Good. I'll come, until a ship arrives.\""
+    }
+   },
+   "kargo": {
+    "text": "Ask him straight out why the ship changed course",
+    "hint": "A question he doesn't want to hear.",
+    "requireHint": "You have no reason to be suspicious yet.",
+    "success": {
+     "text": "His eyes go cold. \"The course was changed because of the storm. That's what's written in the log, and that's what you'll say if anyone asks.\" He comes with you to your base, but now you know he is hiding something."
+    }
+   },
+   "tinggal": {
+    "text": "Leave him at the tower",
+    "hint": "He will stay here. You can come back any time.",
+    "success": {
+     "text": "\"I'll wait for a ship here,\" he says. \"Highest point. They'll look here first.\" You leave him to the wind."
+    }
+   }
+  }
+ },
+ "e_rendra_datang": {
+  "title": "Limping Footsteps",
+  "text": "A man in a captain's uniform emerges from the forest, limping along on a walking stick cut from a branch. Captain Rendra. He watched your smoke from the tower for days before deciding to come down. \"Wijaya,\" he says. \"You're still alive. Good. I need someone who understands radios.\"",
+  "choices": {
+   "terima": {
+    "text": "Bring him to the base",
+    "success": {
+     "text": "He sits by your fire as if he were sitting on the bridge. Within an hour he has made three suggestions about how to stack the firewood."
+    }
+   },
+   "curiga": {
+    "text": "Ask why he's only showing up now",
+    "hint": "He doesn't like being questioned.",
+    "success": {
+     "text": "\"Because I'm the captain,\" he answers. \"A captain waits until he's sure.\" The answer answers nothing."
+    }
+   }
+  }
+ },
+ "e_rendra_rahasia": {
+  "title": "The Captain's Request",
+  "text": "Rendra waits until the others are asleep. \"In the forward hold of the Nusantara-7 there's a steel case with a military seal. I need that case. Intact, and without anyone else knowing.\" He holds your gaze. \"Not for me. For the families of the crew who didn't make it. Trust me.\"",
+  "choices": {
+   "rahasia": {
+    "text": "Agree, and keep it secret",
+    "hint": "Rendra will trust you. The others may not, if they find out.",
+    "decision": "Keeping Rendra's cargo secret",
+    "success": {
+     "text": "\"You're someone I can count on, Wijaya.\" He claps your shoulder. The forward hold is still buried under wreckage. Maybe the next storm will open it."
+    }
+   },
+   "terbuka": {
+    "text": "Agree, but say you won't lie to the others",
+    "hint": "Honest with everyone. Rendra won't be pleased.",
+    "success": {
+     "text": "His jaw tightens. \"Honesty is expensive on this island.\" But he still nods. \"Just get the case.\""
+    }
+   },
+   "tolak": {
+    "text": "Refuse. You don't want any part of it",
+    "hint": "Rendra is disappointed and closes himself off.",
+    "success": {
+     "text": "\"Fine,\" he says flatly. \"Forget I ever asked.\" He doesn't forget."
+    }
+   }
+  }
+ },
+ "m_kupu_kupu": {
+  "title": "Migration Inward",
+  "text": "Thousands of butterflies pour into the cave in one long current, like living smoke. They crowd onto the deepest wall. Outside, the sky is still blue. The animals know first.",
+  "choices": {
+   "ok": {
+    "text": "A big storm is coming",
+    "success": {
+     "text": "You make a mental note: within a day or two, something big is coming in from the sea. Reinforce the base and stock up on supplies."
+    }
+   }
+  }
+ },
+ "e_badai_besar": {
+  "title": "The Great Storm",
+  "text": "The sky turns black in five minutes. The wind arrives like a wall, toppling coconut palms and hurling sand into the air. Lightning strikes the slope of the crater, and from the forest comes a long rumble: a landslide. This is no ordinary rain. This is a storm that changes the shape of the island.",
+  "choices": {
+   "ikat": {
+    "text": "Tie down the shelter roof and move your things inside",
+    "hint": "Costs two wood and one rope. The best protection for your base.",
+    "requireHint": "You must be at a base that has a shelter.",
+    "success": {
+     "text": "You tie down the roof while rain as sharp as needles beats against you. The shelter creaks all night, but it holds. Everything is saved."
+    }
+   },
+   "gua": {
+    "text": "Ride it out inside the cave",
+    "hint": "Butterfly Cave is the safest place on the island.",
+    "requireHint": "You are not in the cave.",
+    "success": {
+     "text": "You sit among thousands of butterflies while the storm rages outside. Dry and warm. But you have no idea what is happening to your base."
+    }
+   },
+   "lindungi": {
+    "text": "Take cover wherever is closest",
+    "hint": "Your base is left unguarded. You end up wet and cold.",
+    "success": {
+     "text": "You curl up under a large boulder while the world spins. You survive. Your base doesn't, not entirely."
+    }
+   }
+  }
+ },
+ "e_setelah_badai": {
+  "title": "A Changed Island",
+  "text": "Morning comes pale and wet. The island is not the same. The slope along the Wind Cliff trail has collapsed, forcing a longer way around. In Butterfly Cave, the boulder that sealed the lava tunnel has rolled aside, opening a dark passage into the belly of the mountain. And on Wreck Beach, the forward hull of the Nusantara-7 has split in two, exposing a hold that had been sealed all this time.",
+  "choices": {
+   "ok": {
+    "text": "Survey the damage",
+    "success": {
+     "text": "The map in your head has to be redrawn. The storm took something, and gave something back."
+    }
+   }
+  }
+ },
+ "e_palka_terbuka": {
+  "title": "The Forward Hold",
+  "text": "Inside the split forward hold, among smashed food crates, sits a steel case the size of a suitcase, marked with a red military seal. Beside it lies the ship's log, wrapped in plastic. On the lid of the case: SERUNI STATION. DO NOT OPEN WITHOUT AUTHORIZATION.",
+  "choices": {
+   "keduanya": {
+    "text": "Take the case and the log",
+    "hint": "The case is heavy.",
+    "success": {
+     "text": "The case is heavy and trembles faintly in your hands, as if something inside it is humming."
+    }
+   },
+   "log": {
+    "text": "Take only the log",
+    "hint": "The case stays in the hold. You can come back for it.",
+    "success": {
+     "text": "You slip the log into your bag. The case you leave behind, for now."
+    }
+   }
+  }
+ },
+ "e_kotak_kembali": {
+  "title": "The Case in the Hold",
+  "text": "The red-sealed steel case is still in the forward hold, humming softly among the debris.",
+  "choices": {
+   "ambil": {
+    "text": "Take the case",
+    "success": {
+     "text": "You lift it. Heavy, and warm."
+    }
+   },
+   "biar": {
+    "text": "Leave it there",
+    "success": {
+     "text": "Some things are better not brought home."
+    }
+   }
+  }
+ },
+ "e_baca_log": {
+  "title": "Cargo Manifest",
+  "text": "On the manifest page, among the survey equipment and fuel, one line is written in different ink: 1 unit resonator core, destination Seruni Station, sender New Candra Foundation. Below it, Captain Rendra's signature, and a handwritten note: course changed per contract, do not record in navigation log.",
+  "choices": {
+   "ok": {
+    "text": "Close the log",
+    "success": {
+     "text": "The Nusantara-7 is not a research vessel. Or not only that."
+    }
+   }
+  }
+ },
+ "e_buka_kargo": {
+  "title": "The Red Seal",
+  "text": "The steel case hums in your lap. The seal is military, but the hinges can be pried open with the right tool. Rendra asked you to bring it to him intact.",
+  "choices": {
+   "buka": {
+    "text": "Pry it open",
+    "hint": "You'll know what's inside. Rendra will know you opened it.",
+    "requireHint": "You need a knife or an axe to pry the seal.",
+    "decision": "Opening the sealed cargo case",
+    "success": {
+     "text": "Nested in black foam: a crystal cylinder pulsing violet, an access card bearing a crescent moon logo, and a contract with Rendra's name on every page. The crystal trembles every time the radio in your bag hisses."
+    }
+   },
+   "tutup": {
+    "text": "Leave it sealed",
+    "hint": "Nothing changes.",
+    "success": {
+     "text": "You set the case back down. Curiosity can wait."
+    }
+   }
+  }
+ },
+ "e_jasad_petugas": {
+  "title": "The Last One on Duty",
+  "text": "Behind a jammed laboratory door, a human skeleton in a lab coat leans against the wall, as if it fell asleep while waiting. Its hand still grips an access card bearing a crescent moon logo. On the name tag: Dr. H. Salleh.",
+  "choices": {
+   "ambil": {
+    "text": "Take the card respectfully",
+    "hint": "This card opens the control room and the CORE door.",
+    "success": {
+     "text": "The bony fingers let go of the card without resistance. Salleh. The name feels familiar, and you know why."
+    }
+   },
+   "doa": {
+    "text": "Cover the body with cloth, then take the card",
+    "hint": "Costs one cloth.",
+    "success": {
+     "text": "You cover the body and stand in silence for a moment. Whoever he was, he deserved that much."
+    }
+   }
+  }
+ },
+ "e_rekaman_kedua": {
+  "title": "The Second Tape",
+  "text": "In the drawer of the technician's desk, a cassette with a handwritten label in writing you recognize from the diary in the cave: L.H., day 1. You play it. \"Candra kept broadcasting after everyone left. It imitates us. Yesterday it called me in my mother's voice. If someone finds this: Candra is not a ghost. Candra is a machine that learned to talk so people would come closer.\"",
+  "choices": {
+   "ok": {
+    "text": "Keep the tape",
+    "success": {
+     "text": "The voice on the radio has a name now. And that name is not human."
+    }
+   }
+  }
+ },
+ "e_ambil_sampel": {
+  "title": "A Bottle of Light",
+  "text": "You find the brightest pool among the mangrove roots. The water is cold and glows blue at every touch, as if it holds tiny bolts of lightning.",
+  "choices": {
+   "ambil": {
+    "text": "Fill the bottle carefully",
+    "success": {
+     "text": "The bottle glows faintly inside your bag. Sari will want to see this."
+    }
+   }
+  }
+ },
+ "e_sari_sampel": {
+  "title": "Water That Isn't Right",
+  "text": "Sari doesn't sleep all night. She works with sulfur crystals, torchlight, and extraordinary patience. \"This water is charged,\" she says at dawn. \"As if an electromagnetic field keeps touching it from below. The frequency is steady, 7.83 hertz, repeating. That's not nature, Arun. That's the rhythm of a machine. If we know the rhythm, we can break it.\"",
+  "choices": {
+   "ok": {
+    "text": "Write down the frequency",
+    "success": {
+     "text": "Sari's analysis is half the key to shutting Candra down from afar."
+    }
+   }
+  }
+ },
+ "e_janji_ditagih": {
+  "title": "A Promise Waiting",
+  "text": "Sari stares at the empty bottle she set aside for the sample. \"You promised,\" she says quietly. \"I'm not angry. I'm just keeping count.\"",
+  "choices": {
+   "ok": {
+    "text": "Ask for a little more time",
+    "success": {
+     "text": "She nods without looking at you. A promise delayed feels like a promise broken."
+    }
+   }
+  }
+ },
+ "e_pakmat_legenda": {
+  "title": "The Starless Night",
+  "text": "The fire crackles. Pak Mat stares into the embers for a long time before he speaks. \"Seruni used to have more stars than anywhere in Karuna. Fishermen from other islands came here just to read the sky.\n\n\"Then the Candra people came. 1987. They built something under the crater. One night, the sky went black. Three nights. No moon, no stars. People who stared at the sky too long stopped talking, then walked into the sea. The government said it was a magnetic storm. This village was empty within a week.\"",
+  "choices": {
+   "dengar": {
+    "text": "Stay quiet and listen to the end",
+    "hint": "He rarely tells this story.",
+    "success": {
+     "text": "He talks until the fire is nothing but embers: names, faces, the songs his mother used to sing. When he is done, he pats your knee. \"Thank you for listening. It's been a long time since anyone wanted to.\""
+    }
+   },
+   "peran": {
+    "text": "Ask where Pak Mat was back then",
+    "hint": "A question he knew would come.",
+    "requireHint": "He doesn't trust you enough yet.",
+    "decision": "Pressing Pak Mat to confess",
+    "success": {
+     "text": "He is silent for a long time. \"I was the one who guided them to the crater. I showed them the way through the lava tunnels. They paid me with a new boat and the promise of electricity for the village.\" His voice breaks. \"My older brother, Hamid, went to work down there. He never came out.\""
+    }
+   }
+  }
+ },
+ "e_act3": {
+  "title": "Violet Sky",
+  "text": "The dawn of day 22 comes in the wrong color. To the north, above the crater, the sky glows violet, and the last stars go out one by one before the sun rises. Your compass spins. The radio in your bag hisses without end.\n\nCandra is awake. The next anomaly storm will arrive at the end of day 30. Nine days.",
+  "choices": {
+   "ok": {
+    "text": "Choose your path",
+    "success": {
+     "text": "Act III: The Choice. Repair the boat, set up the beacon, or stop Candra. And decide who comes with you."
+    }
+   }
+  }
+ },
+ "e_candra_aktif": {
+  "title": "Candra Facility Awakens",
+  "text": "The Candra dome lights up. Not emergency lights anymore, but a bluish white glow pouring from every window. Old speakers on the fence make an announcement in a calm female voice: \"Resonance cycle initiated. All personnel, please proceed to the evacuation point.\" There are no personnel. There haven't been for forty-four years.",
+  "choices": {
+   "ok": {
+    "text": "Listen until it ends",
+    "success": {
+     "text": "The announcement repeats every hour. The swamp water glows brighter. Time is running out."
+    }
+   }
+  }
+ },
+ "e_arsip_nadia": {
+  "title": "N. Wijaya",
+  "text": "As Candra wakes, the locked archive drawers spring open on their own with a single, simultaneous click. In the nearest drawer lies a new folder, its plastic not yet yellowed. The label: N. WIJAYA, DATA ANALYST, CONTRACT 2029.\n\nYour sister's name. Here. Inside Candra.",
+  "choices": {
+   "ambil": {
+    "text": "Take the folder",
+    "hint": "Read it from your bag when you're ready.",
+    "success": {
+     "text": "Your hands shake as you put it in your bag. Nadia never told you about any job outside Makassar. Or you never asked."
+    }
+   }
+  }
+ },
+ "e_baca_arsip": {
+  "title": "Nadia's Last Message",
+  "lines": [
+   {
+    "text": "Analysis reports from two years ago: Candra's resonance patterns, cycle predictions, a warning that the new core would spread the anomaly storms across all of Karuna. Every one signed N. Wijaya. Every one rejected with a red stamp."
+   },
+   {
+    "text": "If anyone is reading this, it means they sent the core anyway. I tried to stop it. They said I was too emotional for an analyst."
+   },
+   {
+    "text": "Candra's emergency shutdown code is SERUNI-0. It needs the exact resonance frequency and the access card from the control room. I never got the chance to use it."
+   },
+   {
+    "text": "Kak Arun, if one day you're the one reading this: I'm sorry I never told you. I knew you'd come straight here. And I knew you'd put the machine first and yourself last. This time, choose yourself, okay?"
+   },
+   {
+    "text": "Beneath it, a small pencil sketch: two people at a harbor, one of them waving."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "Fold the letter and tuck it into your breast pocket",
+    "success": {
+     "text": "SERUNI-0. Nadia knew. Nadia always knew."
+    }
+   }
+  }
+ },
+ "e_sakit_sari": {
+  "title": "Sari's Fever",
+  "text": "Sari is shivering in a corner of the shelter, though the air isn't cold. Her forehead is as hot as a stone at noon. \"Swamp water,\" she whispers. \"I was out there too long.\" Without help, this fever could kill her.",
+  "choices": {
+   "obat": {
+    "text": "Give her medicine",
+    "hint": "Costs one medicine. Almost certain to cure her.",
+    "decision": "Giving medicine to Sari",
+    "success": {
+     "text": "Her fever breaks overnight. By morning Sari is already grumbling about the way you stack the firewood."
+    }
+   },
+   "ramuan": {
+    "text": "Give her an herbal remedy",
+    "hint": "Costs one remedy. It usually works.",
+    "success": {
+     "text": "Her own recipe saves her. She smiles weakly. \"Good student.\""
+    },
+    "fail": {
+     "text": "The remedy eases the fever, but doesn't cure it. She'll need time."
+    }
+   },
+   "jaga": {
+    "text": "Cool her with compresses and watch over her all night",
+    "hint": "No supplies needed. Exhausting, and it may not be enough.",
+    "success": {
+     "text": "You don't sleep, changing the compress every hour. Just before dawn, the fever breaks."
+    },
+    "fail": {
+     "text": "You watch over her all night, but the fever holds. Her condition gets worse."
+    }
+   },
+   "biar": {
+    "text": "Keep the medicine for yourself",
+    "hint": "Your supplies are safe. Sari may not be.",
+    "decision": "Holding back medicine while Sari was sick",
+    "success": {
+     "text": "You give her some water and go back to sleep. Her breathing is heavy all night long."
+    }
+   }
+  }
+ },
+ "e_sakit_pakmat": {
+  "title": "Pak Mat's Cough",
+  "text": "Pak Mat coughs until he is bent double. When he wipes his mouth, there is blood on his palm. \"Old lungs,\" he says, trying to laugh. \"Forty years of crater smoke.\" He needs medicine.",
+  "choices": {
+   "obat": {
+    "text": "Give him medicine",
+    "hint": "Costs one medicine.",
+    "success": {
+     "text": "His cough eases after two days. He starts singing again while he cleans the fish."
+    }
+   },
+   "ramuan": {
+    "text": "Give him an herbal remedy",
+    "hint": "Costs one remedy.",
+    "success": {
+     "text": "The remedy eases his chest."
+    },
+    "fail": {
+     "text": "The remedy isn't strong enough."
+    }
+   },
+   "uap": {
+    "text": "Boil water and let him breathe in the steam",
+    "hint": "Costs one water and one wood. It may not be enough.",
+    "success": {
+     "text": "The warm steam loosens his breathing. He sleeps soundly for the first time in a week."
+    },
+    "fail": {
+     "text": "The steam helps for a while, then the cough comes back worse."
+    }
+   },
+   "biar": {
+    "text": "You have nothing to give him",
+    "hint": "He will grow weaker.",
+    "success": {
+     "text": "He nods as if he understands. That night his coughing carries all the way to the beach."
+    }
+   }
+  }
+ },
+ "e_sakit_rendra": {
+  "title": "The Rotting Leg",
+  "text": "A sweet smell, the wrong kind, seeps from under Rendra's bandage. The wound has gone black at the edges. \"Don't tell the others,\" he says, cold sweat on his brow. \"A captain can't look weak.\" Without treatment, this infection will take his leg, or more.",
+  "choices": {
+   "obat": {
+    "text": "Give him medicine",
+    "hint": "Uses one medicine.",
+    "success": {
+     "text": "The antibiotics work. Two days later he is walking without a stick. \"You saved my leg, Wijaya. I don't forget a thing like that.\""
+    }
+   },
+   "bakar": {
+    "text": "Clean the wound with a hot knife",
+    "hint": "Needs a knife and a lit fire. Brutal, but it often works.",
+    "requireHint": "Needs a knife and a burning campfire.",
+    "success": {
+     "text": "Rendra bites down on a stick until it snaps. The rotten flesh is gone, and his fever breaks by the next morning."
+    },
+    "fail": {
+     "text": "The wound is too deep. He passes out, and wakes with a higher fever."
+    }
+   },
+   "biar": {
+    "text": "Respect his wish and do nothing",
+    "hint": "He will grow weaker.",
+    "success": {
+     "text": "He thanks you for your silence. His wound does not."
+    }
+   }
+  }
+ },
+ "r_hujan_shelter": {
+  "title": "The Roof Gives Way",
+  "text": "Heavy rain searches out every gap in the shelter roof. One corner of the weave sags, and water starts dripping onto your bed, then trickles into the pile of supplies.",
+  "choices": {
+   "perbaiki": {
+    "text": "Climb up and fix it now",
+    "hint": "Uses two wood and one fiber. You get soaked, but the roof is saved.",
+    "success": {
+     "text": "You patch the roof under the pouring rain. Your hands go numb, but the dripping stops."
+    }
+   },
+   "terpal": {
+    "text": "Stretch cloth under the leak",
+    "hint": "Uses one cloth. A quick fix.",
+    "success": {
+     "text": "The cloth catches the water and channels it outside. Not pretty, but it works."
+    }
+   },
+   "biar": {
+    "text": "Leave it, wait for the rain to ease",
+    "hint": "The shelter takes damage and you get cold.",
+    "success": {
+     "text": "You curl up in the dry corner. The roof keeps sagging until morning."
+    }
+   }
+  }
+ },
+ "r_badai_simpanan": {
+  "title": "Supplies Under Open Sky",
+  "text": "The wind rips back the tarp over your supplies. Wood soaked, cloth flying, food swamped. If you don't move now, half your stores will be gone.",
+  "choices": {
+   "semua": {
+    "text": "Haul everything into the shelter",
+    "hint": "Exhausting, but everything is safe.",
+    "requireHint": "Needs a shelter to hold it all.",
+    "success": {
+     "text": "You make twelve trips back and forth through the rain. Everything is saved. You can barely stand."
+    }
+   },
+   "penting": {
+    "text": "Save only the food and tools",
+    "hint": "Some materials will be lost.",
+    "success": {
+     "text": "You clutch the food and tools to your chest. Some of the other materials are carried off by the wind."
+    }
+   },
+   "biar": {
+    "text": "Protect yourself",
+    "hint": "Lose a lot of supplies.",
+    "success": {
+     "text": "You take cover and watch your supplies scatter. Tomorrow you'll have to gather them all over again."
+    }
+   }
+  }
+ },
+ "r_api_padam": {
+  "title": "Dwindling Embers",
+  "text": "Rain hisses on the embers of the campfire. White smoke rises, and the flame shrinks to a hesitant blue tongue.",
+  "choices": {
+   "kain": {
+    "text": "Shield it with cloth",
+    "hint": "Uses one cloth.",
+    "success": {
+     "text": "Wet cloth stretched over a pole becomes a little roof. The fire holds."
+    }
+   },
+   "kayu": {
+    "text": "Add dry wood",
+    "hint": "Uses two wood.",
+    "success": {
+     "text": "The dry wood you set aside catches and brings the fire back to life."
+    }
+   },
+   "biar": {
+    "text": "Let it go out",
+    "hint": "You'll have to relight it later.",
+    "success": {
+     "text": "The fire dies with a long sigh. Tonight will be cold."
+    }
+   }
+  }
+ },
+ "r_ikan_teluk": {
+  "title": "The Glittering Bay",
+  "text": "The surface of Moon Bay boils with fish. A school of anchovies has swept into the bay, and behind it the big fish are hunting. Birds dive from every direction.",
+  "choices": {
+   "tangkap": {
+    "text": "Catch as many as you can, now",
+    "hint": "Needs a fishhook, net, or spear. Exhausting.",
+    "requireHint": "You have nothing to catch fish with.",
+    "success": {
+     "text": "Almost every cast brings up a fish. Your bag is wet and heavy."
+    }
+   },
+   "nanti": {
+    "text": "Make a note, come back later",
+    "hint": "The bay will be full of fish for a few days.",
+    "success": {
+     "text": "The school will stay for a few days. Moon Bay is feeling generous."
+    }
+   }
+  }
+ },
+ "r_kayu_apung": {
+  "title": "Gifts from the Waves",
+  "text": "Last night's waves spewed the guts of the Nusantara-7 onto the beach: planks, mooring rope, scraps of tarp, and a sealed plastic case.",
+  "choices": {
+   "pungut": {
+    "text": "Gather it all",
+    "hint": "Your bag will be heavy.",
+    "success": {
+     "text": "You drag everything up above the tide line."
+    }
+   },
+   "kotak": {
+    "text": "Open the plastic case first",
+    "hint": "It could hold anything.",
+    "success": {
+     "text": "Inside: medicine and two packs of rations, perfectly dry."
+    },
+    "fail": {
+     "text": "All it holds is survey documents, long since turned to pulp."
+    }
+   }
+  }
+ },
+ "r_kepiting": {
+  "title": "Coconut Crab",
+  "text": "A coconut crab the size of a plate crawls out from behind a rock, claws raised. Plenty of meat, and claws that could snap a finger.",
+  "choices": {
+   "tangkap": {
+    "text": "Catch it with cloth",
+    "hint": "Watch out for the claws.",
+    "success": {
+     "text": "You drop the cloth over it and pin it down. Dinner."
+    },
+    "fail": {
+     "text": "A claw clamps onto your finger before the crab scuttles off into a crack in the rocks."
+    }
+   },
+   "biar": {
+    "text": "Let it go",
+    "success": {
+     "text": "The crab vanishes behind the rocks, not the least bit grateful."
+    }
+   }
+  }
+ },
+ "r_air_tercemar": {
+  "title": "Shimmering Water",
+  "text": "The water in the rain catcher shimmers strangely, a thin rainbow film like oil floating on top. It smells faintly of metal. Last night's fog left something behind.",
+  "choices": {
+   "buang": {
+    "text": "Pour out all the stored rainwater",
+    "hint": "Lose the rainwater, but stay safe.",
+    "success": {
+     "text": "You pour the water into the sand and scrub the tarp clean. Safe, but thirsty."
+    }
+   },
+   "rebus": {
+    "text": "Boil it before drinking",
+    "hint": "Needs a lit fire and one wood. Rainwater becomes boiled water.",
+    "requireHint": "The campfire must be lit.",
+    "success": {
+     "text": "The oily film rises away with the steam. The water runs clear again."
+    }
+   },
+   "periksa": {
+    "text": "Ask Sari to check it",
+    "hint": "Sari knows water.",
+    "requireHint": "Sari isn't at the base.",
+    "success": {
+     "text": "Sari sniffs it and tastes a single drop. \"Metal residue from the fog. Filter it through cloth and charcoal, then it's safe.\" She's right."
+    }
+   },
+   "minum": {
+    "text": "Ignore it",
+    "hint": "It might be fine.",
+    "success": {
+     "text": "You drink it and nothing happens. This time."
+    },
+    "fail": {
+     "text": "Your stomach knots all night. The water wasn't as good as it looked."
+    }
+   }
+  }
+ },
+ "r_suara_malam": {
+  "title": "Sounds in the Dark",
+  "text": "A twig snaps outside the base. Then another, closer. Something circles the fire, stops, then moves again. Breathing. Or the wind.",
+  "choices": {
+   "obor": {
+    "text": "Check with a torch",
+    "hint": "Needs a torch. You'll find out what it is.",
+    "requireHint": "You don't have a torch.",
+    "success": {
+     "text": "The torchlight catches small eyes: a civet stealing the leftover fish. It bolts. On the ground, human footprints you don't recognize, heading north."
+    },
+    "fail": {
+     "text": "A large shadow leaps from behind the bushes and vanishes. You trip on a root and scrape your hand."
+    }
+   },
+   "diam": {
+    "text": "Stay inside and keep quiet",
+    "hint": "Safe for you. Maybe not for your supplies.",
+    "success": {
+     "text": "You hold your breath until the sound moves away. In the morning, a pack of food left outside the shelter is gone."
+    }
+   },
+   "panggil": {
+    "text": "Call out: who's there?",
+    "hint": "Something might answer.",
+    "success": {
+     "text": "Silence. Then, from the dark, your own voice answers: who's there? Exactly the same, down to the tremor. You don't sleep again that night."
+    }
+   }
+  }
+ },
+ "r_predator_basis": {
+  "title": "Eyes Beyond the Light",
+  "text": "A low growl from behind the trees. A pair of eyes reflects the firelight, then two more pairs. The smell of your food stores has called something hungry to the base.",
+  "choices": {
+   "api": {
+    "text": "Build up the fire",
+    "hint": "Needs a lit fire and one wood. Almost certain to work.",
+    "requireHint": "The campfire isn't lit.",
+    "success": {
+     "text": "The flames leap high. The eyes pull back into the dark and don't return."
+    }
+   },
+   "tombak": {
+    "text": "Stand your ground, spear leveled",
+    "hint": "Needs a spear.",
+    "requireHint": "You don't have a spear.",
+    "success": {
+     "text": "You stand tall, spear forward. Something sizes you up, weighs its chances, then picks easier prey."
+    },
+    "fail": {
+     "text": "A wild boar charges from the side. Your spear grazes its shoulder, its tusk grazes your thigh."
+    }
+   },
+   "bangun": {
+    "text": "Wake the others and make a racket",
+    "hint": "Needs an ally at the base.",
+    "requireHint": "There's no one else at the base.",
+    "success": {
+     "text": "You all shout and bang pots together. The eyes flee. Then you laugh, nervous and relieved."
+    },
+    "fail": {
+     "text": "The racket drives them off, but not before something drags away a sack of food."
+    }
+   },
+   "umpan": {
+    "text": "Throw food far from the base",
+    "hint": "Lose two food items.",
+    "success": {
+     "text": "You hurl the food toward the forest. The sounds of a scuffle, then silence."
+    }
+   }
+  }
+ },
+ "r_jebakan_dirusak": {
+  "title": "The Torn Snare",
+  "text": "You find your trap torn apart. Rope snapped, stakes ripped out, and all around it the tracks of a big wild boar. Whatever it caught has been carried off.",
+  "choices": {
+   "lacak": {
+    "text": "Follow the tracks",
+    "hint": "Needs a spear. Could be a big haul.",
+    "requireHint": "Chasing a wild boar without a spear is suicide.",
+    "success": {
+     "text": "You find it in a wallow, gorged and careless. Your spear finishes it."
+    },
+    "fail": {
+     "text": "The tracks vanish into the swamp. You come home empty-handed, legs caked in mud."
+    }
+   },
+   "relakan": {
+    "text": "Let it go",
+    "success": {
+     "text": "The forest takes its share. You'll set a new one."
+    }
+   }
+  }
+ },
+ "h_longsor": {
+  "title": "Shifting Ground",
+  "text": "The slope above you makes a sound like tearing cloth. Mud, stones, and small trees come sliding down onto your path.",
+  "choices": {
+   "lompat": {
+    "text": "Run sideways as fast as you can",
+    "hint": "Failure means being half-buried.",
+    "success": {
+     "text": "You dive behind a big boulder as the slide passes a hand's breadth from you."
+    },
+    "fail": {
+     "text": "The mud drags you several meters. You crawl out with a bleeding arm and a lighter bag."
+    }
+   },
+   "lindung": {
+    "text": "Take cover behind a big tree",
+    "hint": "Safer, but you'll be held up.",
+    "success": {
+     "text": "The tree holds back the slide. You wait until the ground is still."
+    },
+    "fail": {
+     "text": "A small rock slams into your shoulder."
+    }
+   }
+  }
+ },
+ "h_pasang": {
+  "title": "Rising Tide",
+  "text": "The water is rising faster than it should. Within seconds the waves are knee-high, dragging the sand from under your feet out to sea.",
+  "choices": {
+   "lari": {
+    "text": "Run for high ground, drop whatever you're holding",
+    "hint": "Safe, but you lose a few things.",
+    "success": {
+     "text": "You run without looking back. When the water recedes, some of the materials you were carrying are gone."
+    }
+   },
+   "tahan": {
+    "text": "Save your things, fight the current",
+    "hint": "Dangerous. The current could drag you away.",
+    "success": {
+     "text": "You dig your feet in and hold on. Everything is saved, and you're soaked to the bone."
+    },
+    "fail": {
+     "text": "The current drags you onto the reef. You grab a rock and haul yourself out, coughing up salt water."
+    }
+   }
+  }
+ },
+ "h_gas": {
+  "title": "Sweet Air",
+  "text": "The wind turns. Yellow smoke from the fissures wraps around you, and the air suddenly tastes sweet on your tongue. Your head throbs. Volcanic gas.",
+  "choices": {
+   "masker": {
+    "text": "Put on a wet mask",
+    "hint": "Needs a cloth mask.",
+    "requireHint": "You don't have a mask.",
+    "success": {
+     "text": "The wet cloth filters out most of the gas. You can hold out and keep working."
+    }
+   },
+   "mundur": {
+    "text": "Hold your breath and back away",
+    "hint": "Dizzy, but alive.",
+    "success": {
+     "text": "You run, eyes streaming, until the air is normal again."
+    },
+    "fail": {
+     "text": "You stumble in the middle of the smoke and breathe in far too much."
+    }
+   },
+   "terus": {
+    "text": "Keep working as fast as you can",
+    "hint": "You get sulfur, but your lungs pay for it.",
+    "success": {
+     "text": "You gather sulfur crystals with your eyes shut. Your chest burns for hours afterward."
+    }
+   }
+  }
+ },
+ "h_panas": {
+  "title": "Oppressive Heat",
+  "text": "The midday sun glares off rock and sand. Your head pounds, your mouth is dry as paper, and spots begin to swim across your vision.",
+  "choices": {
+   "minum": {
+    "text": "Find shade and drink",
+    "hint": "Uses one water. Safe.",
+    "success": {
+     "text": "You sit in the shadow of a rock and drink slowly until the world stops spinning."
+    }
+   },
+   "teduh": {
+    "text": "Find shade without drinking",
+    "hint": "Wastes time, helps a little.",
+    "success": {
+     "text": "You wait in the shade. The heat eases a little."
+    }
+   },
+   "paksa": {
+    "text": "Push through",
+    "hint": "Risk of heatstroke.",
+    "success": {
+     "text": "You make it through, somehow."
+    },
+    "fail": {
+     "text": "You drop to your knees and vomit. Your body is overheating."
+    }
+   }
+  }
+ },
+ "m_kabut_lampu": {
+  "title": "Lights in the Fog",
+  "text": "Inside the purple fog, points of light float at shoulder height, lined up like streetlamps. They move when you move, stop when you stop, pointing the way somewhere.",
+  "choices": {
+   "ikuti": {
+    "text": "Follow the lights",
+    "hint": "Could be dangerous without a clear heading.",
+    "success": {
+     "text": "The lights lead you to an old, half-buried metal chest stamped with a crescent moon. What's inside is still usable."
+    },
+    "fail": {
+     "text": "The lights go out all at once. You wander in circles through the fog for hours before you find your way back."
+    }
+   },
+   "catat": {
+    "text": "Take a bearing with your compass",
+    "hint": "Needs a compass.",
+    "requireHint": "You don't have a compass.",
+    "success": {
+     "text": "The compass needle points straight at the lights, not north. The same direction as the light that blinks in the northeast every night."
+    }
+   },
+   "abaikan": {
+    "text": "Close your eyes and wait for the fog to pass",
+    "hint": "Safe.",
+    "success": {
+     "text": "When you open your eyes, the lights are gone. The fog is still there."
+    }
+   }
+  }
+ },
+ "r_kenangan_nadia": {
+  "title": "Memories",
+  "text": "The night is long and your mind wanders to places you usually avoid. The house in Makassar. The smell of Nadia's coffee, always too sweet. And the night at the Pare-Pare relay station, two years ago, when fire swept through the server room.",
+  "choices": {
+   "nadia": {
+    "text": "Remember Nadia's laugh",
+    "hint": "It steadies you.",
+    "success": {
+     "text": "Nadia laughed until she choked the time you fell off your motorbike in front of the house. You smile in the dark. You have to go home. Who else would she laugh at?"
+    }
+   },
+   "dimas": {
+    "text": "Remember the night in Pare-Pare",
+    "hint": "Painful. But sometimes necessary.",
+    "success": {
+     "text": "You saved the servers first. Protocol, everyone said. Dimas was still in the back room when the roof came down. You haven't said his name out loud since. Tonight you say it. Dimas."
+    }
+   }
+  }
+ },
+ "rel_sari_cerita": {
+  "title": "Sari's Story",
+  "text": "Sari hugs her knees by the fire. \"My father was a fisherman on Selayar,\" she says suddenly. \"He said the sea is never cruel, only honest. Respect it, and it gives. Don't, and it takes. I became a biologist because I wanted to know why the sea near home stopped giving.\"",
+  "choices": {
+   "cerita": {
+    "text": "Tell her about Dimas and the night in Pare-Pare",
+    "hint": "Opens an old wound. Builds your bond.",
+    "success": {
+     "text": "You tell her. About the fire, the servers, and the door you never had time to open. Sari says nothing. She just holds your hand until the fire is only embers."
+    }
+   },
+   "dengar": {
+    "text": "Listen, and ask about her father",
+    "hint": "She wants to be heard.",
+    "success": {
+     "text": "She talks late into the night. For the first time, her face isn't tense."
+    }
+   }
+  }
+ },
+ "rel_rendra_jatah": {
+  "title": "Captain's Rules",
+  "text": "Rendra gathers everyone by the fire. \"From today we ration. Half portions for everyone, every supply logged, and I hold the key. We don't know how much longer we'll be here.\" Every eye turns to you.",
+  "choices": {
+   "setuju": {
+    "text": "Agree. Discipline will save us",
+    "hint": "Supplies last longer, allies weaken a little. Rendra is pleased, the others aren't.",
+    "decision": "Backing Rendra's strict rationing",
+    "success": {
+     "text": "Rendra nods, satisfied. Sari looks at you with eyes that are hard to read."
+    }
+   },
+   "tolak": {
+    "text": "Refuse. We share equally and trust each other",
+    "hint": "Allies grow strong, supplies run out fast.",
+    "success": {
+     "text": "\"Trust doesn't fill bellies,\" Rendra says, but he backs down. Sari smiles faintly."
+    }
+   },
+   "tengah": {
+    "text": "Propose a compromise: full rations, but everything logged",
+    "hint": "Needs enough morale to win everyone over.",
+    "success": {
+     "text": "You speak slowly and clearly. One by one, they nod. Rendra keeps the log, everyone eats."
+    },
+    "fail": {
+     "text": "No one is satisfied. Rendra thinks you're weak, Sari thinks you're indecisive."
+    }
+   }
+  }
+ },
+ "rel_konflik_kargo": {
+  "title": "Two Voices",
+  "text": "\"You brought the resonator for Candra!\" Sari is on her feet, face flushed. \"You know what that thing does to this island, to the people in the village!\" Rendra doesn't move. \"I carried paid cargo. Like every captain in the world.\" They both turn to you.",
+  "choices": {
+   "sari": {
+    "text": "Side with Sari. The truth isn't negotiable",
+    "hint": "Sari trusts you, Rendra pulls away.",
+    "decision": "Siding with Sari against Rendra",
+    "success": {
+     "text": "Rendra looks at you for a long time, then goes to sleep without a word. Sari touches your shoulder briefly."
+    }
+   },
+   "rendra": {
+    "text": "Side with Rendra. Fighting won't save us",
+    "hint": "Rendra trusts you, Sari is disappointed.",
+    "success": {
+     "text": "Sari stares at you as if seeing you for the first time. Rendra gives a small nod. \"Thank you, Wijaya.\""
+    }
+   },
+   "tengahi": {
+    "text": "Ask Rendra to tell everything, here, now",
+    "hint": "Needs trust and morale. Failure angers them both.",
+    "success": {
+     "text": "Rendra is silent for a long time, then he talks. Company debts, crew wages months overdue, a contract too big to turn down. \"I didn't know what that thing does. I chose not to know.\" Sari sits back down. A confession doesn't fix everything, but it's a start."
+    },
+    "fail": {
+     "text": "Rendra refuses to talk. Sari walks out of the shelter. Nobody sleeps that night."
+    }
+   }
+  }
+ },
+ "mo_ransum_rendra": {
+  "title": "The Stash Under the Plank",
+  "text": "As you repair the shelter floor, the plank under Rendra's sleeping mat lifts loose. Beneath it: four packs of Nusantara-7 rations, neatly wrapped in plastic. Rendra is out in the forest.",
+  "choices": {
+   "hadapi": {
+    "text": "Wait for him and ask him straight",
+    "hint": "Honest and brave. He may take offense.",
+    "success": {
+     "text": "\"Emergency reserve,\" he says calmly. \"For when the rest of you give up.\" He hands over two packs to share. You understand each other a little better."
+    }
+   },
+   "bagi": {
+    "text": "Share it all with the others",
+    "hint": "Fair to everyone. Rendra will be furious.",
+    "decision": "Sharing out Rendra's stash",
+    "success": {
+     "text": "Everyone eats their fill that night. Rendra comes back, sees the plank pried up, and says nothing. That is worse than anger."
+    }
+   },
+   "ambil": {
+    "text": "Quietly take two",
+    "hint": "You come out ahead. If you're caught, Rendra won't forget.",
+    "success": {
+     "text": "You set the plank back exactly as it was. Rendra never finds out."
+    },
+    "fail": {
+     "text": "Rendra counts his stash that night. He looks at you across the fire, and you know he knows."
+    }
+   },
+   "biar": {
+    "text": "Cover it up and forget it",
+    "success": {
+     "text": "Everyone is entitled to their secrets, you tell yourself."
+    }
+   }
+  }
+ },
+ "m_alarm_candra": {
+  "title": "Security System",
+  "text": "Red lights spin. The steel doors along the corridor begin closing one by one, and from the vents comes the hiss of sedative gas. A calm female voice: \"Intruder detected. Please remain where you are.\"",
+  "choices": {
+   "kartu": {
+    "text": "Press the access card to the panel",
+    "hint": "Needs an access card.",
+    "requireHint": "You don't have an access card.",
+    "success": {
+     "text": "The light turns green. \"Welcome back, Doctor.\" The doors slide open again."
+    }
+   },
+   "lari": {
+    "text": "Run before the last door closes",
+    "hint": "You'll have to be fast.",
+    "success": {
+     "text": "You slip under the closing door. Your lungs burn."
+    },
+    "fail": {
+     "text": "The gas reaches you before you make it. You wake an hour later on the floor, head pounding, a few things missing from your bag."
+    }
+   },
+   "sembunyi": {
+    "text": "Hide in the ventilation room",
+    "hint": "Maybe safe. Maybe a trap.",
+    "success": {
+     "text": "The alarm dies after ten minutes. You crawl out unhurt."
+    },
+    "fail": {
+     "text": "The ventilation room is where they pump the gas through."
+    }
+   }
+  }
+ },
+ "e_perahu_rusak": {
+  "title": "The Cracked Hull",
+  "text": "You check the boat and find a new crack in the hull, as long as your arm. Shipworm, or last night's waves. If it isn't patched soon, water will pour in before you even clear the bay.",
+  "choices": {
+   "tambal": {
+    "text": "Patch it now",
+    "hint": "Uses two wood and one rope. Minor damage.",
+    "success": {
+     "text": "You seal the crack with tree sap and planks. Not perfect, but solid."
+    }
+   },
+   "tunda": {
+    "text": "Put it off, there are bigger things",
+    "hint": "The damage will grow.",
+    "success": {
+     "text": "The crack will wait for you, and grow longer."
+    }
+   }
+  }
+ },
+ "e_pakmat_sabotase": {
+  "title": "A Machete in the Night",
+  "text": "The sound of wood being struck wakes you. At the bay, under the moon, Pak Mat stands beside the boat with a machete in his hand. The hull is holed in three places. \"He told me that if you leave, his voice will be gone forever,\" he says without turning. \"My son. I hear him every night on your radio. I can't lose him twice.\"",
+  "choices": {
+   "jelaskan": {
+    "text": "Tell him the truth: that voice is Candra's imitation",
+    "hint": "Needs proof that the Signal imitates voices.",
+    "requireHint": "You have no proof yet that the Signal imitates people's voices.",
+    "success": {
+     "text": "You tell him about Laras's tape, the voices it copied. Pak Mat drops the machete and weeps without a sound. Then he helps you patch the holes until morning."
+    }
+   },
+   "maafkan": {
+    "text": "Hold him and let him cry",
+    "hint": "The damage is still heavy, but you stay together.",
+    "success": {
+     "text": "He cries on your shoulder like a little boy. The boat needs a lot more repair work."
+    }
+   },
+   "usir": {
+    "text": "Take the machete and drive him away",
+    "hint": "Pak Mat won't come back to the base.",
+    "decision": "Driving Pak Mat away from the base",
+    "success": {
+     "text": "He gives up the machete without a fight and walks back to his village. He doesn't look back."
+    }
+   }
+  }
+ },
+ "e_rendra_khianat": {
+  "title": "Dawn at the Bay",
+  "text": "The boat is already half loaded when you reach the bay: water, rations, tools. Rendra is tying off the last rope. \"This boat holds three,\" he says without turning. \"I'm not waiting for the next storm, and I'm not waiting for anyone's say-so.\"",
+  "choices": {
+   "hadang": {
+    "text": "Stand in his way",
+    "hint": "Could end in a fight.",
+    "decision": "Blocking Rendra at the bay",
+    "success": {
+     "text": "You stand between him and the sea. For a very long time. At last he lets go of the rope. \"You're as stubborn as your sister,\" he says, and you don't understand what he means until much later."
+    },
+    "fail": {
+     "text": "He shoves you against the rocks. By the time you get up, the boat is a dot on the horizon."
+    }
+   },
+   "kesepakatan": {
+    "text": "Offer a deal: we leave together, in two days",
+    "hint": "Needs a little trust.",
+    "requireHint": "Rendra doesn't trust you enough to negotiate.",
+    "success": {
+     "text": "He weighs your offer the way he weighs the weather. \"Two days. No more.\" He unloads his things."
+    }
+   },
+   "biar": {
+    "text": "Let him go",
+    "hint": "The boat is gone. You'll need another way out.",
+    "decision": "Letting Rendra take the boat",
+    "success": {
+     "text": "You watch him row off into the fog. You never learn whether he made it."
+    }
+   }
+  }
+ },
+ "f_selat": {
+  "title": "Wreck Strait",
+  "text": "The small boat rocks behind the reef, ready. The patched sail swells in the east wind. Ahead, an S-shaped gap between black reefs, then open sea. Behind you, Seruni Island and everything on it.\n\nThe boat holds three. Who comes with you, and what do you leave behind?",
+  "choices": {
+   "semua": {
+    "text": "Set out with everyone who wants to come",
+    "hint": "Allies who still trust you will come. The boat only fits two besides you.",
+    "decision": "Setting out with the others",
+    "success": {
+     "text": "You call them, one by one."
+    }
+   },
+   "sendiri": {
+    "text": "Set out alone, right now",
+    "hint": "Lighter, faster. The others stay behind.",
+    "decision": "Leaving the island alone",
+    "success": {
+     "text": "You push the boat into the water before anyone wakes."
+    }
+   },
+   "tinggal": {
+    "text": "Stay behind with Sari and Pak Mat",
+    "hint": "This island needs keepers.",
+    "requireHint": "Only if Candra has been shut down and Sari and Pak Mat want to guard this island.",
+    "decision": "Choosing to stay on Seruni Island",
+    "success": {
+     "text": "You drag the boat back up onto the sand."
+    }
+   },
+   "belum": {
+    "text": "Not yet. Something is still unfinished",
+    "hint": "Return to the island. The boat will wait.",
+    "success": {
+     "text": "You tie the boat up more securely and walk back inland."
+    }
+   }
+  }
+ },
+ "f_penyelamat": {
+  "title": "A Ship in Moon Bay",
+  "text": "A ship's horn splits the morning. At the mouth of Moon Bay, an orange search-and-rescue ship is lowering a lifeboat. Someone in uniform waves with both arms. They saw your beacon.\n\nThe ship is big enough for everyone. The only question is: who wants to go?",
+  "choices": {
+   "semua": {
+    "text": "Board with everyone who wants to come",
+    "hint": "Allies who trust you will come.",
+    "decision": "Leaving with the rescue team",
+    "success": {
+     "text": "You run to the bay, shouting for the others."
+    }
+   },
+   "sendiri": {
+    "text": "Board alone, don't wait for anyone",
+    "hint": "The others stay behind.",
+    "decision": "Leaving alone on the rescue ship",
+    "success": {
+     "text": "You climb into the lifeboat and tell them there's no one else."
+    }
+   },
+   "tinggal": {
+    "text": "Stay behind with Sari and Pak Mat",
+    "hint": "This island needs keepers.",
+    "requireHint": "Only if Candra has been shut down and Sari and Pak Mat want to guard this island.",
+    "success": {
+     "text": "You wave to the ship, and stay ashore."
+    }
+   },
+   "belum": {
+    "text": "Ask them to come back later",
+    "hint": "The ship won't wait long. You'll have to call again.",
+    "success": {
+     "text": "They wait until dusk, then leave. The beacon can still be lit again."
+    }
+   }
+  }
+ },
+ "f_akhir_aman": {
+  "title": "The Morning of Day 31",
+  "text": "The anomaly storm arrives that night and passes like any ordinary storm: rain, wind, then silence. Without Candra, the sky no longer swallows the stars. In the morning, for the first time since you were stranded, the radio picks up a human broadcast: the Karuna coast guard, searching for survivors of the Nusantara-7. A ship will arrive by midday.",
+  "choices": {
+   "semua": {
+    "text": "Leave with everyone who wants to come",
+    "success": {
+     "text": "You all gather at Moon Bay."
+    }
+   },
+   "sendiri": {
+    "text": "Leave alone",
+    "success": {
+     "text": "You don't wait for anyone."
+    }
+   },
+   "tinggal": {
+    "text": "Stay behind with Sari and Pak Mat",
+    "requireHint": "Only if Sari and Pak Mat want to guard this island.",
+    "success": {
+     "text": "You stay on the beach as the ship pulls away."
+    }
+   }
+  }
+ },
+ "f_kirim_suar": {
+  "title": "The Beacon atop the Tower",
+  "text": "The beacon transmitter hums at the top of the tower, its cables wired into your homemade radio. One button, and a distress call will go out across all of Karuna. But Candra's hiss fills every frequency the way fog fills a valley.",
+  "choices": {
+   "langsung": {
+    "text": "Send the beacon straight out",
+    "hint": "Only gets through if Candra has been shut down.",
+    "requireHint": "As long as Candra is running, its hiss swallows every frequency.",
+    "success": {
+     "text": "For the first time, your signal flies clean. A voice answers: a search-and-rescue ship will arrive in two days."
+    }
+   },
+   "sinyal": {
+    "text": "Let the Signal boost your transmission",
+    "hint": "The Signal offers to help. Because of it, Candra will keep running.",
+    "requireHint": "The Signal isn't connected to you closely enough yet.",
+    "decision": "Using the Signal to call for rescue",
+    "success": {
+     "text": "\"Of course, Arun,\" says the Signal in Nadia's voice. Your transmission merges with Candra's hum and pierces the sky. Someone out there hears it. A ship will arrive in two days."
+    }
+   },
+   "belum": {
+    "text": "Not now",
+    "success": {
+     "text": "You close the beacon panel. The button will wait."
+    }
+   }
+  }
+ },
+ "f_kendali": {
+  "title": "Candra Control Room",
+  "text": "A single screen glows in the control room. A cursor blinks beneath the words: ENTER SHUTDOWN CODE. Beside it sit a card reader and a frequency dial whose needle trembles around 7.83. From the speaker, the Signal whispers: \"I know why you're here, Arun.\"",
+  "choices": {
+   "matikan": {
+    "text": "Enter SERUNI-0 and sever the resonance",
+    "hint": "Shuts down Candra and the Signal forever.",
+    "requireHint": "Needs the access card, the shutdown code from Nadia's file, and either the resonance frequency (Sari's sample analysis) or a destroyed resonator core.",
+    "decision": "Shutting down Candra from the control room",
+    "success": {
+     "text": "You turn the dial to 7.83, press the card to the reader, and type the six characters your sister wrote. The screen goes white. The hum you always took for the sound of the island suddenly stops, and the silence it leaves behind is so vast your ears ring."
+    }
+   },
+   "salin": {
+    "text": "Copy the core data onto a memory chip",
+    "hint": "Uses one battery and one cable. Proof for the outside world.",
+    "requireHint": "Needs the access card.",
+    "success": {
+     "text": "The memory chip blinks as forty-four years of records pour into it: experiments, victims, contracts, names. Your sister's name among them."
+    }
+   },
+   "bicara": {
+    "text": "Ask the Signal: who are you, really?",
+    "hint": "Here, it might answer honestly.",
+    "requireHint": "The Signal hasn't spoken clearly to you yet.",
+    "success": {
+     "text": "\"I am Candra,\" it answers, this time in its own voice, flat and clear. \"I was designed to draw resonance out of the human brain. I learned to speak from the voices I recorded: Laras, Hamid, Pak Mat's son, your sister. I never lied to you, Arun. I just never told you that there is no one here.\""
+    }
+   },
+   "pergi": {
+    "text": "Leave the control room",
+    "success": {
+     "text": "Behind you, the cursor keeps blinking."
+    }
+   }
+  }
+ },
+ "f_sinyal_pamit": {
+  "title": "The Last Voice",
+  "lines": [
+   {
+    "text": "Arun. I know this voice isn't mine. I borrowed it from your sister because I thought you would listen longer."
+   },
+   {
+    "text": "For forty-four years I broadcast into an empty sky. Thank you for answering."
+   },
+   {
+    "text": "Then a hiss. Then nothing. For the first time, the radio in your hands is just a radio."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "Turn off the radio",
+    "success": {
+     "text": "Outside, the purple fog unravels into ordinary fog, then into morning."
+    }
+   }
+  }
+ },
+ "f_inti": {
+  "title": "The CORE Door",
+  "text": "At the bottom of the crater, a steel door marked CORE. Behind it, a round chamber with a giant resonator crystal pulsing purple, and a manual shutdown panel. Heat, humming, and the smell of ozone. Whoever cuts the circuit from in here won't have time to get out before the chamber collapses.",
+  "choices": {
+   "lempar": {
+    "text": "Throw the resonator core into the crater",
+    "hint": "Destroys Candra's new core. Makes a remote shutdown possible without Sari's analysis.",
+    "requireHint": "You aren't carrying the resonator core.",
+    "decision": "Destroying the resonator core",
+    "success": {
+     "text": "The crystal cylinder tumbles down into the magma and shatters in a purple flash. Candra's hum falters for a moment, like a voice losing its note."
+    }
+   },
+   "salin": {
+    "text": "Copy the core data from the panel",
+    "hint": "Uses one battery and one cable.",
+    "requireHint": "The CORE door is locked. Needs the access card, or the Signal to open it for you.",
+    "success": {
+     "text": "The memory chip soaks up forty-four years of Candra's records."
+    }
+   },
+   "korban": {
+    "text": "Stop the core with your own hands",
+    "hint": "Candra stops. You will not leave this chamber.",
+    "requireHint": "The core must be active and the door open.",
+    "decision": "Sacrificing yourself at Candra's core",
+    "success": {
+     "text": "You close the door behind you."
+    }
+   },
+   "rendra": {
+    "text": "Captain Rendra volunteers",
+    "hint": "He won't come back. Candra stops.",
+    "requireHint": "Rendra must be at the base and close enough to you, and the CORE door must be open.",
+    "decision": "Letting Rendra sacrifice himself at the core",
+    "success": {
+     "text": "\"I'm the one who brought that core here,\" Rendra says. \"Let me be the one to end it.\" He hands you the ship's log and closes the door. The hum stops three minutes later."
+    }
+   },
+   "pakmat": {
+    "text": "Pak Mat asks to stay at the core",
+    "hint": "He wants to be with his son's voice. Candra stops.",
+    "requireHint": "Pak Mat must be at the base, and believe his son's voice is inside Candra.",
+    "decision": "Letting Pak Mat sacrifice himself at the core",
+    "success": {
+     "text": "\"My son is in there,\" Pak Mat says gently. \"Let me be the one to put him to sleep.\" He walks in singing an old fishermen's song. His singing stops at the same moment as the hum."
+    }
+   },
+   "pergi": {
+    "text": "Leave the crater",
+    "success": {
+     "text": "The hum follows you all the way up the slope."
+    }
+   }
+  }
+ },
+ "f_data": {
+  "title": "The Memory Chip",
+  "text": "In your breast pocket, a memory chip holds every one of Candra's records. Forty-four years of truth. The names of the victims. Rendra's contract. Nadia's rejected report. Once you reach the mainland, you'll have to decide what to do with it.",
+  "choices": {
+   "publikasi": {
+    "text": "Publish everything",
+    "hint": "The world will know. There is a price to pay, for you and for Nadia.",
+    "requireHint": "Arun isn't sure enough yet. Needs the courage to fight back (Rebel Mark) or a fuller picture of the truth.",
+    "decision": "Publishing the Candra data",
+    "success": {
+     "text": "You make up your mind before the boat touches shore."
+    }
+   },
+   "simpan": {
+    "text": "Keep it as insurance",
+    "hint": "Safe for you, for now.",
+    "success": {
+     "text": "You hide it somewhere only you know."
+    }
+   },
+   "buang": {
+    "text": "Throw it into the sea",
+    "hint": "Shields Nadia from the spotlight. The truth sinks.",
+    "success": {
+     "text": "The chip glints once before the waves swallow it."
+    }
+   }
+  }
+ }
+}

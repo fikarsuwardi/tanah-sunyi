@@ -93,7 +93,7 @@ describe('data permainan', () => {
   });
 
   it('setiap item dipakai di suatu tempat', () => {
-    const all = [readdirSync(join(__dirname, '../src/data')).map((f) => readFileSync(join(__dirname, '../src/data', f), 'utf8')).join('\n'), readFileSync(join(__dirname, '../src/game/systems/actions.ts'), 'utf8'), readFileSync(join(__dirname, '../src/game/systems/crafting.ts'), 'utf8')].join('\n');
+    const all = [readdirSync(join(__dirname, '../src/data')).filter((f) => f.endsWith('.json')).map((f) => readFileSync(join(__dirname, '../src/data', f), 'utf8')).join('\n'), readFileSync(join(__dirname, '../src/game/systems/actions.ts'), 'utf8'), readFileSync(join(__dirname, '../src/game/systems/crafting.ts'), 'utf8')].join('\n');
     for (const id of Object.keys(ITEMS)) {
       const uses = all.split(`"${id}"`).length - 1 + (all.split(`'${id}'`).length - 1);
       expect(uses, `item ${id} tidak pernah dipakai`).toBeGreaterThan(1);

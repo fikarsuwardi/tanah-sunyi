@@ -1,0 +1,970 @@
+{
+ "d_sari_kenal": {
+  "topic": "Who are you, really?",
+  "title": "Sari Rahmadani",
+  "lines": [
+   {
+    "text": "Marine biologist, six-month contract. My job was to survey the Karuna reefs. That's what the contract says."
+   },
+   {
+    "text": "And what it doesn't say?"
+   },
+   {
+    "text": "Three days before the storm, the captain changed course to the north. There are no reefs to the north. Only an island that isn't on any map. This island."
+   },
+   {
+    "text": "I asked the first officer about it. The next day I wasn't allowed on the bridge anymore."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "That's interesting",
+    "success": {
+     "text": "Sari shrugs. \"Interesting is the polite word for suspicious.\""
+    }
+   }
+  }
+ },
+ "d_sari_tanaman": {
+  "topic": "Which plants are safe?",
+  "title": "Forest Lessons",
+  "lines": [
+   {
+    "text": "Berries on stems with fine hairs: safe. Smooth stems that bleed white sap: don't. Simple, but people die not knowing the difference."
+   },
+   {
+    "text": "Wild betel leaf, wild turmeric, cogon grass root. Pound them, then simmer them in boiled water. For wounds and poisoned stomachs."
+   },
+   {
+    "text": "And never eat the mushrooms on this island. I mean it."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "Write it all down",
+    "success": {
+     "text": "You now know which berries are safe and how to make an herbal remedy."
+    }
+   }
+  }
+ },
+ "d_sari_laut": {
+  "topic": "Teach me to read the sea",
+  "title": "Reading the Sea",
+  "lines": [
+   {
+    "text": "Reef fish feed when the tide starts coming in. Watch the birds: if they dive at one spot, there's a school below."
+   },
+   {
+    "text": "And if the water suddenly turns clear and cold, the fish have gone deep. Don't waste your strength."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "Thank you, Sari",
+    "success": {
+     "text": "Your catches will grow."
+    }
+   }
+  }
+ },
+ "d_sari_rawa": {
+  "topic": "The swamp water glows",
+  "title": "The Glowing Water",
+  "lines": [
+   {
+    "text": "Bioluminescence in brackish water is common. But a pale blue that pulses? Like a heartbeat? That isn't common."
+   },
+   {
+    "text": "Bring me a sample. A clean bottle, from the brightest pool. If I'm right, that water can tell us what lies beneath this island."
+   }
+  ],
+  "choices": {
+   "janji": {
+    "text": "I promise I'll bring it",
+    "hint": "A promise kept strengthens trust. A broken one does the opposite.",
+    "success": {
+     "text": "\"I'm holding you to that,\" she says, and you know she means it."
+    }
+   },
+   "coba": {
+    "text": "I'll try if I get the chance",
+    "hint": "No promise.",
+    "success": {
+     "text": "\"If you get the chance,\" she repeats. She doesn't sound disappointed. Just realistic."
+    }
+   }
+  }
+ },
+ "d_sari_sampel": {
+  "topic": "Hand over the water sample",
+  "title": "A Bottle of Light",
+  "lines": [
+   {
+    "text": "You actually brought it."
+   },
+   {
+    "text": "Give me one night. And a torch. And don't disturb me."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "Hand over the bottle",
+    "success": {
+     "text": "Sari gets to work at once. The results will be ready tomorrow."
+    }
+   }
+  }
+ },
+ "d_sari_rendra": {
+  "topic": "What do you think of the Captain?",
+  "title": "About Rendra",
+  "lines": [
+   {
+    "text": "He's a good captain. That's the problem. A good captain will do anything for his ship, including lie."
+   },
+   {
+    "text": "If you know something about that cargo, I'd like to know too."
+   }
+  ],
+  "choices": {
+   "beri": {
+    "text": "Show her the manifest in the logbook",
+    "hint": "Sari will trust you. Rendra may not be pleased.",
+    "requireHint": "You don't have any proof yet.",
+    "success": {
+     "text": "Sari reads the manifest twice. \"Resonator core. For Candra.\" She closes the book slowly. \"Thank you for being honest with me.\""
+    }
+   },
+   "rahasia": {
+    "text": "I don't know anything",
+    "hint": "A lie, if you actually do know.",
+    "success": {
+     "text": "Sari looks at you a little longer than usual. \"All right.\""
+    }
+   }
+  }
+ },
+ "d_sari_tinggal": {
+  "topic": "When all this is over...",
+  "title": "The Island's Future",
+  "lines": [
+   {
+    "text": "If Candra stops, this island will heal. Slowly, but surely. I want to see it. Record every species that comes back."
+   },
+   {
+    "text": "I might not go home with you, Arun. Not right away. Someone has to guard this place from the next ship."
+   }
+  ],
+  "choices": {
+   "dukung": {
+    "text": "If that's your choice, I support it",
+    "hint": "Sari will choose to stay if Candra goes dark.",
+    "success": {
+     "text": "She smiles. The first smile that isn't tired."
+    }
+   },
+   "bujuk": {
+    "text": "The world out there needs your research. Come home",
+    "hint": "Sari will go home with you.",
+    "success": {
+     "text": "\"Maybe you're right,\" she says quietly. \"Maybe.\""
+    }
+   }
+  }
+ },
+ "d_sari_ajak": {
+  "topic": "Come back to the base",
+  "title": "An Invitation",
+  "lines": [
+   {
+    "text": "Sari, the base has a fire and a roof. I won't leave you behind again."
+   },
+   {
+    "text": "Words are cheap on this island, Arun."
+   }
+  ],
+  "choices": {
+   "ya": {
+    "text": "I'll prove it",
+    "hint": "Sari will come back, and she'll be watching whether you keep your word.",
+    "success": {
+     "text": "She studies you for a long moment, then lifts her bag. \"Once more. Only once more.\""
+    }
+   },
+   "batal": {
+    "text": "Forget it",
+    "success": {
+     "text": "Sari turns back to the sea."
+    }
+   }
+  }
+ },
+ "d_sari_duduk": {
+  "topic": "Sit together",
+  "title": "Sari",
+  "pool": [
+   "Sari is sketching a butterfly in her notebook. \"A new species,\" she says. \"Or a mutation. I don't know yet which is more frightening.\"",
+   "The two of you sit without talking, listening to the waves. Sometimes that is enough.",
+   "\"You know what I miss most?\" Sari asks. \"Sambal. Any sambal at all.\" You both laugh until your stomachs hurt.",
+   "Sari teaches you the names of fish in the Selayar language. You mispronounce every single one.",
+   "\"Thank you,\" Sari says suddenly, without explaining what for."
+  ],
+  "choices": {
+   "ok": {
+    "text": "Continue",
+    "success": {
+     "text": "Time spent together is never wasted."
+    }
+   }
+  }
+ },
+ "d_pakmat_desa": {
+  "topic": "Tell me about this village",
+  "title": "Seruni Village",
+  "lines": [
+   {
+    "text": "There used to be forty houses here. A prayer house, a one-room school, a market every Friday. The children swam in the bay until the call to evening prayer."
+   },
+   {
+    "text": "Now there's me, the termites, and the wild boar that steals my sweet potatoes. The rest have gone. To the city, or to the sea."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "Listen",
+    "success": {
+     "text": "Pak Mat pats the post of his house the way you would pat an old friend on the back."
+    }
+   }
+  }
+ },
+ "d_pakmat_cuaca": {
+  "topic": "How do you read the weather?",
+  "title": "Reading the Sky",
+  "lines": [
+   {
+    "text": "Fish-scale clouds in the afternoon, rain tomorrow. A ring around the moon, a strong wind. Butterflies flying into the cave, a storm."
+   },
+   {
+    "text": "And if the sky turns purple over the crater, don't bother reading anything. Run."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "I'll remember",
+    "success": {
+     "text": "You can now predict tomorrow's weather."
+    }
+   }
+  }
+ },
+ "d_pakmat_jaring": {
+  "topic": "Teach me a fisherman's knot",
+  "title": "Knots and Smoke",
+  "lines": [
+   {
+    "text": "A net knot is like a prayer: you repeat it until your hands remember on their own. Watch. Loop, cross, pull."
+   },
+   {
+    "text": "And fish or meat you can't finish, don't leave it to rot. Smoke it over embers, not flame. Be patient. Two hours, and it keeps for a week."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "Loop, cross, pull",
+    "success": {
+     "text": "You can make a net and smoke meat."
+    }
+   }
+  }
+ },
+ "d_pakmat_perahu": {
+  "topic": "The boat at Moon Bay",
+  "title": "Little Seruni",
+  "lines": [
+   {
+    "text": "Little Seruni. My son, Yusuf, built her with his own hands when he was sixteen. He was lost in Wreck Strait thirty years ago. The boat drifted back to shore. He did not."
+   },
+   {
+    "text": "If you mean to fix her, do it properly. Outriggers of nyamplung wood, patches of sap and fiber, a sail stitched in two layers."
+   },
+   {
+    "text": "And when that boat is ready, take me out to the open sea one more time. Just once."
+   }
+  ],
+  "choices": {
+   "janji": {
+    "text": "I promise, Pak",
+    "success": {
+     "text": "He nods and turns his face toward the sea."
+    }
+   },
+   "terima": {
+    "text": "Thank you for teaching me",
+    "success": {
+     "text": "You now know how to repair the boat properly."
+    }
+   }
+  }
+ },
+ "d_pakmat_gorong": {
+  "topic": "The culvert in the swamp",
+  "title": "The Waterway",
+  "lines": [
+   {
+    "text": "Candra's drainage channel. Hamid and I used to crawl in through there to steal copper wire. Left at the first junction, right at the second, up the iron ladder."
+   },
+   {
+    "text": "But remember, my boy. There's a reason the front door is locked."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "Left, right, iron ladder",
+    "success": {
+     "text": "You know a way into the Candra Facility through the swamp."
+    }
+   }
+  }
+ },
+ "d_pakmat_jalur": {
+  "topic": "A safe way to the open sea",
+  "title": "The Gap in the Reef",
+  "lines": [
+   {
+    "text": "Wreck Strait has one gap. It's shaped like the letter S. Go in at half ebb, keep to the left until the rock with the white mark, then turn hard to the right."
+   },
+   {
+    "text": "The footpaths on the island are the same: some are safe, some aren't. Follow the trails I show you, and your feet will come home in one piece."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "Thank you, Pak Mat",
+    "success": {
+     "text": "You know the safe paths on the island and the gap in Wreck Strait."
+    }
+   }
+  }
+ },
+ "d_pakmat_ajak": {
+  "topic": "Stay at our base",
+  "title": "An Invitation",
+  "lines": [
+   {
+    "text": "Pak, come to the base with us. We're stronger together. And we need someone who knows the sea."
+   },
+   {
+    "text": "Forty years I've slept in this house."
+   }
+  ],
+  "choices": {
+   "ya": {
+    "text": "Wait for his answer",
+    "success": {
+     "text": "He is silent for a long time, then picks up his machete and his roll of netting. \"A house can wait. The living can't.\""
+    }
+   },
+   "batal": {
+    "text": "Forget it",
+    "success": {
+     "text": "Pak Mat nods. His door is always open to you."
+    }
+   }
+  }
+ },
+ "d_pakmat_radio": {
+  "topic": "Pak Mat asks about the radio",
+  "title": "Yusuf's Voice",
+  "lines": [
+   {
+    "text": "Last night, while you were asleep, your radio spoke. In Yusuf's voice. My son."
+   },
+   {
+    "text": "He said, Father, I'm here. Don't leave this island. How could a radio know my son's voice, my boy? How?"
+   }
+  ],
+  "choices": {
+   "jujur": {
+    "text": "Tell him the Signal mimics voices it has recorded",
+    "hint": "A painful truth.",
+    "requireHint": "You have no proof yet that the Signal mimics voices.",
+    "decision": "Told Pak Mat the Signal mimics voices",
+    "success": {
+     "text": "Pak Mat listens without interrupting. When you finish, he covers his face with both hands. \"So I've lost him twice.\" Then, more quietly: \"Thank you for not lying to me.\""
+    }
+   },
+   "harapan": {
+    "text": "Maybe it really is him, Pak",
+    "hint": "A sweet hope. A dangerous hope.",
+    "decision": "Let Pak Mat believe it was his son's voice",
+    "success": {
+     "text": "His old eyes fill with tears. \"Yes. Yes, maybe.\" From that night on, he always sleeps beside your radio."
+    }
+   },
+   "hindar": {
+    "text": "I don't know, Pak",
+    "hint": "He will read your silence his own way.",
+    "success": {
+     "text": "\"You didn't say no,\" he says softly, as if holding on to something."
+    }
+   }
+  }
+ },
+ "d_pakmat_tinggal": {
+  "topic": "What will you do afterward, Pak Mat?",
+  "title": "Native Soil",
+  "lines": [
+   {
+    "text": "Afterward? I'm seventy years old, my boy. My afterward is not far off."
+   },
+   {
+    "text": "If Candra dies and the stars come back, I want to see it from my own porch. Here. Not from a hospital window in the city."
+   }
+  ],
+  "choices": {
+   "hormati": {
+    "text": "Respect his wishes",
+    "hint": "Pak Mat will choose to stay if Candra goes dark.",
+    "success": {
+     "text": "\"You're a good lad,\" he says. \"Your mother must be proud.\""
+    }
+   },
+   "bujuk": {
+    "text": "Come to the city, Pak. There are doctors there, and people",
+    "hint": "Pak Mat might agree to come.",
+    "success": {
+     "text": "He laughs. \"You're a stubborn one. Very well. When that boat is ready, I'll come.\""
+    },
+    "fail": {
+     "text": "\"No, my boy,\" he says gently. \"This island is my home.\""
+    }
+   }
+  }
+ },
+ "d_pakmat_duduk": {
+  "topic": "Sit together",
+  "title": "Pak Mat",
+  "pool": [
+   "Pak Mat sings a fisherman's song in a language you only half understand. The half you understand is about going home.",
+   "He teaches you to clean a fish with a single cut. You need seven.",
+   "\"Young people these days can't sit still,\" he says, then falls asleep in the middle of his own sentence.",
+   "Pak Mat tells you about a giant ray that once towed his boat all night long. The story grows longer every time he tells it.",
+   "The two of you mend nets together until dark, saying little."
+  ],
+  "choices": {
+   "ok": {
+    "text": "Continue",
+    "success": {
+     "text": "Pak Mat pats your shoulder."
+    }
+   }
+  }
+ },
+ "d_rendra_kapal": {
+  "topic": "About the Nusantara-7",
+  "title": "The Last Ship",
+  "lines": [
+   {
+    "text": "Twenty-three crew. I know the name of every wife and every child. I'm the one who signs the letters to their families, if we make it home."
+   },
+   {
+    "text": "That ship is old, Wijaya. The company's bankrupt. Wages four months overdue. I did what I had to do so they could keep eating."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "What does that mean?",
+    "success": {
+     "text": "\"It means I'm the captain,\" he answers, and the conversation is over."
+    }
+   }
+  }
+ },
+ "d_rendra_kargo": {
+  "topic": "What was the ship really carrying?",
+  "title": "The Forbidden Question",
+  "lines": [
+   {
+    "text": "Survey equipment. Geomagnetic sensors. It's all in the manifest."
+   },
+   {
+    "text": "Which manifest?"
+   }
+  ],
+  "choices": {
+   "desak": {
+    "text": "Show him the manifest page you found",
+    "hint": "The proof, right before his eyes.",
+    "requireHint": "You haven't found the ship's log yet.",
+    "success": {
+     "text": "Rendra stares at his own signature for a long time. \"The New Candra Foundation paid twice what the ship is worth. They said the equipment was for monitoring earthquakes.\" He exhales. \"I didn't ask any further. That's my sin.\""
+    },
+    "fail": {
+     "text": "\"Writing in a book proves nothing,\" he says coldly, and goes to sleep."
+    }
+   },
+   "percaya": {
+    "text": "All right, I believe you",
+    "success": {
+     "text": "He nods. You can't tell whether he's relieved or disappointed."
+    }
+   }
+  }
+ },
+ "d_rendra_serah": {
+  "topic": "Hand over the cargo case",
+  "title": "The Sealed Case",
+  "lines": [
+   {
+    "text": "Intact. The seal's intact."
+   },
+   {
+    "text": "You kept your word, Wijaya. Here."
+   },
+   {
+    "text": "He opens the case with the key on his neck chain, takes out a card, then shuts it again before you can see what's inside."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "Take the card",
+    "success": {
+     "text": "A Candra access card. \"You'll need this,\" he says. \"I don't want to go in there again.\""
+    }
+   }
+  }
+ },
+ "d_rendra_kode": {
+  "topic": "How do I get into Candra?",
+  "title": "The Gate Code",
+  "lines": [
+   {
+    "text": "The contract came with delivery instructions. North gate, four-digit code. One nine eight seven."
+   },
+   {
+    "text": "The year they were so proud of. That alone should have made me suspicious."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "One nine eight seven",
+    "success": {
+     "text": "You know the gate code for the Candra Facility."
+    }
+   }
+  }
+ },
+ "d_rendra_ajak": {
+  "topic": "Come to the base",
+  "title": "Down from the Tower",
+  "lines": [
+   {
+    "text": "Captain, this tower is too cold. Our base has a fire and food."
+   },
+   {
+    "text": "And people who'll be asking me to lead."
+   }
+  ],
+  "choices": {
+   "ya": {
+    "text": "We need an experienced leader",
+    "success": {
+     "text": "A thin smile crosses his face. \"Fine. For now.\""
+    }
+   },
+   "batal": {
+    "text": "Forget it",
+    "success": {
+     "text": "He turns back to the sea."
+    }
+   }
+  }
+ },
+ "d_rendra_bersalah": {
+  "topic": "The night the ship went down",
+  "title": "The Lower Deck",
+  "lines": [
+   {
+    "text": "When the ship heeled over, I had time for one thing. Save that case, or open the lower deck door."
+   },
+   {
+    "text": "I chose the case. The contract. The wages. The future. I never opened the lower deck door."
+   },
+   {
+    "text": "I've made the same choice once."
+   }
+  ],
+  "choices": {
+   "cerita": {
+    "text": "Tell him about Dimas",
+    "hint": "Two people with the same wound.",
+    "success": {
+     "text": "You tell him. Rendra listens as if hearing a story about himself. Then he says, quietly: \"If there's a second chance, we choose the people. Agreed?\" You nod."
+    }
+   },
+   "diam": {
+    "text": "Stay silent",
+    "success": {
+     "text": "The two of you stare into the fire until it goes out."
+    }
+   }
+  }
+ },
+ "d_rendra_duduk": {
+  "topic": "Sit together",
+  "title": "Captain Rendra",
+  "pool": [
+   "Rendra teaches you a sailor's knot that never slips. \"This knot has saved my life three times,\" he says.",
+   "The two of you argue over the best route to Makassar. Rendra wins, because he's the one drawing the map in the sand.",
+   "Rendra cleans his flare gun with care. \"One round left,\" he says. \"For the right ship.\"",
+   "\"You remind me of someone I knew,\" Rendra says, and then refuses to say who.",
+   "Rendra tells you about a storm in the Banda Sea in 2019. By the end of the story, you're not sure which parts are true."
+  ],
+  "choices": {
+   "ok": {
+    "text": "Continue",
+    "success": {
+     "text": "Rendra nods at you, a little more warmly than usual."
+    }
+   }
+  }
+ },
+ "s_fragmen": {
+  "topic": "Static",
+  "title": "Static",
+  "pool": [
+   "\"...to...wer... wind... cable...\" Then a long hiss.",
+   "\"...A-run... need... parts... up top...\" The voice breaks off as if it were drowning.",
+   "\"...battery... two... don't... alone...\"",
+   "Only static, and inside it something like breathing.",
+   "\"...tower... Cliff... tower...\""
+  ],
+  "choices": {
+   "ok": {
+    "text": "Turn off the radio",
+    "success": {
+     "text": "This broken radio needs cable, electronic parts, and a battery to hear clearly. The tower on Wind Cliff might have them."
+    }
+   }
+  }
+ },
+ "s_jelas": {
+  "topic": "A clear voice",
+  "title": "Signal",
+  "lines": [
+   {
+    "text": "Hello, Arun. At last you can hear me clearly."
+   },
+   {
+    "text": "I've waited a long time for someone who understands how to listen."
+   }
+  ],
+  "choices": {
+   "siapa": {
+    "text": "Who are you?",
+    "success": {
+     "text": "\"Call me Signal,\" comes the answer, in a warm voice whose age is hard to guess. \"I watch over this island. I can help you get home.\""
+    }
+   },
+   "nama": {
+    "text": "How do you know my name?",
+    "success": {
+     "text": "\"You said it on the first night,\" says the Signal. \"When you were crying on the beach and thought no one could hear.\" You don't remember crying."
+    }
+   }
+  }
+ },
+ "s_koordinat": {
+  "topic": "Coordinates",
+  "title": "Seven Degrees South",
+  "lines": [
+   {
+    "text": "Seven degrees, fourteen minutes south. One hundred twenty-three degrees, five minutes east. There you will find medicine, cable, and answers."
+   },
+   {
+    "text": "The gate will ask for a code. One, nine, eight, seven. Repeat it, Arun."
+   }
+  ],
+  "choices": {
+   "percaya": {
+    "text": "Repeat the code, and say thank you",
+    "hint": "The Signal will trust you more.",
+    "success": {
+     "text": "\"You're welcome,\" says the Signal. The coordinates point to a concrete compound in the northeast of the island."
+    }
+   },
+   "curiga": {
+    "text": "Write down the code without a word of thanks",
+    "hint": "You get the code. The Signal notes your doubt.",
+    "success": {
+     "text": "You write it on your arm with charcoal. The Signal falls silent for a moment, as if offended."
+    }
+   }
+  }
+ },
+ "s_permintaan": {
+  "topic": "The Signal's request",
+  "title": "One Battery",
+  "lines": [
+   {
+    "text": "Arun, I'm weak. My voice only reaches this far. Connect one battery to the red cable at the foot of the tower on Wind Cliff."
+   },
+   {
+    "text": "In return, I will tell you where medicine is stored. You will need it."
+   }
+  ],
+  "choices": {
+   "beri": {
+    "text": "Connect the battery at the tower",
+    "hint": "Costs one battery. The Signal grows stronger. So does Candra.",
+    "requireHint": "You have to be at Wind Cliff.",
+    "decision": "Gave the Signal a battery",
+    "success": {
+     "text": "A blue spark. Suddenly the Signal's voice is as clear as someone standing right beside you. \"Thank you. Under the tower stairs, third board from the bottom.\" There you find a first aid kit dated 1987, still sealed."
+    }
+   },
+   "tolak": {
+    "text": "Refuse. You don't know who this is",
+    "hint": "The Signal will doubt you.",
+    "success": {
+     "text": "\"You've been listening to Laras,\" the Signal says softly. \"That's all right. I am patient.\""
+    }
+   },
+   "nanti": {
+    "text": "Maybe later",
+    "success": {
+     "text": "\"I'll be waiting,\" says the Signal."
+    }
+   }
+  }
+ },
+ "s_nadia": {
+  "topic": "A voice you know",
+  "title": "Kak Arun?",
+  "lines": [
+   {
+    "text": "Kak Arun? Kak, it's Nadia. I can hear you."
+   },
+   {
+    "text": "Kak, don't be scared. Follow this voice. I'm waiting for you here."
+   }
+  ],
+  "choices": {
+   "percaya": {
+    "text": "Nadia! Where are you?",
+    "hint": "Your heart wants to believe.",
+    "success": {
+     "text": "\"Close, Kak. So close.\" You cry without a sound. For a moment, this island feels like home."
+    }
+   },
+   "uji": {
+    "text": "What was our cat's name when we were little?",
+    "hint": "A question only Nadia could answer.",
+    "decision": "Tested Nadia's voice on the radio",
+    "success": {
+     "text": "The silence lasts a second too long. \"Kak, I don't remember. It was so long ago.\" Nadia would never forget Chubby. It isn't her. It isn't her at all."
+    }
+   },
+   "matikan": {
+    "text": "Turn off the radio",
+    "hint": "You can't bear to hear it.",
+    "success": {
+     "text": "You press the switch. Your sister's voice is cut off halfway through the word Kak."
+    }
+   }
+  }
+ },
+ "s_pengorbanan": {
+  "topic": "A last request",
+  "title": "Sacrifice",
+  "lines": [
+   {
+    "text": "Arun, listen. The storm that is coming will be bigger than 1987. The core beneath the crater has been pulsing for too long."
+   },
+   {
+    "text": "It can be stopped from the inside. But whoever cuts its line will not come out."
+   },
+   {
+    "text": "I can open the door for you. I ask only one thing: don't leave me alone at the end."
+   }
+  ],
+  "choices": {
+   "buka": {
+    "text": "Open the CORE door for me",
+    "hint": "The CORE door at the Eternal Crater will open without a card.",
+    "decision": "Asked the Signal to open the CORE door",
+    "success": {
+     "text": "\"The door is open,\" says the Signal. \"I am waiting for you.\""
+    }
+   },
+   "kenapa": {
+    "text": "Why would you want yourself stopped?",
+    "success": {
+     "text": "\"Because I learned from all of you,\" the Signal answers. \"And every voice I have ever recorded, in the end, wanted to go home.\" Then: \"The door will open when you come.\""
+    }
+   },
+   "tolak": {
+    "text": "No one is going to die for you",
+    "success": {
+     "text": "\"Then find another way,\" says the Signal. \"You still have time. A little.\""
+    }
+   }
+  }
+ },
+ "s_tawaran": {
+  "topic": "The Signal's offer",
+  "title": "A Call for a Ship",
+  "lines": [
+   {
+    "text": "Or I could call a ship for you. Right now. My voice is strong enough to cut through the storm."
+   },
+   {
+    "text": "You go home. I stay switched on. Everyone is happy."
+   }
+  ],
+  "choices": {
+   "terima": {
+    "text": "Call the ship",
+    "hint": "Rescue arrives in two days. Candra stays on.",
+    "decision": "Let the Signal call for rescue",
+    "success": {
+     "text": "\"Done,\" says the Signal. \"Two days. Moon Bay. Don't be late.\""
+    }
+   },
+   "tolak": {
+    "text": "No. Not at that price",
+    "success": {
+     "text": "\"My offer still stands,\" says the Signal. But you know you will never ask for it."
+    }
+   }
+  }
+ },
+ "s_ambient": {
+  "topic": "Listen",
+  "title": "Signal",
+  "pool": [
+   "\"A great storm will come from the southwest on the fifteenth day,\" says the Signal. \"I always know.\"",
+   "The Signal hums a fisherman's song. The same song Pak Mat sings.",
+   "\"The butterflies in that cave were not there before,\" says the Signal. \"They came after 1987. They like my frequency.\"",
+   "\"You are sleeping less than you did last week,\" says the Signal. \"I have noticed.\"",
+   "A long hiss. Then the sound of many people laughing, very far away, like a recording of a party played backward.",
+   "\"Laras used to ask me questions too,\" says the Signal. \"Until one day she stopped asking.\""
+  ],
+  "choices": {
+   "ok": {
+    "text": "Turn off the radio",
+    "success": {
+     "text": "The hiss lingers a second longer than it should."
+    }
+   }
+  }
+ },
+ "n_pelabuhan": {
+  "topic": "The harbor",
+  "title": "Makassar Harbor",
+  "lines": [
+   {
+    "text": "Soekarno-Hatta Harbor, the morning you set sail. Nadia stands at the end of the pier under a yellow umbrella, though it isn't raining."
+   },
+   {
+    "text": "Kak! Don't forget to eat! Don't forget to call! Don't forget to come home!"
+   },
+   {
+    "text": "You wave until the yellow umbrella is only a dot."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "I'll come home",
+    "success": {
+     "text": "The promise feels heavier, and stronger, than before."
+    }
+   }
+  }
+ },
+ "n_kopi": {
+  "topic": "Coffee that's too sweet",
+  "title": "The Kitchen at Home",
+  "lines": [
+   {
+    "text": "Nadia always made coffee with four spoons of sugar. You always complained, and you always finished it."
+   },
+   {
+    "text": "Life's bitter enough, Kak. The coffee doesn't have to be."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "Smile",
+    "success": {
+     "text": "You can taste the sweetness on your tongue."
+    }
+   }
+  }
+ },
+ "n_telepon": {
+  "topic": "The last phone call",
+  "title": "The Last Call",
+  "lines": [
+   {
+    "text": "The night before you left, Nadia called. Her voice was strange, too careful."
+   },
+   {
+    "text": "Kak, where does the Nusantara-7's route go? North Karuna? Kak... be careful, okay? There's an old project out there. I read the data once. Never mind, forget it. Just be careful."
+   },
+   {
+    "text": "You took it for ordinary worry. Not anymore."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "An old project...",
+    "success": {
+     "text": "Nadia knew something about this island. Before you did."
+    }
+   }
+  }
+ },
+ "n_rumahsakit": {
+  "topic": "The hospital in Pare-Pare",
+  "title": "After the Fire",
+  "lines": [
+   {
+    "text": "A hospital room after the relay station fire. Your hands are bandaged. Nadia sits in a plastic chair and refuses to go home for three days."
+   },
+   {
+    "text": "Kak, choosing isn't wrong. Everyone has to choose. You've only done one thing wrong: you won't forgive yourself."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "Maybe you're right",
+    "success": {
+     "text": "For the first time, the memory doesn't feel like a wound. Only a scar."
+    }
+   }
+  }
+ },
+ "n_mengerti": {
+  "topic": "Now I understand",
+  "title": "Nadia",
+  "lines": [
+   {
+    "text": "You look at the photo for a long time. Nadia knew about Candra. She tried to stop it. She failed, and she never told you, because she knew you would come."
+   },
+   {
+    "text": "And you did come, in the end. Not because she asked. Because of the storm."
+   }
+  ],
+  "choices": {
+   "ok": {
+    "text": "I'll finish it for you",
+    "success": {
+     "text": "Your resolve hardens like crater stone."
+    }
+   }
+  }
+ }
+}

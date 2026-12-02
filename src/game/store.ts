@@ -22,6 +22,7 @@ import {
   type Settings,
   type ValidateResult,
 } from './systems/save';
+import { L } from '../i18n/lang';
 
 export interface ChangeInfo {
   result?: CmdResult;
@@ -68,7 +69,7 @@ export class GameStore {
   }
 
   dispatch(cmd: Command): CmdResult {
-    if (!this.state) return { ok: false, text: 'Belum ada permainan.' };
+    if (!this.state) return { ok: false, text: L('Belum ada permainan.', 'No game in progress.') };
     const s = structuredClone(this.state);
     const day = s.day;
     const wasOver = !!(s.dead || s.ending);
@@ -92,10 +93,10 @@ export class GameStore {
   }
 
   saveManual(): { ok: boolean; text: string } {
-    if (!this.state) return { ok: false, text: 'Belum ada permainan.' };
-    if (!this.canSaveManual()) return { ok: false, text: 'Simpan manual hanya bisa dilakukan di basis, saat tidak ada kejadian berlangsung.' };
+    if (!this.state) return { ok: false, text: L('Belum ada permainan.', 'No game in progress.') };
+    if (!this.canSaveManual()) return { ok: false, text: L('Simpan manual hanya bisa dilakukan di basis, saat tidak ada kejadian berlangsung.', 'Manual saves only work at your base, when no event is in progress.') };
     const ok = saveTo(KEY_MANUAL, this.state);
-    return { ok, text: ok ? 'Permainan disimpan di basis.' : 'Gagal menyimpan. Penyimpanan browser mungkin penuh atau diblokir.' };
+    return { ok, text: ok ? L('Permainan disimpan di basis.', 'Game saved at your base.') : L('Gagal menyimpan. Penyimpanan browser mungkin penuh atau diblokir.', 'Could not save. Browser storage may be full or blocked.') };
   }
 
   exportText(): string | null {
