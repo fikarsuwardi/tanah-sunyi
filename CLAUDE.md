@@ -16,9 +16,9 @@
   halaman dibuka dari situs live ke laporan pribadi pemilik (laporan-game.pages.dev). Jangan simpan
   IP, jangan minta GPS. Kalau yang dicatat bertambah, perbarui kalimat pemberitahuan di
   `renderSettings` (`src/ui/components/SavePanel.ts`).
-- Tautan donasi (permintaan pemilik 30 Nov 2026): Menu punya bagian "Dukung pembuat game" dengan
-  tautan biasa ke halaman Trakteer pemilik (`TRAKTEER_URL` di `src/ui/components/SavePanel.ts`),
-  dibuka di tab baru. Tanpa kode pembayaran, SDK, atau pelacakan, dan jangan menambah fitur donasi
+- Tautan donasi (permintaan pemilik 30 Nov dan 4 Des 2026): Menu punya bagian "Dukung pembuat
+  game" dengan dua tautan biasa yang selalu tampil di bahasa apa pun: Ko-fi (`KOFI_URL`) dan
+  Trakteer (`TRAKTEER_URL`), keduanya di `src/ui/components/SavePanel.ts`, dibuka di tab baru. Tanpa kode pembayaran, SDK, atau pelacakan, dan jangan menambah fitur donasi
   atau pembayaran lain kecuali pemilik meminta.
 - Review pemain (permintaan pemilik 2 Des 2026): Menu punya bagian "Review" setelah pemain pernah
   main (`bolehReview` di `src/review.ts`), tanpa pop-up dan tidak di layar game over atau ending.

@@ -13,7 +13,11 @@ export interface SaveInfo {
   review: 'tulis' | 'ubah' | null;
 }
 
-/** Halaman Trakteer pemilik (permintaan pemilik 30 Nov 2026). Tautan biasa, dibuka di tab baru. */
+/**
+ * Halaman Ko-fi dan Trakteer pemilik (permintaan pemilik 30 Nov dan 4 Des 2026). Keduanya selalu
+ * tampil di bahasa apa pun. Tautan biasa, dibuka di tab baru.
+ */
+export const KOFI_URL = 'https://ko-fi.com/freebenchtools';
 export const TRAKTEER_URL = 'https://trakteer.id/fikarsuwardi/tip';
 
 function when(iso: string): string {
@@ -62,8 +66,11 @@ export function renderSavePanel(info: SaveInfo, st: Settings): string {
     <p class="muted small">${L('Ceritakan pendapatmu ke pembuat game. Hanya pembuat game yang membacanya.', 'Tell the game maker what you think. Only the game maker reads it.')}</p>
     <button class="btn btn-wide" data-ui="review">${info.review === 'ubah' ? L('Ubah review', 'Edit review') : L('Tulis review', 'Write a review')}</button>` : ''}
     <h4>${L('Dukung pembuat game', 'Support the game maker')}</h4>
-    <p class="muted small">${L('Game ini gratis. Kalau kamu suka, kamu bisa mentraktir pembuatnya lewat Trakteer.', 'This game is free. If you enjoy it, you can treat its maker on Trakteer.')}</p>
-    <a class="btn btn-wide" href="${TRAKTEER_URL}" target="_blank" rel="noopener">${L('Traktir di Trakteer', 'Treat on Trakteer')}</a>
+    <p class="muted small">${L('Game ini gratis. Kalau kamu suka, kamu bisa mendukung pembuatnya lewat Ko-fi atau Trakteer.', 'This game is free. If you enjoy it, you can support its maker on Ko-fi or Trakteer.')}</p>
+    <div class="btn-row dukungan">
+      <a class="btn" href="${KOFI_URL}" target="_blank" rel="noopener">Ko-fi</a>
+      <a class="btn" href="${TRAKTEER_URL}" target="_blank" rel="noopener">Trakteer</a>
+    </div>
     <h4>${L('Lainnya', 'Other')}</h4>
     <div class="btn-row">
       ${info.inGame ? `<button class="btn btn-ghost" data-ui="title">${L('Kembali ke judul', 'Back to title')}</button>` : ''}
