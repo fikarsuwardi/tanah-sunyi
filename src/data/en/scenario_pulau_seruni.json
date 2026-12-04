@@ -21,7 +21,7 @@
   }
  ],
  "help": [
-  "Each day has four phases: Morning, Midday, Afternoon, Night. In each phase you have three actions. When your actions run out, time moves on. Low Energy reduces the number of actions.",
+  "Each day has four phases: Morning, Midday, Afternoon, Night. In each phase you have three actions. Eating and drinking use no action. When your actions run out, time moves on. Low Energy reduces the number of actions.",
   "Watch your seven stats: Energy, Fullness, Hydration, Body temperature, Health, Morale, Hygiene. Thirst is more dangerous than hunger. A warning always appears below the status bar before a danger turns fatal.",
   "Day one: open the emergency case, explore the beach, gather coconuts and wood. Fresh water: use Fetch water at a stream, well, or swamp (Moon Bay, Seruni Forest, the Village), then Boil water through Cook on your base campfire. A bucket makes both four at a time. A rain catcher fills itself with clean water when it rains.",
   "Tap a location on the map to view it and walk there. Exploring reveals new paths and secrets. Some locations stay locked until you have the right tools, knowledge, or people.",

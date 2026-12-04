@@ -171,3 +171,35 @@ describe('masukan pemain 2 Des 2026', () => {
     expect(s.stats.energi).toBe(46);
   });
 });
+
+describe('masukan pemain 5 Des 2026', () => {
+  it('makan dan minum tidak memakai jatah aksi dan tidak memajukan waktu', () => {
+    const s = fresh();
+    addItem(s, 'air_matang', 4);
+    addItem(s, 'ransum', 3);
+    // Minum pertama memancing event cerita pembuka; selesaikan dulu agar tidak menghalangi.
+    perform(s, { type: 'use', item: 'air_matang' });
+    settle(s);
+    s.actionsLeft = 1;
+    const phase = s.phase;
+    const day = s.day;
+    for (let i = 0; i < 3; i++) {
+      expect(perform(s, { type: 'use', item: 'air_matang' }).ok).toBe(true);
+      expect(s.active).toBeNull();
+      expect(perform(s, { type: 'use', item: 'ransum' }).ok).toBe(true);
+    }
+    expect(s.actionsLeft).toBe(1);
+    expect(s.phase).toBe(phase);
+    expect(s.day).toBe(day);
+    expect(ACTIONS.minum.cost).toBe(0);
+    expect(ACTIONS.makan.cost).toBe(0);
+  });
+
+  it('mengobati tetap memakai satu aksi', () => {
+    const s = fresh();
+    s.actionsLeft = 3;
+    addItem(s, 'obat', 1);
+    perform(s, { type: 'use', item: 'obat' });
+    expect(s.actionsLeft).toBe(2);
+  });
+});

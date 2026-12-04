@@ -39,7 +39,7 @@
   "id": "minum",
   "name": "Minum",
   "icon": "💧",
-  "cost": 1,
+  "cost": 0,
   "energy": 0,
   "group": "utama",
   "desc": "Minum dari persediaan air. Air kotor berisiko."
@@ -48,7 +48,7 @@
   "id": "makan",
   "name": "Makan",
   "icon": "🍖",
-  "cost": 1,
+  "cost": 0,
   "energy": 0,
   "group": "utama",
   "desc": "Makan dari persediaan. Makanan mentah berisiko."

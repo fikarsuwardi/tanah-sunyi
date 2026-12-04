@@ -158,6 +158,8 @@ event cerita, predator, dan event acak. UI dan peta digambar ulang dari state ba
 - Sejak 1.5.0 (masukan pemain 2 Des 2026): aksi Ambil air dan Rebus air (ember 4 sekaligus), energi
   aksi lebih hemat dan tampil di tombol, bencana (letusan Kawah Abadi dengan tanda gempa, hujan abu,
   longsor, angin badai, petir), serta komodo dan kawanan monyet.
+- Sejak 1.6.0 (masukan pemain 5 Des 2026): makan dan minum tidak memakai jatah aksi dan tidak memajukan
+  waktu. Mengobati tetap satu aksi.
 - Bisa dimainkan offline (service worker) dan di HP (portrait dan landscape).
 
 ## Test

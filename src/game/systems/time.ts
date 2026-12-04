@@ -1,5 +1,5 @@
 /**
- * Waktu: 4 fase per hari (Pagi, Siang, Sore, Malam), 3 aksi utama per fase. Fase berakhir saat
+ * Waktu: 4 fase per hari (Pagi, Siang, Sore, Malam), 3 aksi utama per fase (makan dan minum gratis). Fase berakhir saat
  * aksi habis; hari berakhir setelah Malam, lalu sistem survival, sekutu, resource, dan cuaca
  * dievaluasi.
  */

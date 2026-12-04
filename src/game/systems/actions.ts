@@ -260,7 +260,8 @@ function useItem(s: GameState, id: string): CmdResult {
   if (use.poison && (id === 'air_kotor' || id === 'ikan' || id === 'daging_mentah')) recordDecision(s, L(`${use.verb === 'minum' ? 'Minum' : 'Makan'} ${def.name.toLowerCase()} tanpa dimasak`, `${use.verb === 'minum' ? 'Drank' : 'Ate'} ${def.name.toLowerCase()} without cooking it`));
   const r = consumeItem(s, id);
   if (!r.ok) return fail(r.text);
-  spend(s, 1);
+  // Masukan pemain 5 Des 2026: makan dan minum tidak memakai jatah aksi. Mengobati tetap satu aksi.
+  if (use.verb === 'obati') spend(s, 1);
   afterStep(s);
   return { ok: true, text: r.text };
 }
