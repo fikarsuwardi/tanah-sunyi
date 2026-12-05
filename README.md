@@ -151,7 +151,7 @@ event cerita, predator, dan event acak. UI dan peta digambar ulang dari state ba
 - Sejak 1.1.1 (permintaan pemilik 30 Nov 2026): bagian "Dukung pembuat game" di Menu, tautan
   "Traktir di Trakteer" ke https://trakteer.id/fikarsuwardi/tip (tab baru). Sejak 1.5.1 (permintaan
   pemilik 4 Des 2026) bagian itu selalu berisi dua tombol di bahasa apa pun: Ko-fi
-  (https://ko-fi.com/freebenchtools) dan Trakteer.
+  (https://ko-fi.com/freebenchtools/tip/, langsung ke form tip sejak 1.6.1) dan Trakteer.
 - Sejak 1.2.0 (permintaan pemilik 2 Des 2026): bagian "Review" di Menu setelah pernah main, review
   pemain hanya untuk pemilik.
 - Sejak 1.4.0 (permintaan pemilik 2 Des 2026): jumlah pemain bulat di layar judul.

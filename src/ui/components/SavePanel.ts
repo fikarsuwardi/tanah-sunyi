@@ -17,7 +17,7 @@ export interface SaveInfo {
  * Halaman Ko-fi dan Trakteer pemilik (permintaan pemilik 30 Nov dan 4 Des 2026). Keduanya selalu
  * tampil di bahasa apa pun. Tautan biasa, dibuka di tab baru.
  */
-export const KOFI_URL = 'https://ko-fi.com/freebenchtools';
+export const KOFI_URL = 'https://ko-fi.com/freebenchtools/tip/';
 export const TRAKTEER_URL = 'https://trakteer.id/fikarsuwardi/tip';
 
 function when(iso: string): string {
