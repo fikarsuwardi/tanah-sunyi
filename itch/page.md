@@ -4,7 +4,7 @@ Halaman: https://fikarsuwardi.itch.io/tanah-sunyi (permintaan pemilik 2 Des 2026
 2026. Sunting di https://itch.io/game/edit/5502183 (akun fikarsuwardi). Isi halaman
 dalam bahasa Inggris (pilihan pemilik).
 Unggahan: zip `dist/` tanpa `_headers`, jenis HTML, "This file will be played in the browser".
-Yang terpasang: 1.6.1 (commit 7392be5, tombol Ko-fi langsung ke form tip, 5 Des 2026). Ganti zip ini
+Yang terpasang: 1.6.2 (commit 28468c3, layar judul juga menampilkan berapa kali dimainkan, 7 Des 2026). Ganti zip ini
 setiap rilis baru.
 Embed: 960 x 600, mobile friendly, tombol fullscreen. Harga: No payments.
 Gambar di folder ini: `cover.jpg` (1260 x 1000, rasio sama dengan 630 x 500 itch) dan
