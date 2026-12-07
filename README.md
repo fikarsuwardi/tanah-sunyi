@@ -66,6 +66,11 @@ game punya 100 pemain. `src/jumlahPemain.ts` membacanya sekali per halaman dari
 perangkat), menyimpannya di `ts:pemain` supaya langsung tampil dan tetap ada saat offline, dan tidak
 pernah menurunkannya. Laporan menghitung ulang paling sering sekali per jam.
 
+Sejak 1.6.2 (permintaan pemilik 7 Des 2026) baris itu juga memuat berapa kali game dimainkan
+(jumlah kunjungan, `main` dari alamat yang sama, simpanan `ts:main`): "Dimainkan 500+ orang, 900+
+kali" ("Played by 500+ people, 900+ times"). Tiap angka baru tampil mulai 100; bila hanya satu yang
+sudah 100, baris memuat angka itu saja, dan bila keduanya belum, baris tersembunyi.
+
 ## Stack
 
 - Vite 6 (Node 22.11 belum didukung Vite 7), TypeScript strict, Vitest.
@@ -154,7 +159,8 @@ event cerita, predator, dan event acak. UI dan peta digambar ulang dari state ba
   (https://ko-fi.com/freebenchtools/tip/, langsung ke form tip sejak 1.6.1) dan Trakteer.
 - Sejak 1.2.0 (permintaan pemilik 2 Des 2026): bagian "Review" di Menu setelah pernah main, review
   pemain hanya untuk pemilik.
-- Sejak 1.4.0 (permintaan pemilik 2 Des 2026): jumlah pemain bulat di layar judul.
+- Sejak 1.4.0 (permintaan pemilik 2 Des 2026): jumlah pemain bulat di layar judul. Sejak 1.6.2
+  (7 Des 2026) juga berapa kali dimainkan.
 - Sejak 1.5.0 (masukan pemain 2 Des 2026): aksi Ambil air dan Rebus air (ember 4 sekaligus), energi
   aksi lebih hemat dan tampil di tombol, bencana (letusan Kawah Abadi dengan tanda gempa, hujan abu,
   longsor, angin badai, petir), serta komodo dan kawanan monyet.

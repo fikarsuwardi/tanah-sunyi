@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { setCurrentLang } from '../src/i18n/lang';
-import { ALAMAT_PEMAIN, bacaTonggak, teksPemain } from '../src/jumlahPemain';
+import { ALAMAT_PEMAIN, KUNCI_MAIN, KUNCI_PEMAIN, bacaTonggak, teksPemain } from '../src/jumlahPemain';
 
 afterEach(() => setCurrentLang('id'));
 
@@ -27,5 +27,21 @@ describe('jumlah pemain di layar judul', () => {
     setCurrentLang('en');
     expect(teksPemain(400)).toBe('Played by 400+ people');
     expect(teksPemain(2000)).toBe('Played by 2,000+ people');
+  });
+
+  it('dengan berapa kali dimainkan: tiap angka hanya tampil mulai 100', () => {
+    expect(teksPemain(500, 2000)).toBe('Dimainkan 500+ orang, 2.000+ kali');
+    expect(teksPemain(500, 99)).toBe('Sudah dimainkan 500+ orang');
+    expect(teksPemain(0, 900)).toBe('Sudah dimainkan 900+ kali');
+    expect(teksPemain(99, 99)).toBe('');
+    setCurrentLang('en');
+    expect(teksPemain(500, 2000)).toBe('Played by 500+ people, 2,000+ times');
+    expect(teksPemain(500, 0)).toBe('Played by 500+ people');
+    expect(teksPemain(0, 900)).toBe('Played 900+ times');
+  });
+
+  it('kunci simpanan terpisah untuk pemain dan kali dimainkan', () => {
+    expect(KUNCI_PEMAIN).toBe('ts:pemain');
+    expect(KUNCI_MAIN).toBe('ts:main');
   });
 });
