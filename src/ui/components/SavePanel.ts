@@ -44,7 +44,8 @@ export function renderSettings(st: Settings): string {
     <label class="toggle"><input type="checkbox" data-set="bigText" ${st.bigText ? 'checked' : ''}> ${L('Teks besar', 'Large text')}</label>
     <label class="toggle"><input type="checkbox" data-set="reduceMotion" ${st.reduceMotion ? 'checked' : ''}> ${L('Kurangi animasi', 'Reduce motion')}</label>
     <label class="toggle"><input type="checkbox" data-set="confirmRisky" ${st.confirmRisky ? 'checked' : ''}> ${L('Konfirmasi aksi berisiko', 'Confirm risky actions')}</label>
-    <p class="muted small">${L('Setiap kunjungan dihitung untuk statistik kami: jenis perangkat dan perkiraan kota. Alamat IP tidak disimpan.', 'Each visit is counted for our statistics: device type and approximate city. IP addresses are not stored.')}</p>`;
+    <p class="muted small">${L('Setiap kunjungan dihitung untuk statistik kami: jenis perangkat dan perkiraan kota. Alamat IP tidak disimpan.', 'Each visit is counted for our statistics: device type and approximate city. IP addresses are not stored.')}</p>
+    <p class="muted small">${L('Kalau kamu menjawab Boleh di kartu lokasi, lokasi kasarmu (sekitar 1 km) juga dihitung.', 'If you said Sure to the location card, your rough location (about 1 km) is counted too.')}</p>`;
 }
 
 export function renderSavePanel(info: SaveInfo, st: Settings): string {

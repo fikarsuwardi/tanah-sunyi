@@ -28,6 +28,7 @@ import { renderHelp, renderTitle } from './components/TitleScreen';
 import { pesanTerkirim, pesanReview, readReviewForm, renderReviewDone, renderReviewForm, syncReviewForm, type PesanReview } from './components/ReviewModal';
 import { bacaReview, bolehReview, draftDari, isiReview, kirimReview, simpanReview, type DraftReview } from '../review';
 import { idPerangkat } from '../kunjungan';
+import { jadwalkanKartuLokasi } from './components/KartuLokasi';
 import { esc } from './dom';
 import { L, isLang, lang } from '../i18n/lang';
 import { applyLanguage } from '../game/systems/data';
@@ -168,7 +169,11 @@ export class App {
     screen.hidden = inGame;
     game.hidden = false;
     document.body.classList.toggle('on-title', !inGame);
-    if (inGame) this.renderGame(s!);
+    if (inGame) {
+      this.renderGame(s!);
+      // Kartu lokasi kasar, sekali, sedikit setelah pemain mulai main (lihat src/lokasi.ts).
+      jadwalkanKartuLokasi();
+    }
     this.renderModal();
   }
 

@@ -46,6 +46,16 @@ dan negara dari Cloudflare; alamat IP tidak disimpan. Hanya dari situs live, tid
 tidak dengan `?debug=1`, dan game tidak pernah menunggunya. Pemain diberi tahu satu baris di Menu,
 Pengaturan.
 
+Sejak 1.7.0 (permintaan pemilik 8 Des 2026) ada kartu lokasi opsional: 15 detik setelah pemain
+masuk permainan, sekali per halaman sampai dijawab, kartu kecil di bawah layar bertanya "Boleh tahu
+kira-kira lokasimu?" (Boleh / Tidak). Izin lokasi browser baru diminta setelah Boleh
+(`enableHighAccuracy` false, batas 15 detik, posisi sampai sehari yang lalu). Posisi dipotong ke 2
+desimal (sekitar 1 km) dan dikirim sekali dari situs live ke `https://laporan-game.pages.dev/api/lokasi`
+sebagai teks JSON `{game, device, lat, lon, akurasi}` dengan id `ts:perangkat`. Jawaban apa pun
+disimpan di `ts:lokasi`, jadi kartu tidak muncul lagi. Tidak ada kartu di itch.io atau tanpa
+`navigator.geolocation`. Kode: `src/lokasi.ts` (tanpa DOM, diuji) dan
+`src/ui/components/KartuLokasi.ts`. Menu, Pengaturan memberi tahu satu baris.
+
 ## Review pemain
 
 Permintaan pemilik 2 Des 2026: setelah pernah mulai main, Menu punya bagian "Review" (tombol "Tulis
@@ -88,6 +98,7 @@ src/
   kunjungan.ts             Catatan kunjungan untuk laporan pemilik
   review.ts                Review pemain: isi kiriman, kode jawaban, review tersimpan (tanpa DOM)
   jumlahPemain.ts          Jumlah pemain bulat di layar judul, dari laporan pemilik
+  lokasi.ts                Kartu lokasi opsional: isi kiriman, kapan tampil, jawaban (tanpa DOM)
   data/*.json              Isi game: item, resep, lokasi, aksi, cuaca, hewan, karakter, event,
                            dialog, quest, ending, skenario Pulau Seruni, nama pengetahuan
   game/
@@ -161,6 +172,8 @@ event cerita, predator, dan event acak. UI dan peta digambar ulang dari state ba
   pemain hanya untuk pemilik.
 - Sejak 1.4.0 (permintaan pemilik 2 Des 2026): jumlah pemain bulat di layar judul. Sejak 1.6.2
   (7 Des 2026) juga berapa kali dimainkan.
+- Sejak 1.7.0 (permintaan pemilik 8 Des 2026): kartu lokasi opsional, lokasi kasar sekitar 1 km hanya
+  setelah pemain menjawab Boleh.
 - Sejak 1.5.0 (masukan pemain 2 Des 2026): aksi Ambil air dan Rebus air (ember 4 sekaligus), energi
   aksi lebih hemat dan tampil di tombol, bencana (letusan Kawah Abadi dengan tanda gempa, hujan abu,
   longsor, angin badai, petir), serta komodo dan kawanan monyet.

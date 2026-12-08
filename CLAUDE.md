@@ -14,8 +14,14 @@
   mengabaikan klik 350 ms setelah tombol baru muncul (`GUARD_MS` di `src/ui/App.ts`).
 - Catatan kunjungan (permintaan pemilik 30 Nov 2026): `src/kunjungan.ts` mengirim satu catatan per
   halaman dibuka dari situs live ke laporan pribadi pemilik (laporan-game.pages.dev). Jangan simpan
-  IP, jangan minta GPS. Kalau yang dicatat bertambah, perbarui kalimat pemberitahuan di
-  `renderSettings` (`src/ui/components/SavePanel.ts`).
+  IP. Lokasi browser hanya boleh diminta lewat kartu lokasi opsional di bawah. Kalau yang dicatat
+  bertambah, perbarui kalimat pemberitahuan di `renderSettings` (`src/ui/components/SavePanel.ts`).
+- Kartu lokasi (permintaan pemilik 8 Des 2026, 1.7.0): kartu kecil 15 detik setelah pemain masuk
+  permainan, sekali per halaman sampai dijawab (`src/ui/components/KartuLokasi.ts`, logika di
+  `src/lokasi.ts`). Izin lokasi browser hanya diminta setelah pemain menekan Boleh; posisi dipotong
+  ke 2 desimal (sekitar 1 km) dan dikirim sekali dari situs live ke
+  `https://laporan-game.pages.dev/api/lokasi` dengan id `ts:perangkat`. Jawaban apa pun disimpan di
+  `ts:lokasi` dan kartu tidak muncul lagi. Tidak di itch.io; game tidak menunggu, kegagalan diabaikan.
 - Tautan donasi (permintaan pemilik 30 Nov dan 4 Des 2026): Menu punya bagian "Dukung pembuat
   game" dengan dua tautan biasa yang selalu tampil di bahasa apa pun: Ko-fi (`KOFI_URL`) dan
   Trakteer (`TRAKTEER_URL`), keduanya di `src/ui/components/SavePanel.ts`, dibuka di tab baru. Tanpa kode pembayaran, SDK, atau pelacakan, dan jangan menambah fitur donasi
