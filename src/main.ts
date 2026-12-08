@@ -4,6 +4,7 @@ import { createPhaserGame } from './game/PhaserGame';
 import { sound } from './audio/sound';
 import { catatKunjungan } from './kunjungan';
 import { ambilJumlahPemain } from './jumlahPemain';
+import { sinkronNama } from './ui/components/KartuNama';
 
 const root = document.getElementById('app')!;
 const app = new App(root);
@@ -13,6 +14,8 @@ sound.arm();
 catatKunjungan();
 // Angka "Sudah dimainkan 400+ orang" di layar judul (lihat jumlahPemain.ts).
 ambilJumlahPemain();
+// Nama panggilan yang belum diterima laporan (offline, atau laporan sibuk) dikirim lagi (lihat nama.ts).
+sinkronNama();
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {

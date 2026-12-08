@@ -29,6 +29,8 @@ import { pesanTerkirim, pesanReview, readReviewForm, renderReviewDone, renderRev
 import { bacaReview, bolehReview, draftDari, isiReview, kirimReview, simpanReview, type DraftReview } from '../review';
 import { idPerangkat } from '../kunjungan';
 import { jadwalkanKartuLokasi } from './components/KartuLokasi';
+import { renderKartuNama, sinkronNama } from './components/KartuNama';
+import { bacaNama, namaSah, rapikanNamaPanggilan, simpanNama } from '../nama';
 import { esc } from './dom';
 import { L, isLang, lang } from '../i18n/lang';
 import { applyLanguage } from '../game/systems/data';
@@ -53,7 +55,7 @@ export class App {
   private sub: string | null = null;
   private invCat = 'semua';
   private craftCat = 'alat';
-  private overlay: 'menu' | 'help' | 'warnings' | 'review' | null = null;
+  private overlay: 'menu' | 'help' | 'warnings' | 'review' | 'nama' | null = null;
   private confirmText: string | null = null;
   private confirmFn: (() => void) | null = null;
   private selected: string | null = null;
@@ -69,6 +71,10 @@ export class App {
   private reviewSending = false;
   private reviewMsg: PesanReview | null = null;
   private reviewDone = false;
+  /** Kartu nama panggilan: wajib sebelum masuk permainan, lalu `namaLalu` dijalankan. */
+  private namaWajib = false;
+  private namaLalu: (() => void) | null = null;
+  private namaDraft = '';
 
   constructor(root: HTMLElement) {
     this.root = root;
@@ -96,6 +102,11 @@ export class App {
     this.fileInput.addEventListener('change', () => this.importFile());
     this.root.addEventListener('click', (e) => this.onClick(e));
     this.root.addEventListener('input', (e) => this.onInput(e));
+    // Enter di kolom nama panggilan (satu kolom dalam form) menyimpan, tanpa memuat ulang halaman.
+    this.root.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if ((e.target as HTMLElement).closest('#modal .nama-form')) this.simpanNamaPanggilan();
+    });
     this.root.addEventListener('change', (e) => this.onReviewInput(e));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') this.closeOverlays();
@@ -253,6 +264,7 @@ export class App {
           manual,
           baseName: s ? LOCATIONS[s.baseCamp].name : '',
           review: review ? (sent ? 'ubah' : 'tulis') : null,
+          nama: bacaNama()?.name ?? null,
         },
         store.meta.settings,
       );
@@ -260,6 +272,9 @@ export class App {
     } else if (this.overlay === 'review') {
       html = this.reviewDone ? renderReviewDone() : renderReviewForm(this.reviewDraft ?? draftDari(bacaReview()), this.reviewSending, this.reviewMsg);
       key = this.reviewDone ? 'review-ok' : 'review';
+    } else if (this.overlay === 'nama') {
+      html = renderKartuNama(this.namaDraft, this.namaWajib);
+      key = 'nama';
     } else if (this.overlay === 'help') {
       html = renderHelp();
       key = 'help';
@@ -267,15 +282,21 @@ export class App {
       html = `<div class="modal-card menu"><div class="sub-head"><h2>${L('Peringatan', 'Warnings')}</h2><button class="icon-btn" data-ui="close" aria-label="${L('Tutup', 'Close')}">✕</button></div>${renderAllWarnings(s)}</div>`;
       key = 'warnings';
     }
+    // Kolom nama baru bisa difokus setelah modal tampil (dari layar judul modal masih tersembunyi).
+    let focusNama = false;
     if (key !== this.modalKey) {
       const sameEvent = !!key && key.split(':')[0] === this.modalKey.split(':')[0];
       // Kembali dari form review ke Menu: tombol Menu muncul di bawah jari, jadi ikut dilindungi.
       const fromReview = this.modalKey.startsWith('review');
+      // Sama untuk kartu nama panggilan yang kembali ke Menu.
+      const fromNama = this.modalKey === 'nama';
       this.modalKey = key;
-      if (key && (key !== 'menu' || fromReview)) this.guardUntil = performance.now() + GUARD_MS;
+      if (key && (key !== 'menu' || fromReview || fromNama)) this.guardUntil = performance.now() + GUARD_MS;
       modal.innerHTML = html;
       if (key.startsWith('review')) (modal.firstElementChild as HTMLElement | null)?.focus({ preventScroll: true });
+      else if (key === 'nama') focusNama = true;
       else if (key === 'menu' && fromReview) modal.querySelector<HTMLElement>('[data-ui="review"]')?.focus({ preventScroll: true });
+      else if (key === 'menu' && fromNama) modal.querySelector<HTMLElement>('[data-ui="nama-ubah"]')?.focus({ preventScroll: true });
       if (!sameEvent) modal.firstElementChild?.classList.add('fresh');
       else {
         const lines = modal.querySelector('.lines');
@@ -286,6 +307,7 @@ export class App {
       modal.innerHTML = html;
     }
     modal.hidden = !html;
+    if (focusNama) modal.querySelector<HTMLInputElement>('#nama-input')?.focus({ preventScroll: true });
     document.body.classList.toggle('modal-open', !!html || !!this.confirmText);
     if (this.confirmText) {
       confirm.innerHTML = `<div class="modal-card confirm-card"><h3>${L('Yakin?', 'Are you sure?')}</h3><p>${esc(this.confirmText)}</p><div class="btn-row"><button class="btn btn-accent" data-ui="confirm-yes">${L('Ya, lanjutkan', 'Yes, go ahead')}</button><button class="btn btn-ghost" data-ui="confirm-no">${L('Batal', 'Cancel')}</button></div></div>`;
@@ -328,6 +350,11 @@ export class App {
   private onInput(e: Event): void {
     const el = e.target as HTMLInputElement;
     if (this.onReviewInput(e)) return;
+    if (el.id === 'nama-input' && el.closest('#modal')) {
+      this.namaDraft = el.value;
+      this.root.querySelector('#nama-simpan')?.toggleAttribute('disabled', !namaSah(rapikanNamaPanggilan(el.value)));
+      return;
+    }
     const key = el.dataset.set as keyof typeof store.meta.settings | undefined;
     if (!key) return;
     const value = el.type === 'checkbox' ? el.checked : Number(el.value);
@@ -428,6 +455,18 @@ export class App {
       case 'review-cancel':
         this.closeReview();
         break;
+      case 'nama-ubah':
+        this.namaWajib = false;
+        this.namaLalu = null;
+        this.namaDraft = bacaNama()?.name ?? '';
+        this.overlay = 'nama';
+        break;
+      case 'nama-batal':
+        if (!this.namaWajib) this.overlay = 'menu';
+        break;
+      case 'nama-simpan':
+        this.simpanNamaPanggilan();
+        return;
       case 'review-send':
         void this.sendReview();
         return;
@@ -454,34 +493,28 @@ export class App {
         this.confirmText = null;
         this.confirmFn = null;
         break;
-      case 'continue': {
-        const r = store.load('auto');
-        if (!r.ok) this.toast(r.error, 'bad');
-        this.resetView();
+      // Setiap jalan masuk permainan meminta nama panggilan dulu, sekali per perangkat (src/nama.ts).
+      case 'continue':
+        this.denganNama(() => {
+          const r = store.load('auto');
+          if (!r.ok) this.toast(r.error, 'bad');
+          this.resetView();
+        });
         return;
-      }
       case 'new-game':
       case 'new-game-plus': {
-        const auto = savedAt(KEY_AUTO);
-        const go = (): void => {
+        const plus = name === 'new-game-plus';
+        this.denganNama(() => this.permainanBaru(plus));
+        return;
+      }
+      case 'load-manual':
+        this.denganNama(() => {
+          const r = store.load('manual');
+          if (!r.ok) this.toast(r.error, 'bad');
+          else this.toast(L('Save manual dimuat.', 'Manual save loaded.'), 'ok');
           this.resetView();
-          store.startNew(name === 'new-game-plus');
-        };
-        if (!store.state && auto && !auto.ended) {
-          this.confirmText = L('Permainan baru akan menimpa autosave yang sedang berjalan. Lanjutkan?', 'A new game will overwrite the current autosave. Continue?');
-          this.confirmFn = go;
-          break;
-        }
-        go();
+        });
         return;
-      }
-      case 'load-manual': {
-        const r = store.load('manual');
-        if (!r.ok) this.toast(r.error, 'bad');
-        else this.toast(L('Save manual dimuat.', 'Manual save loaded.'), 'ok');
-        this.resetView();
-        return;
-      }
       case 'save-manual': {
         const r = store.saveManual();
         this.toast(r.text, r.ok ? 'ok' : 'bad');
@@ -491,8 +524,10 @@ export class App {
         this.exportFile();
         return;
       case 'import':
-        this.fileInput.value = '';
-        this.fileInput.click();
+        this.denganNama(() => {
+          this.fileInput.value = '';
+          this.fileInput.click();
+        });
         return;
       case 'reset':
         store.reset();
@@ -505,6 +540,56 @@ export class App {
         return;
     }
     this.render();
+  }
+
+  private permainanBaru(plus: boolean): void {
+    const auto = savedAt(KEY_AUTO);
+    const go = (): void => {
+      this.resetView();
+      store.startNew(plus);
+    };
+    if (!store.state && auto && !auto.ended) {
+      this.confirmText = L('Permainan baru akan menimpa autosave yang sedang berjalan. Lanjutkan?', 'A new game will overwrite the current autosave. Continue?');
+      this.confirmFn = go;
+      this.guardUntil = performance.now() + GUARD_MS;
+      this.render();
+      return;
+    }
+    go();
+  }
+
+  /* ------------------------------------------------------- nama panggilan */
+
+  /**
+   * Menjalankan `lalu` setelah perangkat ini punya nama panggilan: langsung bila sudah ada, atau
+   * setelah pemain mengisinya di kartu wajib. Save dan pengaturan tidak disentuh.
+   */
+  private denganNama(lalu: () => void): void {
+    if (bacaNama()) {
+      lalu();
+      return;
+    }
+    this.namaWajib = true;
+    this.namaLalu = lalu;
+    this.namaDraft = '';
+    this.overlay = 'nama';
+    this.render();
+  }
+
+  private simpanNamaPanggilan(): void {
+    const input = this.root.querySelector<HTMLInputElement>('#modal #nama-input');
+    const nama = rapikanNamaPanggilan(input?.value ?? this.namaDraft);
+    if (!namaSah(nama)) return;
+    simpanNama(nama);
+    sinkronNama();
+    const lalu = this.namaLalu;
+    const wajib = this.namaWajib;
+    this.namaLalu = null;
+    this.namaWajib = false;
+    this.namaDraft = '';
+    this.overlay = wajib ? null : 'menu';
+    this.render();
+    lalu?.();
   }
 
   private resetView(): void {
@@ -521,7 +606,10 @@ export class App {
       this.confirmText = null;
       this.confirmFn = null;
     } else if (this.overlay === 'review') this.closeReview();
-    else if (this.overlay) this.overlay = null;
+    else if (this.overlay === 'nama') {
+      // Kartu wajib tidak bisa dilewati; dari Menu, Esc dan latar kembali ke Menu.
+      if (!this.namaWajib) this.overlay = 'menu';
+    } else if (this.overlay) this.overlay = null;
     else if (this.selected) this.selected = null;
     else if (this.sub) this.sub = null;
     this.render();

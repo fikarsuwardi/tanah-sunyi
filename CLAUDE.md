@@ -22,6 +22,12 @@
   ke 2 desimal (sekitar 1 km) dan dikirim sekali dari situs live ke
   `https://laporan-game.pages.dev/api/lokasi` dengan id `ts:perangkat`. Jawaban apa pun disimpan di
   `ts:lokasi` dan kartu tidak muncul lagi. Tidak di itch.io; game tidak menunggu, kegagalan diabaikan.
+- Nama panggilan (permintaan pemilik 8 Des 2026, 1.8.0): wajib sebelum masuk permainan, sekali per
+  perangkat, 2 sampai 20 karakter (`denganNama` di `src/ui/App.ts`, kartu di
+  `src/ui/components/KartuNama.ts`, logika di `src/nama.ts`); bisa diganti di Menu, Pengaturan.
+  Bukan akun. Disimpan di kunci sendiri `ts:nama`: jangan pernah mengubah format save, meta, atau
+  pengaturan untuk fitur ini. Dikirim ke `https://laporan-game.pages.dev/api/nama` dari situs live
+  dan itch.io dengan id `ts:perangkat`, diulang saat halaman dibuka sampai dijawab 204.
 - Tautan donasi (permintaan pemilik 30 Nov dan 4 Des 2026): Menu punya bagian "Dukung pembuat
   game" dengan dua tautan biasa yang selalu tampil di bahasa apa pun: Ko-fi (`KOFI_URL`) dan
   Trakteer (`TRAKTEER_URL`), keduanya di `src/ui/components/SavePanel.ts`, dibuka di tab baru. Tanpa kode pembayaran, SDK, atau pelacakan, dan jangan menambah fitur donasi

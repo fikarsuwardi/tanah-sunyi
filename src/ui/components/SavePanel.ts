@@ -11,6 +11,8 @@ export interface SaveInfo {
   baseName: string;
   /** Bagian Review: null bila pemain belum pernah main, 'ubah' bila sudah pernah mengirim. */
   review: 'tulis' | 'ubah' | null;
+  /** Nama panggilan perangkat ini (permintaan pemilik 8 Des 2026), null bila belum ada. */
+  nama: string | null;
 }
 
 /**
@@ -36,16 +38,18 @@ export function languageSwitch(short = false): string {
   return `<div class="segs lang-switch ${short ? 'short' : ''}" role="group" aria-label="${L('Bahasa', 'Language')}">${opts}</div>`;
 }
 
-export function renderSettings(st: Settings): string {
+export function renderSettings(st: Settings, nama: string | null = null): string {
   return `<h4>${L('Pengaturan', 'Settings')}</h4>
     ${languageSwitch()}
+    ${nama ? `<div class="nama-baris"><p>${L('Nama panggilan', 'Nickname')}: <b>${esc(nama)}</b></p><button class="btn btn-sm" data-ui="nama-ubah">${L('Ubah', 'Change')}</button></div>` : ''}
     <label class="toggle"><input type="checkbox" data-set="sound" ${st.sound ? 'checked' : ''}> ${L('Suara', 'Sound')}</label>
     <label class="slider">${L('Volume', 'Volume')} <input type="range" min="0" max="1" step="0.05" value="${st.volume}" data-set="volume"></label>
     <label class="toggle"><input type="checkbox" data-set="bigText" ${st.bigText ? 'checked' : ''}> ${L('Teks besar', 'Large text')}</label>
     <label class="toggle"><input type="checkbox" data-set="reduceMotion" ${st.reduceMotion ? 'checked' : ''}> ${L('Kurangi animasi', 'Reduce motion')}</label>
     <label class="toggle"><input type="checkbox" data-set="confirmRisky" ${st.confirmRisky ? 'checked' : ''}> ${L('Konfirmasi aksi berisiko', 'Confirm risky actions')}</label>
     <p class="muted small">${L('Setiap kunjungan dihitung untuk statistik kami: jenis perangkat dan perkiraan kota. Alamat IP tidak disimpan.', 'Each visit is counted for our statistics: device type and approximate city. IP addresses are not stored.')}</p>
-    <p class="muted small">${L('Kalau kamu menjawab Boleh di kartu lokasi, lokasi kasarmu (sekitar 1 km) juga dihitung.', 'If you said Sure to the location card, your rough location (about 1 km) is counted too.')}</p>`;
+    <p class="muted small">${L('Kalau kamu menjawab Boleh di kartu lokasi, lokasi kasarmu (sekitar 1 km) juga dihitung.', 'If you said Sure to the location card, your rough location (about 1 km) is counted too.')}</p>
+    <p class="muted small">${L('Nama panggilanmu juga ikut tersimpan di statistik ini. Hanya pembuat game yang melihatnya.', 'Your nickname is saved with these statistics too. Only the game maker sees it.')}</p>`;
 }
 
 export function renderSavePanel(info: SaveInfo, st: Settings): string {
@@ -62,7 +66,7 @@ export function renderSavePanel(info: SaveInfo, st: Settings): string {
       ${info.inGame ? `<button class="btn" data-ui="export">${L('Ekspor save (.json)', 'Export save (.json)')}</button>` : ''}
       <button class="btn" data-ui="import">${L('Impor save', 'Import save')}</button>
     </div>
-    ${renderSettings(st)}
+    ${renderSettings(st, info.nama)}
     ${info.review ? `<h4>Review</h4>
     <p class="muted small">${L('Ceritakan pendapatmu ke pembuat game. Hanya pembuat game yang membacanya.', 'Tell the game maker what you think. Only the game maker reads it.')}</p>
     <button class="btn btn-wide" data-ui="review">${info.review === 'ubah' ? L('Ubah review', 'Edit review') : L('Tulis review', 'Write a review')}</button>` : ''}

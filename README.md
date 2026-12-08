@@ -56,6 +56,17 @@ disimpan di `ts:lokasi`, jadi kartu tidak muncul lagi. Tidak ada kartu di itch.i
 `navigator.geolocation`. Kode: `src/lokasi.ts` (tanpa DOM, diuji) dan
 `src/ui/components/KartuLokasi.ts`. Menu, Pengaturan memberi tahu satu baris.
 
+Sejak 1.8.0 (permintaan pemilik 8 Des 2026, wajib dan "tidak merusak progress yg lagi main") setiap
+jalan masuk permainan (Permainan baru, New Game+, Lanjutkan, Muat save manual, Impor save) meminta
+nama panggilan 2 sampai 20 karakter sekali per perangkat. Kartunya tidak bisa dilewati; di HP
+letaknya di atas supaya keyboard tidak menutup kolomnya. Bukan akun: tanpa kata sandi, tanpa login.
+Nama disimpan di kuncinya sendiri `ts:nama` (`{v, name, sent}`); save, meta dan pengaturan tidak
+diubah, jadi save lama tetap jalan seperti sebelumnya (`tests/nama.test.ts` memuat save yang direkam
+dari build 1.7.0). Bisa diganti di Menu, Pengaturan. Dikirim sebagai teks JSON `{game, device, name}`
+ke `https://laporan-game.pages.dev/api/nama` dengan id `ts:perangkat` dari situs live dan itch.io
+saat diisi atau diganti; `sent` disimpan setelah jawaban 204, dan sampai itu setiap halaman dibuka
+mencoba lagi. Kode: `src/nama.ts` (tanpa DOM, diuji) dan `src/ui/components/KartuNama.ts`.
+
 ## Review pemain
 
 Permintaan pemilik 2 Des 2026: setelah pernah mulai main, Menu punya bagian "Review" (tombol "Tulis
@@ -99,6 +110,7 @@ src/
   review.ts                Review pemain: isi kiriman, kode jawaban, review tersimpan (tanpa DOM)
   jumlahPemain.ts          Jumlah pemain bulat di layar judul, dari laporan pemilik
   lokasi.ts                Kartu lokasi opsional: isi kiriman, kapan tampil, jawaban (tanpa DOM)
+  nama.ts                  Nama panggilan wajib: merapikan, menyimpan, mengirim (tanpa DOM)
   data/*.json              Isi game: item, resep, lokasi, aksi, cuaca, hewan, karakter, event,
                            dialog, quest, ending, skenario Pulau Seruni, nama pengetahuan
   game/

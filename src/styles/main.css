@@ -326,3 +326,17 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 @media (max-width: 900px) {
   .kartu-lokasi { bottom: calc(4.6em + env(safe-area-inset-bottom)); }
 }
+
+/* Kartu nama panggilan (permintaan pemilik 8 Des 2026). Kolomnya 16px atau lebih, jadi HP tidak
+ * memperbesar layar. Di HP kartunya di atas (modal lain di bawah), supaya keyboard tidak menutup
+ * kolom dan tombolnya. Kartu lokasi disembunyikan selama kartu ini terbuka. */
+.nama-form p { margin: 0.4em 0 0.6em; line-height: 1.45; }
+.nama-form input[type='text'] { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: max(16px, 1em); color: var(--text); background: #091620; border: 1px solid var(--line); border-radius: 10px; padding: 0.55em 0.7em; margin: 0.2em 0 0.6em; }
+.nama-form input[type='text']:focus { outline: none; border-color: var(--accent); }
+.nama-form ::placeholder { color: #6d7b82; }
+.nama-baris { display: flex; align-items: center; justify-content: space-between; gap: 0.6em; margin: 0.4em 0; }
+.nama-baris p { margin: 0; overflow-wrap: anywhere; }
+body:has(.kartu-nama) .kartu-lokasi { visibility: hidden; }
+@media (max-width: 900px), (pointer: coarse) {
+  .modal:has(.kartu-nama) { align-items: flex-start; }
+}
